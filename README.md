@@ -27,7 +27,9 @@ A structured, self-paced engineering programme. Each module has a goal, topics, 
 ```
 wireframe/
 ├── README.md          # this file — a pointer
-├── LICENSE
+├── CONTRIBUTING.md    # house rules, PR scope, issue format
+├── LICENSE            # MIT — code
+├── LICENSE-docs       # CC BY 4.0 — written programme
 └── docs/
     └── index.md       # the programme — canonical
 ```
@@ -36,8 +38,13 @@ As modules are completed, `labs/` and `logs/` will appear alongside `docs/`. The
 
 ## Contributing
 
-Not open for contributions while the programme is being executed by its author. Issues and suggestions welcome.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for issues, pull requests, and the house rules the docs obey.
 
 ## License
 
-See [LICENSE](LICENSE).
+Dual-licensed:
+
+- **Code** — everything under `labs/`, plus any scripts and the capstone — [MIT](LICENSE)
+- **Written programme** — `docs/`, `README.md`, `CONTRIBUTING.md` — [CC BY 4.0](LICENSE-docs)
+
+The split exists because prose and code want different grants. MIT is the default for source code; CC BY 4.0 is the standard for educational writing and preserves attribution while allowing reuse and translation.
