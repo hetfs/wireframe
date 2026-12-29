@@ -1,6 +1,6 @@
 # wireframe
 
-**Bare metal to the wire.** A 17-module systems programming programme in C++, the kernel, Rust, and Zig.
+**Bare metal to the wire.** A 17-module Linux developer programme in C++, the kernel, Rust, and Zig.
 
 **Rule:** a module is `Done` only when every deliverable and exit criterion is checked. Reading is not completion.
 
@@ -10,17 +10,35 @@
 
 ## Contents
 
+- [Positioning](#positioning)
 - [Rules](#rules)
 - [Scope](#scope)
 - [Prerequisites](#prerequisites)
 - [Environment](#environment)
+- [Toolchain rationale](#toolchain-rationale)
 - [Dashboard](#dashboard)
 - [Stage 1 — Meet the machine](#stage-1--meet-the-machine)
 - [Stage 2 — Talk to the kernel](#stage-2--talk-to-the-kernel)
 - [Stage 3 — Scale without dying](#stage-3--scale-without-dying)
 - [Stage 4 — Rust, Zig, and safety](#stage-4--rust-zig-and-safety)
 - [Stage 5 — Capstone](#stage-5--capstone)
+- [Linux developer pathway](#linux-developer-pathway)
 - [Logs](#logs)
+
+---
+
+## Positioning
+
+Wireframe is an official Linux developer programme. It prepares the reader to work as a Linux systems developer — the engineer who reads `man 7`, writes against the kernel ABI, ships C++/Rust/Zig services on Linux hosts, profiles with `perf`, and can defend a durability contract.
+
+The programme is **Linux-native throughout**:
+
+- The kernel is the reference implementation for every module from M04 onward.
+- All tools used (`strace`, `perf`, `io_uring`, `epoll`, `procfs`, `sysfs`, `seccomp`, `cgroups` concepts) are Linux-only.
+- Standard references are the Linux kernel's own documentation, `man-pages`, and TLPI — not generic POSIX literature.
+- The capstone is a Linux service, measured on Linux, hardened against Linux attack surface.
+
+It is **not** a distribution administration track — no `systemd` unit authoring, no package management, no `firewalld`. Those are assumed as everyday fluency, not taught here.
 
 ---
 
@@ -44,15 +62,25 @@ This is a separate track from the Systems Engineering Programme. It has no HPC, 
 - [ ] **Remap:** move M08–M10 to the networking block and M12–M15 to the languages block; drop the rest.
 - [ ] **Drop:** do not run it, and record why in the change log.
 
+**Linux developer competency alignment** — the programme targets the skill set covered by:
+
+- **Linux Foundation Certified SysAdmin (LFCS)** — the administration floor; assumed, not taught
+- **Linux Foundation Certified Engineer (LFCE)** — services, networking, security depth
+- **Linux Kernel Development** (Linux Foundation LFD103 / LFD420) — M04–M07, M12
+- **Linux Foundation Certified Cloud Native / Kubernetes** — out of scope, adjacent
+
+The mapping is a competency reference, not an exam prep track. Where the programme touches cert domains, it goes deeper than the cert; where it does not (distribution operations, orchestration), it says so and moves on.
+
 ---
 
 ## Prerequisites
 
 - [ ] **C++:** multi-file programs, references, templates, classes, `std::vector`, `std::string`
 - [ ] **Linux:** shell, package manager, git basics
+- [ ] **Linux fluency:** comfortable with `man`, `grep`, `find`, `ps`, `journalctl`, `systemctl`
 - [ ] **Build model:** how source becomes an object file and an executable
 
-For gaps, take a C++ course or a command-line tutorial. *CS:APP* Ch. 1 covers the build model.
+For gaps, take a C++ course, an LFCS-level Linux course, or a command-line tutorial. *CS:APP* Ch. 1 covers the build model.
 
 ---
 
@@ -62,19 +90,51 @@ Baseline for all 17 modules. Confirm exact versions as you reach each module —
 
 | Component | Baseline |
 |---|---|
-| OS | Linux x86-64 (AArch64 optional) |
-| Kernel | 5.6+ (M10 `io_uring`); 5.x (M11 eBPF stretch) |
-| Compiler | GCC 12+ or Clang 15+, C++20 |
-| Rust | stable + nightly (M12 custom target requires nightly) |
+| OS | **Fedora 40+** or **Debian 12+** or **Ubuntu 24.04 LTS** (x86-64); AArch64 optional |
+| Kernel | **6.8+** recommended; **5.6+** minimum for M10 `io_uring` |
+| Compiler | **Clang 16+ (primary)**, GCC 13+ (fallback), C++20 |
+| Rust | stable 1.76+ and nightly (M12 custom target requires nightly) |
 | Zig | pinned per M14 in `build.zig.zon` |
-| QEMU | 7+ |
-| GDB, Valgrind, strace | distro defaults are fine |
-| liburing | distro package or build from source for M10 |
+| QEMU | 8+ |
+| GDB, Valgrind, strace | distro defaults |
+| liburing | distro package or built from source for M10 |
 | AFL++ or libFuzzer | Clang's libFuzzer; AFL++ from package or source |
+| `perf` | distro `linux-tools-$(uname -r)` or `perf` package |
+| bpftrace | distro package (M11 stretch) |
 
-**Privileges:** `root` for `/proc/sys/vm/drop_caches` (M06), `perf` requires raising `perf_event_paranoid` (M11), eBPF requires `CAP_BPF` or root (M11 stretch). `strace` and `valgrind` run unprivileged.
+**Distribution support:** The programme is written against distribution-agnostic Linux. Instructions that name a package (`liburing-dev`, `valgrind`, `linux-tools-generic`) give one distribution's name; readers on another distribution should translate to their package manager. **Do not file "package name differs on my distro" as a bug** — file it if the *underlying capability* is missing.
 
-**Execution:** containers work for Stages 1–2. Stages 3–5 need a VM or a native host — `epoll`, `io_uring`, `perf`, and QEMU do not behave correctly under most container runtimes.
+**Privileges:**
+- `root` or `CAP_SYS_ADMIN` for `/proc/sys/vm/drop_caches` (M06)
+- `perf_event_paranoid` lowered to `<= 1` (or `-1`) for `perf` (M11)
+- `CAP_BPF` + `CAP_PERFMON` (or `root`) for eBPF (M11 stretch)
+- `strace` and `valgrind` run unprivileged
+
+**Execution:**
+- **Stages 1–2:** containers work; any Linux is fine
+- **Stages 3–5:** VM or bare-metal host — `epoll`, `io_uring`, `perf`, QEMU, and eBPF do not behave correctly under most container runtimes (containers share the kernel; the kernel is the subject of the programme)
+- **M12:** QEMU with KVM acceleration if available; the tutorial boots a bare-metal kernel image, not a container
+
+---
+
+## Toolchain rationale
+
+**Clang is the primary C++ compiler.** The reasons are specific to the programme's shape, not a general preference:
+
+- **Sanitizer coverage.** M03 and M15 are built on ASan, UBSan, and TSan. Clang has the most complete sanitizer suite — MemorySanitizer and DataFlowSanitizer are Clang-only, and Clang is the reference implementation for the sanitizer runtime. When the checklist says "run all four configurations," Clang is where they behave as documented.
+- **Tooling.** `clang-tidy`, `clang-format`, and the static analyzer are part of the Clang ecosystem. M01 and M03 use them; M17's documentation and hardening work benefits from them.
+- **Kernel parity.** As of February 2026 the Linux kernel documents GCC and Clang as equally supported compilers. Clang has been usable for kernel builds since 4.4; Android has mandated it since 5.10. Nothing in M12 or the `rust-for-linux` stretch requires GCC.
+
+**GCC stays installed as a fallback** for two reasons:
+
+- **M12 kernel work** — if a specific kernel version hits a Clang build issue, GCC is the escape hatch, and the kernel docs explicitly support both.
+- **ABI sanity** — GCC and Clang should agree on the x86-64 SysV ABI for ordinary C++ code, but running both in CI catches the rare codegen difference before it becomes a debugging session.
+
+**Rust and Zig are unaffected.** `rustc` and `zig cc` are their own toolchains; the Clang recommendation is scoped to the C++ modules.
+
+**One known caveat — io_uring kernel codegen.** There are Linux kernel patches discussing Clang generating narrower stores on `io_uring`'s `req->flags`, causing store-to-load forwarding stalls in some workloads. This is a kernel-internal codegen issue, not a user-space `liburing` issue; it does not affect M10's file-copier deliverable. It is a reminder that no compiler is universally better — Clang is better *for this programme*, not for every workload.
+
+**Setup:** build M01–M11 and M15–M17 with Clang by default; wire a second GCC build configuration into your Makefile/CMake so both run in CI. See M01's `Makefile` deliverable — "dynamic, static, and freestanding builds" now implies three Clang builds plus a GCC cross-check.
 
 ---
 
@@ -123,11 +183,13 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Linker scripts, sections, and entry points
 - [ ] Target triples, sysroots, and cross-compilation
 - [ ] Reading compiler-generated assembly
+- [ ] **ELF format basics:** sections, segments, `.text`/`.data`/`.bss`, symbol tables
 
 **Deliverable**
 
 - [ ] C++ program with at least three translation units
 - [ ] Dynamic, static, and freestanding builds from one Makefile
+- [ ] **Both Clang and GCC build configurations** — Clang primary, GCC fallback (see [Toolchain rationale](#toolchain-rationale))
 - [ ] `M01/README.md` with annotated binary inspection output
 
 **Exit criteria**
@@ -135,8 +197,9 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain the path from `.cpp` to a running process
 - [ ] Identify my own function in disassembly
 - [ ] Explain link-time and runtime addresses
+- [ ] Describe what ELF sections my binary contains and why
 
-**Resources:** *CS:APP* Ch. 7; `man ld`, `man readelf`, `man objdump`
+**Resources:** *CS:APP* Ch. 7; `man 5 elf`; `man ld`, `man readelf`, `man objdump`
 
 **Notes / blockers:**
 **Retro:**
@@ -183,7 +246,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 **Topics**
 
 - [ ] gdb breakpoints, watchpoints, backtraces, and memory inspection
-- [ ] Core dumps
+- [ ] Core dumps and `coredumpctl`
 - [ ] AddressSanitizer, UndefinedBehaviorSanitizer, ThreadSanitizer
 - [ ] Valgrind memcheck
 - [ ] Minimizing a crash
@@ -191,7 +254,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 **Deliverable**
 
 - [ ] Program with use-after-free, out-of-bounds write, signed overflow, and data race bugs
-- [ ] `run_sanitizers.sh` running ASan, UBSan, TSan, and Valgrind builds
+- [ ] `run_sanitizers.sh` running ASan, UBSan, TSan, and Valgrind builds — Clang builds by default (see [Toolchain rationale](#toolchain-rationale))
 - [ ] `M03/README.md` with the tool, message, and root cause for each bug
 - [ ] One crash diagnosed from a core dump
 
@@ -201,7 +264,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain what ASan does at compile time and runtime
 - [ ] Explain what UBSan can miss
 
-**Resources:** GDB manual; Clang sanitizer docs; Valgrind manual
+**Resources:** GDB manual; Clang sanitizer docs; Valgrind manual; `man 1 coredumpctl`
 
 **Notes / blockers:**
 **Retro:**
@@ -233,6 +296,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] `strace`
 - [ ] FD inheritance and `FD_CLOEXEC`
 - [ ] `errno`, partial I/O, and `EINTR`
+- [ ] **Linux syscall table:** `syscall(2)`, architecture-specific entry points
 
 **Deliverable**
 
@@ -247,7 +311,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain FD inheritance across `fork` and `exec`
 - [ ] Explain why `read()` can return fewer bytes than requested
 
-**Resources:** *TLPI* Ch. 4–5; *OSTEP* Ch. 39; `man 2 read`, `man 7 signal`
+**Resources:** *TLPI* Ch. 4–5; *OSTEP* Ch. 39; `man 2 syscall`, `man 2 read`, `man 7 signal`
 
 **Notes / blockers:**
 **Retro:**
@@ -266,6 +330,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] `SIGINT`, `SIGTSTP`, `SIGCONT`, `SIGTTIN`, `SIGTTOU`, `SIGHUP`
 - [ ] `sigaction`, signal masks, and async-signal safety
 - [ ] `exit` compared with `_exit`
+- [ ] **Linux process interfaces:** `/proc/<pid>/*`, `prctl(2)`, `clone(2)`
 
 **Deliverable**
 
@@ -280,7 +345,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain why `printf` is unsafe in a signal handler
 - [ ] Explain and control what happens to jobs when the shell exits
 
-**Resources:** *TLPI* Ch. 20–22, 24–27, 34, 44; `man 3 tcsetpgrp`
+**Resources:** *TLPI* Ch. 20–22, 24–27, 34, 44; `man 3 tcsetpgrp`, `man 2 prctl`, `man 2 clone`
 
 **Notes / blockers:**
 **Retro:**
@@ -321,7 +386,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain copy-on-write for `fork()` and `MAP_PRIVATE`
 - [ ] Explain how cache state and readahead affect fault counts
 
-**Resources:** *OSTEP* Ch. 13–22; *CS:APP* Ch. 9; `man 2 mmap`, `man 2 posix_fadvise`
+**Resources:** *OSTEP* Ch. 13–22; *CS:APP* Ch. 9; `man 2 mmap`, `man 2 posix_fadvise`, `man 5 proc`
 
 **Notes / blockers:**
 **Retro:**
@@ -339,6 +404,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Relaxed, acquire/release, and sequentially consistent ordering
 - [ ] Happens-before, data races, and race conditions
 - [ ] False sharing and futexes
+- [ ] **Linux threading:** `clone(2)`, `futex(2)`, `sched_setaffinity(2)`, `pthread_setaffinity_np`
 
 **Deliverable**
 
@@ -356,7 +422,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain condition variable predicates
 - [ ] Explain what a second producer would break
 
-**Resources:** *C++ Concurrency in Action* Ch. 1–5; *OSTEP* Ch. 25–31
+**Resources:** *C++ Concurrency in Action* Ch. 1–5; *OSTEP* Ch. 25–31; `man 2 futex`, `man 2 clone`
 
 **Notes / blockers:**
 **Retro:**
@@ -388,6 +454,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Message framing and partial reads and writes
 - [ ] Non-blocking I/O and `TCP_NODELAY`
 - [ ] Timeouts, `SIGPIPE`, resets, and DNS failures
+- [ ] **Linux networking:** `ss(8)`, `ip(8)`, `/proc/net/*`, `tcp(7)` internals
 
 **Deliverable**
 
@@ -402,7 +469,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Handle partial writes without a helper library
 - [ ] Explain `TIME_WAIT` and `SO_REUSEADDR`
 
-**Resources:** *Beej's Guide to Network Programming*; *TLPI* Ch. 56–61; `man 7 tcp`
+**Resources:** *Beej's Guide to Network Programming*; *TLPI* Ch. 56–61; `man 7 tcp`, `man 8 ss`
 
 **Notes / blockers:**
 **Retro:**
@@ -421,6 +488,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Backpressure
 - [ ] FD limits (`ulimit -n`)
 - [ ] Load generation and p50/p99 latency
+- [ ] **Kernel-side concepts:** readiness vs. blocking, `EPOLLET` semantics, `eventfd`, `signalfd`
 
 **Deliverable**
 
@@ -435,7 +503,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain how to stop slow clients harming others
 - [ ] Choose and defend a trigger mode
 
-**Resources:** `man 7 epoll`; "The C10K Problem"; libuv source
+**Resources:** `man 7 epoll`, `man 2 eventfd`, `man 2 signalfd`; "The C10K Problem"; libuv source
 
 **Notes / blockers:**
 **Retro:**
@@ -453,6 +521,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Registered files and fixed buffers
 - [ ] Completion errors and full queues
 - [ ] When io_uring beats `read`/`write` or suits better than `epoll`
+- [ ] **Kernel prerequisites:** kernel 5.6+ for basic ops, 6.x for network/registered-ring features; `io_uring_disabled` sysctl
 
 **Deliverable**
 
@@ -468,7 +537,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain why io_uring can be slower for small workloads
 - [ ] Explain the benefits and costs of registration
 
-**Resources:** liburing docs; "Efficient IO with io_uring"; `man 7 io_uring`
+**Resources:** liburing docs; "Efficient IO with io_uring"; `man 7 io_uring`, kernel docs `Documentation/io_uring/`
 
 **Notes / blockers:**
 **Retro:**
@@ -485,6 +554,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Call graphs, symbols, and inlined functions
 - [ ] Flame graphs
 - [ ] `/proc`, `/sys`, and the USE method
+- [ ] **Linux observability stack:** `perf_event_paranoid`, `perf` vs. `ftrace` vs. `bpftrace`
 
 **Deliverable**
 
@@ -500,7 +570,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain how inlining affects profiles
 - [ ] Choose between `perf`, tracing, and instrumentation
 
-**Resources:** *Systems Performance* Ch. 4–5, 13; FlameGraph scripts
+**Resources:** *Systems Performance* Ch. 4–5, 13; FlameGraph scripts; kernel docs `Documentation/trace/`
 
 **Notes / blockers:**
 **Retro:**
@@ -535,12 +605,15 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] `unsafe` and soundness
 - [ ] QEMU boot flow
 - [ ] Custom target JSON and nightly toolchain, pinned to match the tutorial
+- [ ] **Linux kernel context:** `no_std` kernel modules vs. freestanding kernels, `rust-for-linux` conventions
 
 **Deliverable**
 
 - [ ] `no_std` binary that boots in QEMU and prints
 - [ ] Panic handler that prints and halts
 - [ ] `M12/README.md` listing what replaced `std` facilities
+
+**Stretch:** contribute a trivial patch to `rust-for-linux` or a related upstream Linux kernel tree, following the kernel's `Documentation/process/submitting-patches.rst`.
 
 **Exit criteria**
 
@@ -549,7 +622,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain when `Drop` can fail to do its job
 - [ ] Explain the boot path to `_start`
 
-**Resources:** *The Rust Programming Language*; Rustlings; os.phil-opp.com (first four posts)
+**Resources:** *The Rust Programming Language*; Rustlings; os.phil-opp.com (first four posts); kernel docs `Documentation/rust/`
 
 **Notes / blockers:**
 **Retro:**
@@ -600,6 +673,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] `zig build`, `zig cc`, `zig test`
 - [ ] C interop with `addTranslateC`
 - [ ] Freestanding targets
+- [ ] **Linux target:** `x86_64-linux-gnu`, `x86_64-linux-musl` cross-compilation, `zig cc` as a drop-in Linux C compiler
 
 **Deliverable**
 
@@ -634,6 +708,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] seccomp
 - [ ] Coverage-guided fuzzing with libFuzzer or AFL++
 - [ ] Crash triage and regression tests
+- [ ] **Linux hardening mechanisms:** `seccomp-bpf`, `no_new_privs`, `landlock`, `readelf -lW` for PIE/RELRO verification
 
 **Deliverable**
 
@@ -650,7 +725,7 @@ If no real bug appears, seed one and label it as seeded.
 - [ ] Explain coverage-guided fuzzing
 - [ ] Explain the limits of hardening
 
-**Resources:** libFuzzer docs; AFL++ docs
+**Resources:** libFuzzer docs; AFL++ docs; kernel docs `Documentation/userspace-api/seccomp_filter.rst`
 
 **Notes / blockers:**
 **Retro:**
@@ -684,6 +759,7 @@ If no real bug appears, seed one and label it as seeded.
 - [ ] Expiry stored as an absolute time, with lazy and active removal
 - [ ] Graceful shutdown, configuration, and logging
 - [ ] 1,000 concurrent connections
+- [ ] **Runs as a Linux service:** `SIGHUP` reload and `SIGTERM` graceful stop are required; `sd_notify(3)` readiness + `Type=notify` unit is optional
 
 **Durability contract**
 
@@ -729,6 +805,7 @@ Pass each mutating command to `write()` in full before acknowledging it.
 - [ ] Fuzzing the RESP parser
 - [ ] Connection churn, slow clients, oversized and malformed input
 - [ ] Profiling under realistic load
+- [ ] **Linux attack surface:** running the server under `seccomp` + `no_new_privs`, verifying with `scmp_sys_resolver`
 
 **Deliverable**
 
@@ -745,7 +822,7 @@ Pass each mutating command to `write()` in full before acknowledging it.
 - [ ] Defend the architecture
 - [ ] Name three things to change next time
 
-**Resources:** M11 and M15 tooling
+**Resources:** M11 and M15 tooling; kernel docs `Documentation/userspace-api/seccomp_filter.rst`
 
 **Notes / blockers:**
 **Retro:**
@@ -760,6 +837,24 @@ Pass each mutating command to `write()` in full before acknowledging it.
 - [ ] Three next steps are listed
 
 **Completion date:** ________
+
+---
+
+## Linux developer pathway
+
+Where to go after Wireframe, in roughly increasing depth:
+
+| Destination | What it is | Relevant prior modules |
+|---|---|---|
+| **Linux Kernel Development (LFD420)** | Upstream kernel contribution | M04–M07, M12 |
+| **rust-for-linux** | Rust in the upstream kernel | M12–M13 |
+| **eBPF / BCC / libbpf** | Kernel-side observability and policy | M11, M15 |
+| **io_uring upstream** | Completion I/O, filesystem integration | M10 |
+| **systemd service development** | Journald, sd_notify, socket activation | M16 |
+| **Kubernetes node runtime / containerd** | Container runtimes on Linux | M05, M07, M08 |
+| **Linux Foundation Certified Engineer (LFCE)** | Formal cert; useful signal | Whole track |
+
+The track is not a substitute for any of these. It is the foundation that makes each of them tractable.
 
 ---
 
@@ -796,4 +891,4 @@ Check dependencies before swapping.
 | M10 → an eBPF deep dive | Redefine M10; M16 must use `epoll` |
 | M12 → RISC-V | Needs a different target and boot guide |
 | M13 → Embassy instead of Tokio | Server deliverable becomes a firmware task |
-| M16 → a Linux character driver | Redefine M16 and M17 |
+| M16 → a Linux character driver | Redefine M16 and M17; M12 stretch becomes the main kernel path |
