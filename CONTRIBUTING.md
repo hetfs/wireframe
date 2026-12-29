@@ -61,4 +61,6 @@ This is a single-author project. Response times are best-effort and may be weeks
 
 ## License
 
-By contributing, you agree your contribution is licensed under the project's license. See [LICENSE](LICENSE).
+By contributing, you agree your contribution is licensed under the project's
+licenses: [MIT](LICENSE) for code and [CC BY 4.0](LICENSE-docs) for written
+content. See the README's License section for which files fall under which.
