@@ -1,8 +1,26 @@
 # wireframe
 
-**Bare metal to the wire. 17 modules of systems programming in C++, the kernel, Rust, and Zig.**
+**Bare metal to the wire.** A 17-module systems programming programme in C++, the kernel, Rust, and Zig.
 
-A structured, self-paced track that goes from toolchains and memory ownership → syscalls, processes, and virtual memory → sockets, `epoll`, and `io_uring` → Rust, Zig, and hardening → a persistent Redis-style server that you attack, profile, and optimize.
+**Rule:** a module is `Done` only when every deliverable and exit criterion is checked. Reading is not completion.
+
+**Estimates:** 10–15 hrs/week. Week counts are relative weights, not deadlines.
+
+---
+
+## Contents
+
+- [Rules](#rules)
+- [Scope](#scope)
+- [Prerequisites](#prerequisites)
+- [Environment](#environment)
+- [Dashboard](#dashboard)
+- [Stage 1 — Meet the machine](#stage-1--meet-the-machine)
+- [Stage 2 — Talk to the kernel](#stage-2--talk-to-the-kernel)
+- [Stage 3 — Scale without dying](#stage-3--scale-without-dying)
+- [Stage 4 — Rust, Zig, and safety](#stage-4--rust-zig-and-safety)
+- [Stage 5 — Capstone](#stage-5--capstone)
+- [Logs](#logs)
 
 ---
 
@@ -10,9 +28,9 @@ A structured, self-paced track that goes from toolchains and memory ownership �
 
 - A module is **Done** only when every deliverable and exit criterion is checked.
 - Week counts are estimates, not deadlines.
-- Finish a stage’s gate before starting the next stage.
+- Finish a stage's gate before starting the next stage.
 - Record every waiver or swap in the change log.
-- Track status, dates, and hours only in the dashboard.
+- Track status, dates, and hours **only in the dashboard**.
 
 ---
 
@@ -38,7 +56,29 @@ For gaps, take a C++ course or a command-line tutorial. *CS:APP* Ch. 1 covers th
 
 ---
 
-## Dashboard
+## Environment
+
+Baseline for all 17 modules. Confirm exact versions as you reach each module — the numbers below are the tested floor, not a promise.
+
+| Component | Baseline |
+|---|---|
+| OS | Linux x86-64 (AArch64 optional) |
+| Kernel | 5.6+ (M10 `io_uring`); 5.x (M11 eBPF stretch) |
+| Compiler | GCC 12+ or Clang 15+, C++20 |
+| Rust | stable + nightly (M12 custom target requires nightly) |
+| Zig | pinned per M14 in `build.zig.zon` |
+| QEMU | 7+ |
+| GDB, Valgrind, strace | distro defaults are fine |
+| liburing | distro package or build from source for M10 |
+| AFL++ or libFuzzer | Clang's libFuzzer; AFL++ from package or source |
+
+**Privileges:** `root` for `/proc/sys/vm/drop_caches` (M06), `perf` requires raising `perf_event_paranoid` (M11), eBPF requires `CAP_BPF` or root (M11 stretch). `strace` and `valgrind` run unprivileged.
+
+**Execution:** containers work for Stages 1–2. Stages 3–5 need a VM or a native host — `epoll`, `io_uring`, `perf`, and QEMU do not behave correctly under most container runtimes.
+
+---
+
+## Dashboard — canonical status tracker
 
 Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 
@@ -47,24 +87,24 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 | M01 | Toolchain and build pipeline | 1 | 2 | — | ☐ | | | |
 | M02 | Memory and ownership in C++ | 1 | 3 | — | ☐ | | | |
 | M03 | Debugging and sanitizers | 1 | 3 | — | ☐ | | | |
-| M04 | Files, FDs and syscalls | 2 | 3 | — | ☐ | | | |
+| M04 | Files, FDs, and syscalls | 2 | 3 | — | ☐ | | | |
 | M05 | Processes, signals, job control | 2 | 3 | — | ☐ | | | |
 | M06 | Virtual memory and page faults | 2 | 3 | — | ☐ | | | |
 | M07 | Threads and atomics | 2 | 2 | M03 | ☐ | | | |
 | M08 | Sockets and TCP | 3 | 3 | — | ☐ | | | |
 | M09 | Event loops with epoll | 3 | 3 | M08 | ☐ | | | |
 | M10 | io_uring | 3 | 3 | M09 | ☐ | | | |
-| M11 | Observability | 3 | 2 | M10 | ☐ | | | |
+| M11 | Observability | 3 | 2 | M09 | ☐ | | | |
 | M12 | Rust ownership and `no_std` | 4 | 5 | Stage 3 gate | ☐ | | | |
 | M13 | Rust async and FFI | 4 | 3 | M12 | ☐ | | | |
 | M14 | Zig | 4 | 3 | — | ☐ | | | |
 | M15 | Hardening and fuzzing | 4 | 2 | M03, M08 | ☐ | | | |
-| M16 | Build the kv-server | 5 | 4 | M08, M09, M10 | ☐ | | | |
+| M16 | Build the kv-server | 5 | 4 | M08, M09 | ☐ | | | |
 | M17 | Attack, optimize, document | 5 | 4 | M11, M15, M16 | ☐ | | | |
 
-- **51 weeks required** at 10–15 hrs/week.
-- M12 takes 3 weeks instead of 5 if you have completed Rustlings (total: 49).
-- The M11 eBPF stretch adds 1 week. Other stretch work is not estimated.
+**Totals:** 51 weeks required. M12 short option (Rustlings done): 49. M11 eBPF stretch: +1.
+
+**Update this table only.** Module cards carry no status, dates, or hours.
 
 ---
 
@@ -98,6 +138,9 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 
 **Resources:** *CS:APP* Ch. 7; `man ld`, `man readelf`, `man objdump`
 
+**Notes / blockers:**
+**Retro:**
+
 ---
 
 ### M02 — Memory and ownership in C++
@@ -128,6 +171,9 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 
 **Resources:** *Effective Modern C++*; cppreference on RAII, moves, and object lifetime
 
+**Notes / blockers:**
+**Retro:**
+
 ---
 
 ### M03 — Debugging and sanitizers
@@ -151,18 +197,25 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 
 **Exit criteria**
 
-- [ ] Find a segfault’s root cause in under 10 minutes
+- [ ] Find a segfault's root cause in under 10 minutes
 - [ ] Explain what ASan does at compile time and runtime
 - [ ] Explain what UBSan can miss
 
 **Resources:** GDB manual; Clang sanitizer docs; Valgrind manual
 
+**Notes / blockers:**
+**Retro:**
+
 ---
 
 ### Stage 1 gate
 
-- [ ] M01–M03 are Done
-- [ ] “First five minutes” debugging checklist is written
+- [ ] M01 is Done
+- [ ] M02 is Done
+- [ ] M03 is Done
+- [ ] "First five minutes" debugging checklist is written
+
+**Gate date:** ________ **Decision:** ☐ Proceed ☐ Repeat one module ☐ Waiver (log below)
 
 ---
 
@@ -196,6 +249,9 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 
 **Resources:** *TLPI* Ch. 4–5; *OSTEP* Ch. 39; `man 2 read`, `man 7 signal`
 
+**Notes / blockers:**
+**Retro:**
+
 ---
 
 ### M05 — Processes, signals, and job control
@@ -225,6 +281,9 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain and control what happens to jobs when the shell exits
 
 **Resources:** *TLPI* Ch. 20–22, 24–27, 34, 44; `man 3 tcsetpgrp`
+
+**Notes / blockers:**
+**Retro:**
 
 ---
 
@@ -264,6 +323,9 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 
 **Resources:** *OSTEP* Ch. 13–22; *CS:APP* Ch. 9; `man 2 mmap`, `man 2 posix_fadvise`
 
+**Notes / blockers:**
+**Retro:**
+
 ---
 
 ### M07 — Threads and atomics
@@ -296,12 +358,20 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 
 **Resources:** *C++ Concurrency in Action* Ch. 1–5; *OSTEP* Ch. 25–31
 
+**Notes / blockers:**
+**Retro:**
+
 ---
 
 ### Stage 2 gate
 
-- [ ] M04–M07 are Done
+- [ ] M04 is Done
+- [ ] M05 is Done
+- [ ] M06 is Done
+- [ ] M07 is Done
 - [ ] I can explain how a syscall differs from a function call
+
+**Gate date:** ________ **Decision:** ☐ Proceed ☐ Repeat one module ☐ Waiver
 
 ---
 
@@ -332,7 +402,10 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Handle partial writes without a helper library
 - [ ] Explain `TIME_WAIT` and `SO_REUSEADDR`
 
-**Resources:** *Beej’s Guide to Network Programming*; *TLPI* Ch. 56–61; `man 7 tcp`
+**Resources:** *Beej's Guide to Network Programming*; *TLPI* Ch. 56–61; `man 7 tcp`
+
+**Notes / blockers:**
+**Retro:**
 
 ---
 
@@ -362,7 +435,10 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain how to stop slow clients harming others
 - [ ] Choose and defend a trigger mode
 
-**Resources:** `man 7 epoll`; “The C10K Problem”; libuv source
+**Resources:** `man 7 epoll`; "The C10K Problem"; libuv source
+
+**Notes / blockers:**
+**Retro:**
 
 ---
 
@@ -392,7 +468,10 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain why io_uring can be slower for small workloads
 - [ ] Explain the benefits and costs of registration
 
-**Resources:** liburing docs; “Efficient IO with io_uring”; `man 7 io_uring`
+**Resources:** liburing docs; "Efficient IO with io_uring"; `man 7 io_uring`
+
+**Notes / blockers:**
+**Retro:**
 
 ---
 
@@ -417,19 +496,27 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 
 **Exit criteria**
 
-- [ ] Answer “where is the time going?” with data
+- [ ] Answer "where is the time going?" with data
 - [ ] Explain how inlining affects profiles
 - [ ] Choose between `perf`, tracing, and instrumentation
 
 **Resources:** *Systems Performance* Ch. 4–5, 13; FlameGraph scripts
 
+**Notes / blockers:**
+**Retro:**
+
 ---
 
 ### Stage 3 gate
 
-- [ ] M08–M11 are Done
+- [ ] M08 is Done
+- [ ] M09 is Done
+- [ ] M10 is Done
+- [ ] M11 is Done
 - [ ] Benchmarks run from a script
 - [ ] I can compare blocking, `epoll`, and io_uring designs
+
+**Gate date:** ________ **Decision:** ☐ Proceed ☐ Repeat one module ☐ Waiver
 
 ---
 
@@ -437,7 +524,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 
 ### M12 — Rust ownership and `no_std`
 
-**Goal:** apply Rust’s ownership model to a kernel.
+**Goal:** apply Rust's ownership model to a kernel.
 
 **Topics**
 
@@ -463,6 +550,9 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain the boot path to `_start`
 
 **Resources:** *The Rust Programming Language*; Rustlings; os.phil-opp.com (first four posts)
+
+**Notes / blockers:**
+**Retro:**
 
 ---
 
@@ -492,6 +582,9 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 - [ ] Explain why `Pin` exists
 
 **Resources:** *The Rustonomicon*; bindgen and cxx docs; Tokio tutorial
+
+**Notes / blockers:**
+**Retro:**
 
 ---
 
@@ -525,6 +618,9 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 
 **Resources:** Zig language reference and build system docs for the pinned version
 
+**Notes / blockers:**
+**Retro:**
+
 ---
 
 ### M15 — Hardening and fuzzing
@@ -556,12 +652,20 @@ If no real bug appears, seed one and label it as seeded.
 
 **Resources:** libFuzzer docs; AFL++ docs
 
+**Notes / blockers:**
+**Retro:**
+
 ---
 
 ### Stage 4 gate
 
-- [ ] M12–M15 are Done
+- [ ] M12 is Done
+- [ ] M13 is Done
+- [ ] M14 is Done
+- [ ] M15 is Done
 - [ ] I can justify Rust, Zig, or C++ for a given component
+
+**Gate date:** ________ **Decision:** ☐ Proceed ☐ Repeat one module ☐ Waiver
 
 ---
 
@@ -593,6 +697,7 @@ Pass each mutating command to `write()` in full before acknowledging it.
 
 - [ ] `fsync` the parent directory after creating the log
 - [ ] Replay detects and discards a truncated final record
+- [ ] Every `write()` return value is checked; partial writes loop; write errors surface to the client as errors, not silent drops
 
 `kill -9` does not test power-loss safety.
 
@@ -609,6 +714,9 @@ Pass each mutating command to `write()` in full before acknowledging it.
 - [ ] I can distinguish process-crash and power-loss durability
 
 **Resources:** Redis protocol and persistence docs; M08–M10 code
+
+**Notes / blockers:**
+**Retro:**
 
 ---
 
@@ -639,19 +747,27 @@ Pass each mutating command to `write()` in full before acknowledging it.
 
 **Resources:** M11 and M15 tooling
 
+**Notes / blockers:**
+**Retro:**
+
 ---
 
 ### Final gate
 
-- [ ] M16 and M17 are Done
-- [ ] All module retrospectives are written
+- [ ] M16 is Done
+- [ ] M17 is Done
+- [ ] All 17 module retrospectives are written
 - [ ] Three next steps are listed
+
+**Completion date:** ________
 
 ---
 
 ## Logs
 
-### Weekly and module notes
+### Weekly notes
+
+Copy into `logs/week-NN.md` (or keep in this section as a running list — your call, just pick one and stay with it).
 
 ```markdown
 ## Week NN (dates)
@@ -661,14 +777,11 @@ Pass each mutating command to `write()` in full before acknowledging it.
 - Blocked by:
 - Learned:
 - Next action:
-
-Module retrospective (on completion):
-- Harder than expected:
-- Do differently:
-- Now understand:
 ```
 
 ### Change log
+
+Record every waiver, swap, or scope change here.
 
 | Date | Module | Change | Reason | Consequence |
 |---|---|---|---|---|
