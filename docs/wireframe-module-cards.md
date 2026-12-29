@@ -6,7 +6,7 @@
 >
 > **Basis for estimates:** 10–15 hrs/week. Week counts are relative weights, not deadlines.
 >
-> **Overview, scope, rules, and prerequisites:** see [README.md](README.md). This file is the working detail: dashboard, module cards with notes and retros, stage gates, and logs.
+> **Overview, scope, rules, and prerequisites:** see [Index](./index.md). This file is the working detail: dashboard, module cards with notes and retros, stage gates, and logs.
 
 ---
 
