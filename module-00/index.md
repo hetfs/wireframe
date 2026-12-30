@@ -56,19 +56,23 @@ Use the relevant lessons in the independent HETFS C Programming programme:
 | Personal Expense Calculator | Up to 20 entries (description, amount); list, total, average, highest, lowest; reject invalid input | Persistence, financial APIs |
 | Basic Inventory Counter | Up to 20 records (name, quantity); list, total, zero-stock items; reject invalid input; use classes | Persistence, networking |
 
+Submit for each project: source, build configuration, Clang build output, execution and test results, debugging evidence, Git history and basic documentation.
+
+Projects are supporting evidence. A working project does not by itself establish competency.
+
 ## Competencies
 
-"Separate" means a standalone practical demonstration. All others are assessed through the projects and integrated assessment.
+"Separate" means a standalone practical demonstration. All others are assessed through the projects and Week 6 assessment.
 
 ### Programming
 
 | ID | Competency | Required evidence |
 | --- | --- | --- |
-| PRG-01 | Problem decomposition | Independent analysis of a small problem |
+| PRG-01 | Problem decomposition | Analysis of a small problem |
 | PRG-02 | Algorithms | Correct algorithm for an unfamiliar basic problem |
-| PRG-03 | Variables and data | Independent use of appropriate types |
+| PRG-03 | Variables and data | Use of appropriate types |
 | PRG-04 | Control flow | Implementation covering relevant cases |
-| PRG-05 | Functions | Independent function-based implementation |
+| PRG-05 | Functions | Function-based implementation |
 | PRG-06 | Input and output | Verified output and input validation |
 | PRG-07 | Debugging | Defect diagnosis, explanation and fix |
 | PRG-08 | Testing | Normal, boundary and invalid-input tests |
@@ -77,7 +81,7 @@ Use the relevant lessons in the independent HETFS C Programming programme:
 
 | ID | Competency | Required evidence |
 | --- | --- | --- |
-| CPP-01 | Syntax | Independently written program |
+| CPP-01 | Syntax | Correct, compiling code |
 | CPP-02 | Program structure | Organised source and explanation |
 | CPP-03 | Functions | Parameters and return values |
 | CPP-04 | References | Implementation and explanation |
@@ -98,7 +102,7 @@ Use the relevant lessons in the independent HETFS C Programming programme:
 | LNX-05 | Git | Clone, commit and inspect history |
 | LNX-06 | Compilation | Build C++ with Clang |
 | LNX-07 | Diagnostics | Fix a compilation problem from diagnostics |
-| LNX-08 | Build tools | Build with CMake and Ninja |
+| LNX-08 | Build tools | Configure and build with CMake and Ninja |
 | LNX-09 | Testing | Run tests and explain failures |
 | LNX-10 | Debugging | Investigate and correct a defect |
 | LNX-11 | Documentation | Find, cite and apply references |
@@ -122,19 +126,27 @@ One shared diagnostic records a result for each competency.
 
 | Activity | Hours |
 | --- | ---: |
-| Independent practical assessment | 6 |
+| Simple Calculator modification | 1 |
+| Personal Expense Calculator modification | 1 |
+| Basic Inventory Counter modification | 1 |
+| Technical workflow and outstanding competencies | 3 |
 | Explanation and demonstration | 2 |
 | Assessor review and feedback | 2 |
+| **Total** | **10** |
 
-Extend assessment if evidence cannot be collected reliably. Valid Week 4 evidence is retained.
+- Each modification is unseen, completed independently and observed by an assessor.
+- Variants are equivalent and test only foundation competencies.
+- The learner builds, tests, verifies and explains each change.
+- Competencies the modifications do not show are assessed separately in the workflow block.
+- Valid Week 4 evidence is retained.
+- Extend assessment if reliable evidence cannot be collected in time.
 
 ### Conditions
 
-Official documentation, approved references, compilers, and testing and debugging tools are permitted. AI or human help with implementing or debugging assessed work is not. AI may support learning.
-
-### Project evidence
-
-Submit source, build configuration, Clang build output, execution results, test results, debugging evidence, Git history and basic documentation. Explain and demonstrate the work.
+- Permitted: official documentation, approved references, compilers, build, testing and debugging tools.
+- Not permitted: AI generating, completing, debugging or modifying assessed work.
+- Not permitted: solutions or task-specific guidance from other people.
+- AI-assisted learning is permitted during instruction.
 
 ## Decisions
 
@@ -142,7 +154,7 @@ Assess execution, understanding, independence and verification.
 
 | Outcome | Meaning |
 | --- | --- |
-| Competent | All criteria met with attributable evidence |
+| Competent | All criteria met with attributable evidence, including independent performance |
 | Not Yet Competent | One or more criteria not met |
 | Insufficient Evidence | A reliable decision is not possible |
 
@@ -163,11 +175,12 @@ Entry to the core programme requires all three projects and **Competent** for al
 
 **Planned**
 
+- A separate assessment specification will hold pass criteria and modification variants. Keep the variants private.
 - Tool versions will come from `tooling/versions.env`; verify the file before relying on it.
 - Update the [curriculum overview](../docs/index.md), which describes a 51-week programme.
 
 **Unresolved**
 
-- Observable pass criteria for each competency.
-- How independence is verified for project code written during instruction.
+- Observable pass criteria for each competency. Define these before the first summative assessment.
+- Whether the Week 6 time split is sufficient. Pilot it first.
 - Availability of the referenced C Programming lessons.
