@@ -1,43 +1,100 @@
 # Wireframe
 
-Bare metal to the wire. A 17-module Linux systems programming programme in C++, Rust and Zig, from toolchains and memory ownership through system calls and networking to a hardened, persistent Redis-style server.
+**Bare metal to the wire.**
+
+Wireframe is a 17-module Linux systems development programme covering C++, Linux internals, Rust, and Zig. It develops the skills to design, implement, debug, measure, and harden systems software.
+
+The programme culminates in a persistent network key-value server.
 
 ## Start here
 
-- [Curriculum](docs/index.md): scope, prerequisites, modules, stage gates, progress and logs. This is the single source of truth.
-- [Laboratory specification](docs/laboratory.md): tool versions, environments and checks. It describes the design, not finished tooling.
+- [**Curriculum**](docs/index.md) — the authoritative programme plan: scope, prerequisites, modules, dependencies, stage gates, and assessment criteria.
+- [**Laboratory specification**](docs/laboratory.md) — the technical design for tool versions, execution environments, infrastructure, and validation.
 
-## Programme
+The curriculum is the single source of truth for programme requirements. The laboratory specification defines the intended technical environment; its presence does not mean that all laboratory tooling has been implemented.
 
-- 5 stages, 17 modules
-- About 51 weeks at 10–15 hours per week
-- Linux only
-- Capstone: build, test, harden, profile and document a key-value server
+## Programme overview
 
-A module is Done only when every deliverable and exit criterion is verified. Reading alone does not count.
+| Property | Description |
+|---|---|
+| Modules | 17 |
+| Stages | 5 |
+| Estimated duration | 51 weeks |
+| Weekly workload | 10–15 hours |
+| Platform | Linux |
+| Primary architecture | x86-64 |
+| Languages | C++, Rust, and Zig |
+| Capstone | Persistent network key-value server |
 
-Wireframe is not a general programming course or a distribution administration course.
+The duration is an estimate, not a deadline. Module durations may change only when supported by evidence and approved through the programme's change process.
 
-## Repository layout
+## Learning objectives
 
-```text
+The programme develops practical competence in:
+
+- Compiler toolchains, linking, and executable formats.
+- C++ memory management, ownership, and resource lifetimes.
+- Debugging, sanitizers, and memory analysis.
+- Linux system calls, files, processes, and signals.
+- Virtual memory, page faults, threads, and atomics.
+- TCP networking and event-driven I/O.
+- `epoll`, `io_uring`, and system observability.
+- Rust ownership, `no_std`, asynchronous programming, and FFI.
+- Zig memory management and compile-time programming.
+- Software hardening, fuzzing, profiling, and performance analysis.
+- Building and validating a persistent network service.
+
+Wireframe is not a general-purpose programming course, a Linux distribution administration course, a certification programme, or an exam-preparation course.
+
+Its scope excludes orchestration, high-performance computing, GPU programming, and Python. It is maintained separately from the Systems Engineering Programme.
+
+## Programme principles
+
+- Complete module deliverables and verify every exit criterion before marking a module **Done**.
+- Complete each stage gate before proceeding to the next stage.
+- Follow documented module dependencies.
+- Use stable, pinned tool versions.
+- Do not weaken assessment requirements to complete a module.
+- Record approved changes, waivers, and unsupported capabilities.
+- Report skipped tests with reasons. A skipped test is not a passing test.
+- Base performance conclusions on reproducible measurements.
+
+See the [curriculum](docs/index.md) for the complete rules and assessment requirements.
+
+## Repository structure
+
+```
 wireframe/
+├── .github/
+│   └── workflows/
+├── docs/
+│   ├── index.md
+│   └── laboratory.md
+├── labs/                  # Laboratory exercises
+├── tooling/               # Toolchain and environment scripts
+├── tests/                 # Laboratory and infrastructure tests
+├── Makefile
 ├── README.md
 ├── CONTRIBUTING.md
-├── LICENSE          # MIT, code
-├── LICENSE-docs     # CC BY 4.0, written content
-└── docs/
-    ├── index.md
-    └── laboratory.md
+├── LICENSE
+└── LICENSE-docs
 ```
 
-`labs/` and `logs/` will be added when work needs them.
+The `labs/`, `tooling/`, `tests/`, and `.github/` directories describe the intended project structure. Their implementation must be validated against the milestones in the [laboratory specification](docs/laboratory.md).
 
 ## Contributing
 
-Corrections and focused improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+Corrections and verifiable improvements are welcome.
 
-## License
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or submitting a pull request. The curriculum structure, module dependencies, and assessment requirements remain fixed during programme execution unless a demonstrated error justifies a reviewed change.
 
-- Code: [MIT License](LICENSE)
-- Written content: [Creative Commons Attribution 4.0 International](LICENSE-docs)
+## Licensing
+
+This repository separates software licensing from written educational content:
+
+- **Software and code** — [MIT License](LICENSE).
+- **Written documentation and educational content** — [Creative Commons Attribution 4.0 International](LICENSE-docs).
+
+Code samples in documentation are licensed under MIT ([LICENSE](LICENSE)); documentation prose is licensed under CC BY 4.0 ([LICENSE-docs](LICENSE-docs)). Third-party materials remain subject to their respective licenses.
+
+See the license files for the applicable terms.
