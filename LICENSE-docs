@@ -1,22 +1,78 @@
 # Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-Copyright © 2026 HETFS LTD and contributors
+**Documentation license** — for written documentation and educational content in this repository.
 
-## Coverage
+Copyright © 2026 HETFS LTD and contributing authors.
 
-The written documentation and educational content in this repository is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+## 1. Scope
 
-Source code, including code blocks in documentation, is licensed under the [MIT License](LICENSE). Third-party material remains under its own terms.
+Unless a file or individual item states otherwise, original written documentation and educational content created for this repository is licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-## Summary
+This includes original:
 
-You may copy, redistribute and adapt the material in any medium or format, for any purpose, including commercially.
+- Documentation prose and explanations.
+- Curriculum descriptions and learning materials.
+- Educational tables and diagrams.
+- Written laboratory instructions.
+- Project-specific educational examples that are not source code.
 
-- **Attribution:** give appropriate credit, link to the license and indicate any changes. Do not suggest that the licensor endorses you or your use.
-- **No additional restrictions:** do not apply legal terms or technological measures that stop others doing what the license permits.
+## 2. Software and source code
 
-Suggested attribution:
+Software, scripts, source files, and original source-code examples in documentation are licensed under the [MIT License](LICENSE).
 
-> "Wireframe" by HETFS LTD and contributors, licensed under CC BY 4.0. Add a link to the source and note any changes.
+| Content type | License |
+|---|---|
+| Documentation prose and educational material | CC BY 4.0 (this file) |
+| Software and source code, including original code examples | MIT ([LICENSE](LICENSE)) |
 
-This summary is not the license. The [full legal code](https://creativecommons.org/licenses/by/4.0/legalcode) governs, including its warranty disclaimer and limitation of liability.
+Where a file contains both prose and code, each part follows its applicable license.
+
+See the MIT License for its complete terms.
+
+## 3. Third-party material
+
+Third-party content is not automatically covered by either repository license.
+
+External code, quotations, images, diagrams, datasets, references, and other materials remain subject to their respective copyright and licensing terms.
+
+Contributors must:
+
+- Have the right to submit material they contribute.
+- Preserve required copyright notices and attribution.
+- Identify applicable third-party licenses and restrictions.
+- Provide source references where appropriate.
+- Avoid presenting third-party material as original HETFS LTD content.
+
+Where a specific file or item carries a separate license notice, that notice takes precedence for the identified material.
+
+## 4. Permissions and conditions
+
+Under CC BY 4.0, you may share and adapt covered material for any purpose, including commercial use.
+
+You must:
+
+- Give appropriate credit to the original creator.
+- Provide a link to the [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/).
+- Indicate whether changes were made.
+- Avoid implying that the original creator endorses you or your use.
+- Avoid applying additional legal terms or technological measures that restrict permissions granted by the license.
+
+Read the [official CC BY 4.0 deed](https://creativecommons.org/licenses/by/4.0/) for a summary of the permissions and conditions.
+
+## 5. Suggested attribution
+
+When reusing original Wireframe educational content, use an attribution such as:
+
+> "Wireframe" by HETFS LTD and contributing authors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source: [https://github.com/hetfs/wireframe](https://github.com/hetfs/wireframe). Changes were made where applicable.
+
+Adapt the attribution to identify the specific material and its original authors when that information is available.
+
+## 6. Full license
+
+This document provides a summary of the repository's documentation licensing boundary. It does not replace the official license.
+
+The full legal code governs:
+
+[https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)
+
+The MIT License governs software and source code: [LICENSE](LICENSE).
