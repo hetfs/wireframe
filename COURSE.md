@@ -12,7 +12,7 @@ Out of scope: distribution administration, orchestration, HPC, GPU, Python and c
 
 | Component | Planning baseline | Workload |
 | --- | ---: | --- |
-| [Foundation Pathway](../module-00/index.md) | 6 weeks | 10 hours per week (60 hours) |
+| [Foundation Pathway](module-00/index.md) | 6 weeks | 10 hours per week (60 hours) |
 | Core programme | 72 weeks | 10–15 hours per week |
 | Combined | 78 weeks | |
 
@@ -34,13 +34,13 @@ Week counts are estimates, not deadlines or completion caps. Learners may finish
 
 ## Prerequisites
 
-Entry requires all 28 competencies defined in the [Foundation Pathway](../module-00/index.md), shown through the pathway or equivalent evidence.
+Entry requires all three foundation projects and **Competent** decisions for all 28 competencies, as defined in the [Foundation Pathway](module-00/index.md).
 
 Advanced templates, in-depth move semantics, custom allocators, concurrency and system-call programming are not entry requirements.
 
 ## Environment
 
-The [laboratory specification](laboratory.md) defines versions, execution environments, permissions and checks.
+The [laboratory specification](LABORATORY.md) defines versions, execution environments, permissions and checks.
 
 | Decision | Choice |
 | --- | --- |
