@@ -104,3 +104,11 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
   - [ ] **Parallel:** run both unchanged.
   - [ ] **Remap:** move M08–M10 to its networking block and M12–M15 to its languages block; omit other modules.
   - [ ] **Drop:** do not integrate; record the reason.
+
+## Logs
+
+### Change log
+
+| Date | Change | Reason | Modules |
+| --- | --- | --- | --- |
+| | | | |
