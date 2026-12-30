@@ -1,4 +1,5 @@
- # Wireframe Laboratory Specification
+<!-- FILE: docs/laboratory.md -->
+# Wireframe Laboratory Specification
 
 **Status:** Design specification
 **Platform:** Linux only
@@ -96,27 +97,33 @@ A missing or unverified version is an outstanding implementation requirement, no
 
 The following dependencies must be considered when building the manifest.
 
-| Category | Dependencies | Version requirement |
-|---|---|---|
-| C and C++ toolchains | Clang, GCC, Binutils | Exact stable versions |
-| Build system | Make, CMake, Ninja | Exact stable versions |
-| Rust | Rust toolchain and required components | Exact stable version |
-| Zig | Zig compiler | Exact stable version |
-| Virtual machine | QEMU | Exact stable version |
-| Linux asynchronous I/O | liburing | Exact stable version |
-| Debugging | GDB | Exact stable version |
-| Memory analysis | Valgrind | Exact stable version |
-| System-call inspection | strace | Exact stable version |
-| Observability | bpftrace, perf | Exact version and kernel compatibility |
-| Fuzzing | Clang libFuzzer; AFL++ optional | Exact stable version |
-| Shell validation | ShellCheck | Exact stable version |
-| Documentation quality | Vale and Markdown linters | Exact stable versions |
-| Rust dependencies | Cargo crates | Exact resolution in `Cargo.lock` |
-| Container environment | Base image | Stable release pinned by digest |
-| CI | GitHub Actions | Full commit SHA |
-| Guest environment | Linux kernel | Exact stable release recorded |
+| Category | Dependencies | Version requirement | Provenance |
+|---|---|---|---|
+| C and C++ toolchains | Clang, GCC | Exact stable versions | Upstream release |
+| Binary utilities | Binutils (`readelf`, `nm`, `objdump`, `ldd`) | Tracks the parent dependency | Bundled with Binutils |
+| Compiler extras | `clang-tidy`, `clang-format`, static analyzer | Tracks the parent dependency | Bundled with Clang |
+| Build system | Make, CMake, Ninja | Exact stable versions | Upstream release or distribution |
+| Rust | Rust toolchain and required components | Exact stable version | Upstream release |
+| Rust crates | Tokio, `bindgen`, `cbindgen`, `cxx` | Exact resolution in `Cargo.lock` | crates.io |
+| Rust exercises | Rustlings | Exact stable version | Upstream release |
+| Zig | Zig compiler | Exact stable version | Upstream release |
+| Virtual machine | QEMU | Exact stable version | Upstream release |
+| Linux asynchronous I/O | liburing | Exact stable version | Upstream release |
+| Debugging | GDB | Exact stable version | Upstream release or distribution |
+| Memory analysis | Valgrind | Exact stable version | Upstream release |
+| System-call inspection | strace | Exact stable version | Upstream release |
+| Observability | bpftrace, perf | Exact version and kernel compatibility | Upstream release or distribution |
+| Profiling scripts | FlameGraph scripts | Exact commit hash | Upstream repository |
+| Fuzzing | Clang libFuzzer; AFL++ optional | Exact stable version | Bundled with Clang; upstream for AFL++ |
+| Shell validation | ShellCheck | Exact stable version | Upstream release or distribution |
+| Documentation quality | Vale and Markdown linters | Exact stable versions | Upstream release or distribution |
+| Container environment | Base image | Stable release pinned by digest | Distribution image |
+| CI | GitHub Actions | Full commit SHA | Marketplace |
+| Guest environment | Linux kernel | Exact stable release recorded | Upstream release |
 
 Add any additional dependency to the manifest before using it in a required exercise.
+
+Some tools ship as part of another dependency — `clang-tidy` and `clang-format` ship with Clang; `readelf`, `nm`, `objdump`, and `ldd` ship with Binutils. Record the parent dependency version and treat the tool's version as tracking it. Document any exercise where the exact tool version affects the outcome.
 
 `perf` must match the running kernel. Kernel-dependent tools must check runtime support rather than assuming that the installed tool version guarantees the required kernel functionality.
 
@@ -403,7 +410,7 @@ Laboratory commands use consistent exit-code semantics:
 | `0` | All required checks passed |
 | `1` | A required check failed |
 | `2` | Invalid usage or configuration |
-| `3` | One or more checks were skipped or unsupported; required checks passed |
+| `3` | One or more optional checks were skipped or unsupported; all required checks passed |
 
 A skipped test is not a passing test.
 
@@ -411,18 +418,31 @@ If a check cannot run because of missing permissions, unsupported hardware, or u
 
 Do not convert skipped tests into successful test results.
 
-### 6.3 CI exit-code handling
+### 6.3 Check classification and CI handling
 
-Standard shell and GitHub Actions execution treats nonzero exit codes as failures. Therefore, a command returning `3` must not be passed directly to a workflow step that expects a zero exit status.
+Exit code `3` is only for skipped or unsupported **optional** checks. A required check that cannot execute must not reduce to exit code `3`.
+
+Each check must declare its classification before it runs.
+
+| Classification | Passed | Failed | Skipped | Unsupported |
+|---|---|---|---|---|
+| Required | Pass | Fail | Fail | Fail |
+| Optional | Pass | Fail | Warning | Warning |
+
+A required check that cannot execute blocks the gate. An optional check that cannot execute produces a warning. A check — required or optional — that runs and fails produces a failure.
+
+Standard shell and GitHub Actions execution treats nonzero exit codes as failures. A command returning `3` must not be passed directly to a workflow step that expects a zero exit status.
 
 The CI adapter must:
 
 1. Capture the laboratory command's original exit code.
 2. Preserve the command output.
-3. Record skipped and unsupported checks in the job summary.
-4. Map exit code `3` to a successful workflow step with an explicit warning.
-5. Preserve exit codes `1` and `2` as failures.
-6. Never report skipped or unsupported checks as passed.
+3. Read the classification of each check from the check's declaration.
+4. Apply the classification matrix above.
+5. Record skipped and unsupported checks in the job summary.
+6. Return success only when every required check passed.
+7. Preserve exit codes `1` and `2` as failures.
+8. Never report skipped or unsupported checks as passed.
 
 The workflow must distinguish:
 
@@ -430,9 +450,9 @@ The workflow must distinguish:
 - Failed checks.
 - Skipped checks.
 - Unsupported checks.
-- Incomplete coverage.
+- Incomplete coverage (one or more optional checks did not execute).
 
-A workflow with skipped checks may complete successfully with a warning, but it must not claim complete validation.
+A workflow with skipped optional checks may complete successfully with a warning, but it must not claim complete validation. A workflow with a skipped or unsupported required check must fail.
 
 ## 7. Module environment map
 
@@ -513,15 +533,16 @@ This section defines technical environment constraints. The curriculum remains a
 - Flush and unmap data before measuring relevant cache behaviour.
 - Document measurement limitations and environmental effects.
 
-For page-cache experiments:
+For page-cache experiments, follow the same procedure as the curriculum's M06 card:
 
-1. Use a disk-backed filesystem rather than assuming tmpfs behaves like persistent storage.
-2. Synchronize file data when the experiment requires clean, written data.
+1. Use a disk-backed filesystem, not tmpfs.
+2. `fsync` the file. Eviction does not discard dirty pages.
 3. Unmap the relevant mapping.
 4. Request eviction with `posix_fadvise(..., POSIX_FADV_DONTNEED)`.
 5. Treat the advice as advisory and verify the observed result.
-6. Use global cache eviction only when necessary and explicitly approved.
-7. Record the cache conditions and measurement limitations.
+6. Only if needed, and with explicit approval, run `sync` and write `3` to `/proc/sys/vm/drop_caches`.
+7. Map, access and measure.
+8. Record the cache conditions and measurement limitations.
 
 Writing `3` to `/proc/sys/vm/drop_caches` affects the entire system. It is not a routine laboratory operation and must never be automated.
 
@@ -646,19 +667,64 @@ The *Writing an OS in Rust* tutorial may be used as supplementary reading. It is
 
 The server must document its persistence and durability contract.
 
+#### 8.16.1 Log record format
+
+The append-only log is a sequence of length-prefixed, self-describing records. Each record has the following layout:
+
+| Offset | Size | Field | Value |
+|---|---|---|---|
+| 0 | 4 | `magic` | ASCII `WFRM` (`0x57 0x46 0x52 0x4D`) |
+| 4 | 1 | `version` | Format version; `0x01` for the initial format |
+| 5 | 1 | `type` | Record type; see table below |
+| 6 | 2 | `reserved` | Must be `0x0000` |
+| 8 | 8 | `sequence` | Monotonic `u64`, little-endian |
+| 16 | 4 | `length` | Payload length in bytes, little-endian `u32` |
+| 20 | `length` | `payload` | Serialized command or value |
+| 20 + L | 4 | `crc32c` | CRC-32C over bytes `0` through `19 + L` |
+
+Record types:
+
+| Value | Type | Payload |
+|---|---|---|
+| `0x01` | `SET` | Key length (`u32`), key bytes, value length (`u32`), value bytes |
+| `0x02` | `DEL` | Key length (`u32`), key bytes |
+| `0x03` | `EXPIRE` | Key length (`u32`), key bytes, absolute expiry (`u64`) |
+| `0x04` | `FLUSH` | Empty |
+
+Constraints:
+
+- Minimum record size: 24 bytes (header + checksum, empty payload).
+- Maximum record size: 16 MiB (`0x0100_0000`). A record whose `length` field exceeds the maximum is corruption and must be rejected.
+- `crc32c` uses the Castagnoli polynomial (`0x1EDC6F41`) with reflected input and output and the standard init and final XOR (`0xFFFFFFFF`).
+- `sequence` must be strictly increasing across the log.
+- `magic`, `version`, `type`, and `length` are fixed before the payload; the checksum covers all bytes of the record except itself.
+
+#### 8.16.2 Recovery rules
+
+- **Incomplete final record** — EOF reached while reading the header, or the payload is shorter than declared. The record was never acknowledged (acknowledgement only happens after the record is fully written), so it is discarded and replay stops.
+- **Checksum failure** — a record with a well-formed header and complete payload whose CRC-32C does not match. This is corruption, whether final or not. Replay stops and the server refuses further writes.
+- **Invalid header** — bad `magic`, unsupported `version`, unknown `type`, oversized `length`, or non-monotonic `sequence`. This is corruption. Replay stops and the server refuses further writes.
+- **Corruption in the middle of the log** — always an error. Records are never silently skipped.
+- **Recovery after corruption** — the server does not resume writes after detecting corruption without operator intervention. The error is logged with the file offset and a description.
+
+#### 8.16.3 Durability contract
+
+The server must document its persistence and durability contract.
+
 Requirements:
 
-- Define the log record format.
+- Define the log record format (see above).
 - Append complete serialized records before acknowledging mutations.
 - Handle partial writes and `EINTR`.
 - Treat unrecoverable append failures as a reason to stop accepting writes.
 - Document the configured synchronization policy.
 - Distinguish process termination from kernel crash and power loss.
 - Synchronize the parent directory after creating the log file.
-- Reject corruption in the middle of the log.
-- Handle an incomplete final record according to the documented recovery policy.
+- Detect and discard an incomplete final record during replay.
+- Treat corruption in the middle of the log as an error.
+- Never silently skip corrupted records.
 - Report write and synchronization errors to clients.
-- Stop accepting writes after an unrecoverable background synchronization failure.
+- After an unrecoverable background synchronization failure, stop accepting writes **and log an error** describing the failure.
 
 The synchronization policy must distinguish:
 
@@ -676,11 +742,14 @@ Tests must cover:
 - Process termination and restart.
 - Incomplete final records.
 - Corruption in the middle of the log.
+- Bad checksum on a complete record.
+- Bad magic, version, type, or oversized length.
+- Non-monotonic sequence number.
 - Partial writes.
 - Interrupted writes.
 - Write failures.
 - Synchronization failures.
-- Background synchronization failures.
+- Background synchronization failures (including the logged error).
 - Recovery behaviour after an interrupted operation.
 
 `SIGKILL` tests process termination. It does not simulate a kernel crash or power loss. Those scenarios must be described separately, and any simulation must be labelled as such.
@@ -749,7 +818,7 @@ It must:
 - Report unavailable tests explicitly.
 - Distinguish passed, failed, skipped, and unsupported checks.
 - Never report skipped tests as passed.
-- Follow the exit-code adapter in §6.3.
+- Follow the classification matrix and exit-code adapter in §6.3.
 
 ## 10. Implementation milestones
 
@@ -757,7 +826,7 @@ Each milestone must be validated before starting the next.
 
 | Milestone | Deliverable | Completion criteria |
 |---|---|---|
-| 1. Foundation | Layout, manifest, Makefile | Manifest parses and configuration validates |
+| 1. Foundation | Layout, manifest, Makefile | Manifest parses, configuration validates, integration test passes |
 | 2. Doctor | `doctor.sh` | All statuses tested; host remains unchanged |
 | 3. Bootstrap | `bootstrap.sh` and commands | Safe to repeat; invalid arguments rejected |
 | 4. Container | `Containerfile` | Pinned userspace dependencies build and pass checks |
@@ -769,6 +838,8 @@ Each milestone must be validated before starting the next.
 | 7d. Modules | M12–M15 laboratories | Stage 4 labs build and pass; unsupported checks documented |
 | 7e. Modules | M16–M17 laboratories | Capstone scaffolding and tests pass |
 | 8. CI | Workflows and tests | Checks run; skips and failures are explicit |
+
+Milestone 1 requires an integration test — not only version checks — because a pinned compiler can still be incompatible with a newer kernel or another pinned dependency.
 
 Milestones 7a–7e are validated at each stage gate. A stage's labs are created before that stage begins, per the curriculum's rule — labs are not pre-created for stages the learner has not started.
 
@@ -811,8 +882,8 @@ A version update must preserve the programme's stable-toolchain policy and must 
 ### Boot and kernel
 
 - [Limine bootloader](https://github.com/limine-bootloader/limine)
-- [Limine boot protocol](https://github.com/limine-bootloader/limine/blob/trunk/PROTOCOL.md)
-- [Rust platform support](https://doc.rust-lang.org/rustc/platform-support.html)
+- [Limine boot protocol](https://github.com/limine-bootloader/limine-protocol/blob/trunk/PROTOCOL.md)
+- [Rust `x86_64-unknown-none` target support](https://doc.rust-lang.org/rustc/platform-support/x86_64-unknown-none.html)
 - [QEMU downloads](https://www.qemu.org/download/)
 - [Linux kernel](https://kernel.org/)
 
