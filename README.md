@@ -46,7 +46,9 @@ The programme develops practical competence in:
 
 Wireframe is not a general-purpose programming course, a Linux distribution administration course, a certification programme, or an exam-preparation course.
 
-Its scope excludes orchestration, high-performance computing, GPU programming, and Python. It is maintained separately from the Systems Engineering Programme.
+Its scope excludes orchestration, high-performance computing, GPU programming, and Python.
+
+Wireframe is currently maintained as a separate programme. Its future relationship with the Systems Engineering Programme remains undecided.
 
 ## Programme principles
 
@@ -80,7 +82,7 @@ wireframe/
 └── LICENSE-docs
 ```
 
-The `labs/`, `tooling/`, `tests/`, and `.github/` directories describe the intended project structure. Their implementation must be validated against the milestones in the [laboratory specification](docs/laboratory.md).
+The `labs/`, `tooling/`, `tests/`, `Makefile`, and `.github/` entries describe the intended project structure. Their implementation must be validated against the milestones in the [laboratory specification](docs/laboratory.md).
 
 ## Contributing
 
