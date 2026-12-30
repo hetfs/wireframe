@@ -25,7 +25,7 @@ The learner will design, implement, debug, profile and harden Linux software, en
 
 Out of scope: distribution administration, orchestration, HPC, GPU and Python. Wireframe is not a certification or exam-preparation course.
 
-It is separate from the Systems Engineering Programme.
+Wireframe is currently maintained as a separate programme. Its future relationship with the Systems Engineering Programme remains undecided.
 
 Unresolved: programme mapping. This decision must be recorded before the programme is integrated with the Systems Engineering Programme.
 
@@ -594,6 +594,20 @@ If no real bug appears, seed one and label it as seeded.
 - [ ] `SIGHUP` reload and `SIGTERM` graceful shutdown
 
 Optional: `sd_notify` readiness with a `Type=notify` unit.
+
+**Record format**
+
+Log records must be self-describing and integrity-checked. Each record must include:
+
+- Record magic and format version
+- Record type
+- Sequence number
+- Payload length and payload
+- Checksum covering the full record
+
+The checksum algorithm, coverage, and maximum accepted record length must be defined. Sequence numbers must be strictly increasing.
+
+Full record format, recovery rules, and durability requirements: see [laboratory.md](laboratory.md) §8.16.
 
 **Durability contract**
 
