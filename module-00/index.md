@@ -1,6 +1,6 @@
 # Foundation Pathway
 
-Defines the entry-readiness requirements for the Wireframe Systems Engineering Programme.
+Defines the entry-readiness requirements for the [Wireframe core programme](../COURSE.md).
 
 ## Scope
 
@@ -9,7 +9,7 @@ For learners with any level of experience, including none. Learners progress by 
 | Property | Requirement |
 | --- | --- |
 | Standard duration | 6 weeks at 10 hours (60 hours) |
-| Language | C++ |
+| Language | C++20 |
 | Environment | Linux |
 | Compiler | Clang (mandatory), GCC (supplementary) |
 | Mandatory projects | 3 |
@@ -88,7 +88,7 @@ Projects are supporting evidence. A working project does not by itself establish
 | CPP-05 | Standard library | Use of `std::string` and `std::vector` |
 | CPP-06 | Classes | Working class-based implementation |
 | CPP-07 | Object lifetime | Demonstration and explanation |
-| CPP-08 | RAII | Introductory example and explanation |
+| CPP-08 | RAII | Small class that acquires a resource in its constructor and releases it in its destructor, with explanation |
 | CPP-09 | Compilation and linking | Multi-file build with documented commands |
 
 ### Linux
@@ -137,7 +137,7 @@ One shared diagnostic records a result for each competency.
 - Each modification is unseen, completed independently and observed by an assessor.
 - Variants are equivalent and test only foundation competencies.
 - The learner builds, tests, verifies and explains each change.
-- Competencies the modifications do not show are assessed separately in the workflow block.
+- Competencies the modifications do not show, including the RAII task, are assessed in the workflow block.
 - Valid Week 4 evidence is retained.
 - Extend assessment if reliable evidence cannot be collected in time.
 
@@ -175,9 +175,8 @@ Entry to the core programme requires all three projects and **Competent** for al
 
 **Planned**
 
-- A separate assessment specification will hold pass criteria and modification variants. Keep the variants private.
+- An assessment specification will hold pass criteria and modification variants. Keep the variants private.
 - Tool versions will come from `tooling/versions.env`; verify the file before relying on it.
-- Update the [curriculum overview](../docs/index.md), which describes a 51-week programme.
 
 **Unresolved**
 
