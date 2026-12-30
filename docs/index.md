@@ -2,22 +2,9 @@
 
 A 17-module Linux systems development programme from HETFS, covering C++, Linux internals, Rust and Zig.
 
-Workload: 51 weeks at 10–15 hours per week. Week counts are estimates, not deadlines.
+**Workload:** 51 weeks at 10–15 hours per week. Week counts are estimates, not deadlines.
 
-## Contents
-
-- [Scope](#scope)
-- [Rules](#rules)
-- [Prerequisites](#prerequisites)
-- [Environment](#environment)
-- [Laboratory](#laboratory)
-- [Dashboard](#dashboard)
-- [Stage 1: Meet the machine](#stage-1-meet-the-machine)
-- [Stage 2: Talk to the kernel](#stage-2-talk-to-the-kernel)
-- [Stage 3: Scale without dying](#stage-3-scale-without-dying)
-- [Stage 4: Rust, Zig and safety](#stage-4-rust-zig-and-safety)
-- [Stage 5: Capstone](#stage-5-capstone)
-- [Logs](#logs)
+[Scope](#scope) · [Rules](#rules) · [Prerequisites](#prerequisites) · [Environment](#environment) · [Dashboard](#dashboard) · [Stage 1](#stage-1-meet-the-machine) · [Stage 2](#stage-2-talk-to-the-kernel) · [Stage 3](#stage-3-scale-without-dying) · [Stage 4](#stage-4-rust-zig-and-safety) · [Stage 5](#stage-5-capstone) · [Logs](#logs)
 
 ## Scope
 
@@ -25,24 +12,24 @@ The learner will design, implement, debug, profile and harden Linux software, en
 
 Out of scope: distribution administration, orchestration, HPC, GPU and Python. Wireframe is not a certification or exam-preparation course.
 
-Wireframe is currently maintained as a separate programme. Its future relationship with the Systems Engineering Programme remains undecided.
+**Unresolved: programme mapping.** Wireframe is maintained separately. Before integrating it with the Systems Engineering Programme, choose one and record it in the change log:
 
-Unresolved: programme mapping. This decision must be recorded before the programme is integrated with the Systems Engineering Programme.
-
-- [ ] **Parallel:** run Wireframe alongside the Systems Engineering Programme without changing either curriculum.
-- [ ] **Remap:** move M08–M10 to the networking block and M12–M15 to the languages block; drop the remaining Wireframe modules from the integrated programme.
-- [ ] **Drop:** do not integrate Wireframe into the Systems Engineering Programme. Record the reason in the change log.
+- [ ] **Parallel:** run both without changing either curriculum.
+- [ ] **Remap:** move M08–M10 to the networking block and M12–M15 to the languages block; drop the rest from the integrated programme.
+- [ ] **Drop:** do not integrate; record the reason.
 
 ## Rules
 
-- A module is **Done** only when every deliverable and exit criterion is checked and verified.
+- A module is **Done** only when every deliverable and exit criterion is verified.
 - Complete a stage gate before starting the next stage.
 - Record waivers, swaps and scope changes in the change log.
 - Track status, dates and hours only in the dashboard.
-- Pin the latest stable release of each tool at programme start; keep the pin unless a version-bump is approved. No nightly, development, preview, release-candidate or unstable builds.
-- If the pinned stable tool does not work for an exercise, mark it unsupported. Do not substitute an older release.
+- Use only the latest stable release of every tool and dependency, pinned to an exact version.
+- When a newer stable release appears, update and retest before starting the next module.
+- No nightly, development, preview or release-candidate builds, and no unstable features.
+- If the latest release fails an exercise, mark it unsupported. Do not downgrade.
 - Do not weaken an assessment requirement to complete a module.
-- Record unsupported capabilities and skipped tests with their reasons. A skipped test is not a passing test.
+- Record skipped and unsupported tests with reasons. A skipped test is not a pass.
 
 ## Prerequisites
 
@@ -51,25 +38,19 @@ Unresolved: programme mapping. This decision must be recorded before the program
 - [ ] Git basics
 - [ ] How source becomes object files and executables
 
-For gaps, use a C++ course, an LFCS-level Linux course or *CS:APP* Chapter 1.
+For gaps, use a C++ course, an LFCS-level Linux course or CS:APP Chapter 1.
 
 ## Environment
 
-See the [laboratory specification](laboratory.md) for versions, execution environments, permissions and checks.
+The [laboratory specification](laboratory.md) defines versions, execution environments, permissions and checks.
 
 | Decision | Choice |
 |---|---|
 | Platform | Linux; x86-64 primary |
-| C++ | C++20, chosen deliberately; tool-version rules do not change the language standard |
+| C++ | C++20, a deliberate language-standard choice |
 | Compilers | Clang primary; GCC compatibility check |
 | Rust and Zig | Latest stable releases |
 | Privileges | Least required; document, approve and restore changes |
-
-**Compiler choice.** Clang is primary because it has the most complete sanitizer suite (M03, M15), ships `clang-tidy`, `clang-format` and the static analyzer, and has kernel parity with GCC. GCC runs as a compatibility check in M01. Rust and Zig use their own toolchains and are unaffected by the choice.
-
-## Laboratory
-
-The laboratory implementation — pinned toolchain, container and VM planes, lab template, per-module harness map, assessment model and CI — is specified in [laboratory.md](laboratory.md).
 
 ## Dashboard
 
@@ -95,7 +76,7 @@ Status: ☐ Not started · ◐ In progress · ⛔ Blocked · ☑ Done
 | M16 | Build the kv-server | 5 | 4 | M08, M09 | ☐ | | | |
 | M17 | Attack, optimize, document | 5 | 4 | M11, M15, M16 | ☐ | | | |
 
-M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch adds about a week; other stretches are not estimated.
+M12 takes 3 weeks if Rustlings is complete (total: 49). The M11 stretch adds about a week; other stretches are not estimated.
 
 | Gate | Date | Decision (proceed, repeat, waiver) |
 |---|---|---|
@@ -104,6 +85,8 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 | Stage 3 | | |
 | Stage 4 | | |
 | Final | | |
+
+---
 
 ## Stage 1: Meet the machine
 
@@ -126,7 +109,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] C++ program with at least three translation units
 - [ ] One Makefile with dynamic, static and freestanding builds
 - [ ] Clang builds, with GCC checks where applicable
-- [ ] Documented startup code, linker setup and runtime assumptions for the freestanding build
+- [ ] Documented startup code, linker setup and runtime assumptions
 - [ ] `labs/module-01/README.md` with annotated binary inspection
 
 **Exit criteria**
@@ -136,7 +119,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Explain link-time and runtime addresses
 - [ ] Explain the binary's ELF sections
 
-**Resources:** *CS:APP* Ch. 7; `man 5 elf`, `man ld`
+**Resources:** CS:APP Ch. 7; `man 5 elf`, `man ld`
 
 ### M02: Memory and ownership in C++
 
@@ -163,7 +146,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Explain moved-from state
 - [ ] Write a correct Rule-of-0 class
 
-**Resources:** *Effective Modern C++*; cppreference
+**Resources:** Effective Modern C++; cppreference
 
 ### M03: Debugging and sanitizers
 
@@ -198,6 +181,8 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] M01–M03 are Done
 - [ ] First-five-minutes debugging checklist is written
 
+---
+
 ## Stage 2: Talk to the kernel
 
 ### M04: Files, FDs and syscalls
@@ -226,7 +211,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Explain FD inheritance across `fork` and `exec`
 - [ ] Explain short reads
 
-**Resources:** *TLPI* Ch. 4–5; *OSTEP* Ch. 39; `man 2 syscall`
+**Resources:** TLPI Ch. 4–5; OSTEP Ch. 39; `man 2 syscall`
 
 ### M05: Processes, signals and job control
 
@@ -255,7 +240,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Explain why `printf` is unsafe in a signal handler
 - [ ] Control what happens to jobs when the shell exits
 
-**Resources:** *TLPI* Ch. 20–22, 24–27, 34, 44; `man 3 tcsetpgrp`
+**Resources:** TLPI Ch. 20–22, 24–27, 34, 44; `man 3 tcsetpgrp`
 
 ### M06: Virtual memory and page faults
 
@@ -269,13 +254,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Demand paging, copy-on-write, minor and major faults
 - [ ] `getrusage`, `mlock` and page cache eviction
 
-**Eviction procedure** (disk-backed filesystem, not tmpfs)
-
-1. `fsync` the file.
-2. Unmap it.
-3. Request eviction with `posix_fadvise(..., POSIX_FADV_DONTNEED)`; this is advisory.
-4. Only if needed, and with approval, run `sync` and write `3` to `/proc/sys/vm/drop_caches`. This affects the whole system.
-5. Map, access and measure.
+Follow the eviction procedure in [laboratory.md](laboratory.md).
 
 **Deliverables**
 
@@ -291,7 +270,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Explain copy-on-write
 - [ ] Explain the effect of cache state and readahead
 
-**Resources:** *OSTEP* Ch. 13–22; *CS:APP* Ch. 9; `man 2 mmap`
+**Resources:** OSTEP Ch. 13–22; CS:APP Ch. 9; `man 2 mmap`
 
 ### M07: Threads and atomics
 
@@ -321,12 +300,14 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Explain condition variable predicates
 - [ ] Explain what a second producer breaks
 
-**Resources:** *C++ Concurrency in Action* Ch. 1–5; *OSTEP* Ch. 25–31; `man 2 futex`
+**Resources:** C++ Concurrency in Action Ch. 1–5; OSTEP Ch. 25–31; `man 2 futex`
 
 ### Stage 2 gate
 
 - [ ] M04–M07 are Done
 - [ ] Explain how a syscall differs from a function call
+
+---
 
 ## Stage 3: Scale without dying
 
@@ -356,7 +337,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Handle partial writes without a helper library
 - [ ] Explain `TIME_WAIT` and `SO_REUSEADDR`
 
-**Resources:** *Beej's Guide*; *TLPI* Ch. 56–61; `man 7 tcp`
+**Resources:** Beej's Guide; TLPI Ch. 56–61; `man 7 tcp`
 
 ### M09: Event loops with epoll
 
@@ -439,10 +420,10 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 
 - [ ] Answer "where is the time going?" with data
 - [ ] Explain how inlining affects profiles
-- [ ] Explain what `perf_event_paranoid` permits and why it matters
+- [ ] Explain what `perf_event_paranoid` controls
 - [ ] Choose between `perf`, tracing and instrumentation
 
-**Resources:** *Systems Performance* Ch. 4–5, 13; FlameGraph scripts
+**Resources:** Systems Performance Ch. 4–5, 13; FlameGraph scripts
 
 ### Stage 3 gate
 
@@ -450,15 +431,15 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Benchmarks run from a script
 - [ ] Compare blocking, `epoll` and io_uring designs
 
+---
+
 ## Stage 4: Rust, Zig and safety
 
 ### M12: Rust ownership and `no_std`
 
 **Goal:** apply Rust ownership to a freestanding kernel.
 
-**Boot architecture:** use the Limine boot protocol, the stable Rust target `x86_64-unknown-none` and QEMU. The kernel is built as an ELF image for the bootloader. QEMU TCG is the required execution path; KVM is optional.
-
-The boot path must pass a prototype test before the laboratory implementation is considered validated. Do not use custom target JSON with `build-std`, nightly Rust or `RUSTC_BOOTSTRAP`.
+**Boot path:** Limine, stable Rust, `x86_64-unknown-none`, an ELF image and QEMU. TCG is required; KVM is optional. The path is **unvalidated** until a prototype boots. No custom target JSON, `build-std`, nightly or `RUSTC_BOOTSTRAP`.
 
 **Topics**
 
@@ -467,23 +448,23 @@ The boot path must pass a prototype test before the laboratory implementation is
 - [ ] `core`, `alloc` and `std`
 - [ ] Panic handlers and global allocators
 - [ ] `unsafe` and soundness
-- [ ] Stable freestanding targets and the Limine-to-QEMU boot flow
+- [ ] Limine-to-kernel handoff
 
 **Deliverables**
 
-- [ ] Stable Rust `no_std` ELF kernel that boots in QEMU through Limine and prints to the serial console
-- [ ] Panic handler that prints a diagnostic and halts
-- [ ] Documented boot protocol handoff and kernel entry path
-- [ ] `labs/module-12/README.md` listing unavailable or replaced `std` facilities and explaining the allocator strategy
+- [ ] `no_std` kernel that boots through Limine and prints to serial
+- [ ] Panic handler that prints and halts
+- [ ] Documented handoff and entry path
+- [ ] `labs/module-12/README.md` covering replaced `std` facilities and allocator strategy
 
 **Exit criteria**
 
 - [ ] Explain why this kernel cannot use `std`
 - [ ] Justify one `unsafe` block
 - [ ] Explain when `Drop` does not run
-- [ ] Explain the bootloader handoff and path to the kernel entry point
+- [ ] Explain the path to the kernel entry point
 
-**Resources:** *The Rust Programming Language*; Rustlings; Limine boot protocol documentation; os.phil-opp.com first four posts (reading only, as its build uses nightly)
+**Resources:** The Rust Programming Language; Rustlings; Limine protocol docs; os.phil-opp.com first four posts (reading only)
 
 ### M13: Rust async and FFI
 
@@ -510,7 +491,7 @@ The boot path must pass a prototype test before the laboratory implementation is
 - [ ] Explain who frees returned memory
 - [ ] Explain why `Pin` exists
 
-**Resources:** *The Rustonomicon*; bindgen and cxx docs; Tokio tutorial
+**Resources:** The Rustonomicon; bindgen and cxx docs; Tokio tutorial
 
 ### M14: Zig
 
@@ -551,7 +532,7 @@ The boot path must pass a prototype test before the laboratory implementation is
 - [ ] How memory errors become vulnerabilities
 - [ ] ASLR, NX, canaries, PIE, RELRO
 - [ ] `seccomp`, `no_new_privs`, Landlock
-- [ ] libFuzzer (default, ships with Clang) or AFL++ (stretch)
+- [ ] libFuzzer (default) or AFL++ (stretch)
 - [ ] Crash triage and regression tests
 
 **Deliverables**
@@ -576,6 +557,8 @@ If no real bug appears, seed one and label it as seeded.
 - [ ] M12–M15 are Done
 - [ ] Justify Rust, Zig or C++ for a given component
 
+---
+
 ## Stage 5: Capstone
 
 ### M16: Build the kv-server
@@ -584,7 +567,7 @@ If no real bug appears, seed one and label it as seeded.
 
 **Requirements**
 
-- [ ] `SET`, `GET`, `DEL`, `EXPIRE` over a RESP subset
+- [ ] `SET`, `GET`, `DEL` (one key) and `EXPIRE`
 - [ ] Incremental parser
 - [ ] `epoll`; io_uring only if the M10 stretch is complete
 - [ ] Append-only log with replay
@@ -593,56 +576,61 @@ If no real bug appears, seed one and label it as seeded.
 - [ ] Configuration and logging
 - [ ] `SIGHUP` reload and `SIGTERM` graceful shutdown
 
-Optional: `sd_notify` readiness with a `Type=notify` unit.
+**Optional:** `sd_notify` readiness with a `Type=notify` unit.
 
-**Record format**
+#### Record format
 
-Log records must be self-describing and integrity-checked. Each record must include:
+All integers are little-endian.
 
-- Record magic and format version
-- Record type
-- Sequence number
-- Payload length and payload
-- Checksum covering the full record
-
-The checksum algorithm, coverage, and maximum accepted record length must be defined. Sequence numbers must be strictly increasing.
-
-Full record format, recovery rules, and durability requirements: see [laboratory.md](laboratory.md) §8.16.
-
-**Durability contract**
-
-A successful `write()` means the kernel accepted the bytes. It does not, by itself, mean that the data has reached durable storage.
-
-In every mode:
-
-- Append the complete serialized record before acknowledging the mutation.
-- Handle partial writes and `EINTR`.
-- Treat an unrecoverable append error as a persistence failure. Stop accepting writes rather than appending new records after a potentially incomplete record.
-- Report synchronous persistence failures to the client.
-- Do not claim power-loss durability from process-termination tests.
-
-| fsync setting | Process killed (SIGKILL), kernel remains running | Kernel crash or power loss |
+| Field | Bytes | Definition |
 |---|---|---|
-| `no` | Acknowledged writes remain in the kernel's page cache and are normally available after process restart | Unsynchronized data may be lost |
-| `everysec` | Acknowledged writes remain in the kernel's page cache and are normally available after process restart | Recent data may be lost; one second is a target, not a guaranteed bound |
-| `always` (fsync before acknowledging) | Acknowledged writes remain available after process restart | Acknowledged writes survive if the filesystem and storage device correctly honor synchronization and flush requests |
+| Magic | 4 | ASCII `WFRM` |
+| Version | 1 | `0x01` |
+| Type | 1 | `0x01` SET, `0x02` DEL, `0x03` EXPIRE |
+| Reserved | 2 | Zero |
+| Sequence | 8 | Strictly increasing `u64` |
+| Payload length | 4 | `u32`, payload only |
+| Payload | Variable | See below |
+| CRC-32C | 4 | Header and payload |
 
-**Additional requirements**
+| Type | Payload |
+|---|---|
+| SET | key length (`u32`), key, value (remaining bytes); clears expiry |
+| DEL | key length (`u32`), key |
+| EXPIRE | key length (`u32`), key, expiry in Unix milliseconds (`u64`) |
 
-- [ ] Synchronize the parent directory after creating the log file.
-- [ ] Detect and discard an incomplete final record during replay.
-- [ ] Treat corruption in the middle of the log as an error. Do not silently skip it.
-- [ ] Report write and synchronous `fsync` errors to the client.
-- [ ] After a background `fsync` failure, stop accepting writes and log the error.
-- [ ] Document the exact acknowledgement and synchronization behavior of each mode.
+- Maximum payload: 16 MiB. Maximum record: 16 MiB + 24 bytes.
+- CRC-32C: Castagnoli, reflected polynomial `0x82F63B78`, initial value and final XOR `0xFFFFFFFF`.
+- Test vector: ASCII `123456789` gives `0xE3069283`.
+- Validate the length before allocating or reading the payload.
 
-`SIGKILL` does not test power-loss durability. A process-termination test and a kernel-crash or power-loss test must be reported separately.
+#### Recovery
+
+- If the file ends inside the final record, discard it and truncate to the last valid record before appending.
+- Any other invalid field, checksum, length or sequence is corruption. Stop and report it; do not skip.
+- Known limit: a corrupted length can look like a truncated tail, because the header has no separate checksum. Document this.
+
+#### Durability
+
+- Write the complete record before acknowledging; handle partial writes and `EINTR`.
+- Sync the parent directory after creating the log.
+- Report write and synchronous `fsync` errors to the client.
+- Stop accepting writes after an unrecoverable append or `fsync` failure.
+
+| fsync setting | Process killed, kernel running | Kernel crash or power loss |
+|---|---|---|
+| `no` | Acknowledged writes normally survive | Unsynced data may be lost |
+| `everysec` | Acknowledged writes normally survive | Recent data may be lost; one second is a target |
+| `always` (fsync before acknowledging) | Acknowledged writes survive | Survive only if filesystem and storage honor flushes |
+
+`SIGKILL` does not test power-loss durability.
 
 **Deliverables**
 
 - [ ] Working server
-- [ ] Recovery tests, including incomplete final records and middle-of-log corruption
-- [ ] Tests for write and synchronization failures
+- [ ] Serialization, replay and CRC vector tests
+- [ ] Tests for oversized payloads, invalid fields, truncated tail and mid-log corruption
+- [ ] Tests for write and `fsync` failures
 - [ ] Throughput, p99 latency and memory benchmarks
 - [ ] `labs/module-16/README.md` with architecture, decisions, fsync semantics, tested failures and gaps
 
@@ -650,8 +638,8 @@ In every mode:
 
 - [ ] Server recovers after `SIGKILL`
 - [ ] Event loop and threading choices are supported by measurements
-- [ ] Explain process-crash versus power-loss durability and the limits of each
-- [ ] Explain how the server behaves after an unrecoverable persistence error
+- [ ] Explain process-crash versus power-loss durability
+- [ ] Explain behavior after an unrecoverable persistence error
 
 **Resources:** Redis protocol and persistence docs; M08–M10 work
 
@@ -689,6 +677,8 @@ In every mode:
 - [ ] M16 and M17 are Done
 - [ ] All 17 retrospectives are written
 - [ ] Three next steps are documented
+
+---
 
 ## Logs
 
