@@ -1,115 +1,138 @@
-# Wireframe Laboratory Specification
+ # Wireframe Laboratory Specification
 
 **Status:** Design specification
 **Platform:** Linux only
 **Primary architecture:** x86-64
-**Version baseline checked:** 2026-12-30
+**Baseline review date:** 2026-12-30
 
-## 1. Scope
+## 1. Purpose and scope
 
-This document defines the laboratory tools, execution environments, version requirements, safety constraints, and validation procedures for the Wireframe programme.
+This document defines the technical environment for the Wireframe programme, including its toolchain, execution environments, laboratory structure, safety requirements, validation procedures, and implementation milestones.
 
-The curriculum in [`index.md`](index.md) defines learning objectives, module order, stage gates, deliverables, and assessment requirements. This document defines the technical environment intended to support those objectives.
+The [curriculum](index.md) is the authoritative source for:
 
-The laboratory must provide:
+- Programme scope and learning objectives.
+- Module order and dependencies.
+- Stage gates.
+- Module deliverables.
+- Assessment and exit criteria.
+
+This specification defines how the technical laboratory will support those requirements. It must not duplicate or override curriculum requirements.
+
+The laboratory is intended to provide:
 
 - Reproducible development environments.
-- Explicit and verifiable tool versions.
-- Safe, repeatable setup procedures.
-- Native, container, and virtual-machine execution options.
-- Automated checks for supported capabilities.
-- Clear reporting of unsupported and skipped tests.
-- Evidence that laboratory exercises behave as documented.
+- Explicit, verified tool versions.
+- Safe and repeatable setup procedures.
+- Native Linux, container, and QEMU execution environments.
+- Automated checks for tools and host capabilities.
+- Clear reporting of passed, failed, skipped, and unsupported checks.
+- Reproducible evidence that exercises behave as documented.
 
 The laboratory must not silently modify the host system or install software during normal startup.
 
-This document describes the intended design. A documented tool, directory, command, workflow, or capability must not be treated as implemented until its implementation and tests exist.
+**Implementation status.** This document describes the intended design. A documented directory, command, tool, workflow, or capability must not be considered implemented until its implementation and relevant tests exist.
 
 ## 2. Version policy
 
-### 2.1 Versioning rules
+### 2.1 Release requirements
+
+The laboratory follows these rules:
 
 - Use stable upstream releases.
 - Do not use nightly, development, preview, release-candidate, or experimental releases.
-- Do not use nightly-only language or tool features, including through `RUSTC_BOOTSTRAP`.
-- Pin exact versions in the laboratory manifest.
-- Laboratory startup must never upgrade installed tools.
+- Do not use nightly-only language or tool features.
+- Do not use `RUSTC_BOOTSTRAP`.
+- Pin exact tool versions in the laboratory manifest.
+- Do not automatically upgrade tools during laboratory startup.
 - Do not silently substitute older distribution packages.
-- Prefer official upstream binaries or build from verified release sources.
-- Verify downloads using upstream checksums or signatures where provided.
-- Record architecture and platform requirements for every tool.
-- Document tools that require kernel features or elevated permissions.
+- Prefer official upstream binaries or verified source releases.
+- Verify downloads using upstream checksums or signatures where available.
+- Record architecture and platform requirements.
+- Document tools that require specific kernel features or elevated permissions.
 - Review version changes before updating the manifest.
 
-"Latest stable" means the latest stable upstream release verified on the recorded check date. It does not mean laboratory startup should automatically install the newest release.
+The curriculum's version policy requires the latest stable release at programme start. For the laboratory, this means the latest stable upstream release verified for the selected platform and recorded in the accepted manifest.
 
-A scheduled CI job may report newer releases. Updating the manifest requires a reviewed change and compatibility testing.
+It does not mean automatically installing the newest release whenever a command runs.
 
-### 2.2 Manifest: `tooling/versions.env`
+A scheduled CI job may report newer stable releases. It must not update the manifest automatically.
 
-The following values are the proposed version baseline. They are not proof that every version is available for the target platform or compatible with the complete laboratory.
+### 2.2 Version baseline
+
+The repository does not yet contain a verified, tested laboratory version manifest.
+
+The following date records the proposed baseline review. It does not certify that the tool versions have been checked or validated.
 
 ```bash
-VERSIONS_CHECKED=2026-12-30
-
-CLANG_VERSION=23.1.8
-GCC_VERSION=16.2.0
-RUST_VERSION=1.101.0
-ZIG_VERSION=0.17.1
-QEMU_VERSION=11.2.0
-LIBURING_VERSION=2.15
-GDB_VERSION=18.1
-VALGRIND_VERSION=3.28.1
-STRACE_VERSION=7.3
-BPFTRACE_VERSION=0.27.1
-AFLPP_VERSION=5.05c
-CMAKE_VERSION=4.5.2
-NINJA_VERSION=1.13.2
+BASELINE_PROPOSED_ON=2026-12-30
+BASELINE_STATUS=UNVERIFIED
 ```
 
-Before implementation is considered complete:
+Before accepting `tooling/versions.env` as the laboratory baseline:
 
-- Verify every version against its official upstream release source.
-- Verify that the release exists and is stable.
-- Verify the release artifact for the target architecture.
-- Verify checksums or signatures where available.
-- Test the toolchain together in the supported environment.
-- Record any unavailable platform or compatibility limitation.
-- Update the check date only after completing the verification.
+1. Identify the official upstream project for each dependency.
+2. Verify the latest stable release on the selected baseline date.
+3. Verify that the release supports the target platform and architecture.
+4. Verify the release artifact and its checksum or signature where available.
+5. Test compatibility with the other pinned tools.
+6. Record the exact version and upstream source.
+7. Record any platform or kernel limitation.
+8. Update the baseline status only after completing the verification.
 
-The manifest must not contain floating versions such as `latest`, version ranges, or unpinned Git branches.
+Do not publish proposed version numbers as verified requirements.
 
-A version that cannot be verified must not be presented as a validated requirement. Record the issue and resolve it before accepting the manifest as the laboratory baseline.
+The manifest must not contain:
 
-### 2.3 Other dependencies
+- Floating versions such as `latest`.
+- Version ranges in place of exact pins.
+- Unpinned Git branches.
+- Nightly or prerelease versions.
+- Versions that have not passed the verification process.
 
-| Dependency | Rule |
-|---|---|
-| Rust crates | Stable releases; exact dependency resolution recorded in `Cargo.lock` |
-| Container base image | Stable distribution release; image pinned by digest |
-| CI actions | Stable release; pinned by full commit SHA |
-| Guest kernel | Stable kernel release; exact version recorded |
-| `perf` | Must match the running kernel |
-| `make` | Exact version recorded after verification |
-| Binutils | Exact version recorded after verification |
-| ShellCheck | Exact version recorded after verification |
-| Vale | Exact version recorded after verification |
-| Markdown linters | Exact version recorded after verification |
-| Other dependencies | Add to the manifest before first use |
+A missing or unverified version is an outstanding implementation requirement, not permission to select an arbitrary version.
 
-**AFL++ licensing**
+### 2.3 Dependency inventory
 
-AFL++ is licensed under AGPL-3.0-or-later. The Wireframe repository does not redistribute AFL++ binaries. Container and VM images should obtain it from an upstream package or verified source.
+The following dependencies must be considered when building the manifest.
 
-Any image that redistributes AFL++ must preserve the applicable license notices and comply with the license's requirements.
+| Category | Dependencies | Version requirement |
+|---|---|---|
+| C and C++ toolchains | Clang, GCC, Binutils | Exact stable versions |
+| Build system | Make, CMake, Ninja | Exact stable versions |
+| Rust | Rust toolchain and required components | Exact stable version |
+| Zig | Zig compiler | Exact stable version |
+| Virtual machine | QEMU | Exact stable version |
+| Linux asynchronous I/O | liburing | Exact stable version |
+| Debugging | GDB | Exact stable version |
+| Memory analysis | Valgrind | Exact stable version |
+| System-call inspection | strace | Exact stable version |
+| Observability | bpftrace, perf | Exact version and kernel compatibility |
+| Fuzzing | Clang libFuzzer; AFL++ optional | Exact stable version |
+| Shell validation | ShellCheck | Exact stable version |
+| Documentation quality | Vale and Markdown linters | Exact stable versions |
+| Rust dependencies | Cargo crates | Exact resolution in `Cargo.lock` |
+| Container environment | Base image | Stable release pinned by digest |
+| CI | GitHub Actions | Full commit SHA |
+| Guest environment | Linux kernel | Exact stable release recorded |
+
+Add any additional dependency to the manifest before using it in a required exercise.
+
+`perf` must match the running kernel. Kernel-dependent tools must check runtime support rather than assuming that the installed tool version guarantees the required kernel functionality.
+
+### 2.4 Licensing
+
+AFL++ is licensed under AGPL-3.0-or-later. The Wireframe repository does not redistribute AFL++ binaries.
+
+Container and VM images should obtain AFL++ from an upstream package or verified source. Any image that redistributes it must preserve the applicable license notices and comply with the license requirements.
 
 libFuzzer is the default M15 fuzzing tool. It is distributed with Clang under Apache-2.0 with LLVM exceptions. AFL++ is an optional stretch tool.
 
-The host kernel is not changed by laboratory tooling. Capability checks must report the running kernel version and any missing features.
+Review third-party licenses before redistributing tools, binaries, images, or other dependencies.
 
-### 2.4 Version compatibility
+### 2.5 Compatibility validation
 
-A version being available upstream does not prove that it works with the complete laboratory.
+An upstream release existing does not prove that it works with the complete laboratory.
 
 Compatibility validation must cover:
 
@@ -124,11 +147,11 @@ Compatibility validation must cover:
 - Container image reproducibility.
 - CI execution.
 
-A compatibility failure must be documented. Do not silently downgrade a dependency to make a check pass.
+Document compatibility failures. Do not silently downgrade a dependency to make a check pass.
 
-## 3. Repository layout
+## 3. Repository structure
 
-The intended repository structure is:
+The following is the intended repository structure:
 
 ```text
 wireframe/
@@ -140,6 +163,16 @@ wireframe/
 │   ├── index.md
 │   └── laboratory.md
 ├── labs/
+│   ├── module-01/
+│   │   ├── README.md
+│   │   └── exercise-01/
+│   │       ├── README.md
+│   │       ├── Makefile
+│   │       ├── src/
+│   │       ├── include/
+│   │       ├── tests/
+│   │       ├── expected/
+│   │       └── scripts/
 │   └── module-NN/
 ├── tooling/
 │   ├── versions.env
@@ -162,22 +195,36 @@ wireframe/
 └── LICENSE-docs
 ```
 
-The structure separates:
+This is a target layout, not a claim that every listed path exists.
 
-- Curriculum and laboratory documentation.
-- Module exercises.
-- Environment configuration.
-- Virtual-machine infrastructure.
-- Automated tests.
-- CI validation.
+### 3.1 Directory ownership
 
-This is a target layout, not a claim that every listed path already exists.
+| Path | Responsibility |
+|---|---|
+| `docs/` | Programme and laboratory documentation |
+| `labs/module-NN/` | Module-level laboratory documentation and exercises |
+| `labs/module-NN/README.md` | Module laboratory overview |
+| `labs/module-NN/exercise-NN/` | Individual exercise implementation |
+| `labs/module-NN/exercise-NN/README.md` | Exercise instructions and assessment |
+| `tooling/` | Laboratory environment and validation scripts |
+| `tooling/container/` | Container configuration |
+| `tooling/vm/` | QEMU and virtual-machine configuration |
+| `tests/tooling/` | Tests for laboratory scripts |
+| `tests/infrastructure/` | Tests for environment and infrastructure configuration |
+| `.github/workflows/` | CI workflows |
+| `Makefile` | Root laboratory command interface |
+
+Do not use ambiguous paths such as `Mxx/README.md`.
+
+Module-level documentation belongs in `labs/module-NN/README.md`. Individual exercise documentation belongs in `labs/module-NN/exercise-NN/README.md`.
 
 Do not introduce additional directories without a clear ownership or implementation requirement.
 
-## 4. Laboratory exercise template
+## 4. Laboratory exercise standard
 
-Each exercise follows a consistent structure.
+Every exercise must follow a consistent structure.
+
+Example:
 
 ```text
 labs/module-01/exercise-01/
@@ -190,7 +237,7 @@ labs/module-01/exercise-01/
 └── scripts/
 ```
 
-Each exercise `README.md` must document:
+The exercise README must document:
 
 - Module and exercise identification.
 - Learning objectives.
@@ -207,7 +254,7 @@ Each exercise `README.md` must document:
 
 Tests must cover successful execution and relevant failure cases.
 
-Scripts must:
+Exercise scripts must:
 
 - Validate their inputs.
 - Return meaningful exit codes.
@@ -218,13 +265,7 @@ Scripts must:
 
 An exercise is not complete merely because its example program compiles. Its expected behaviour and assessment criteria must also be verified.
 
-The full exercise path is:
-
-```text
-labs/module-NN/exercise-NN/
-```
-
-Module cards may use `Mxx/README.md` as shorthand, but the exercise implementation must follow the directory structure defined above.
+The module README must describe the module's laboratory work and link to its exercises. It must not replace the curriculum's module deliverables or exit criteria.
 
 ## 5. Execution environments
 
@@ -234,9 +275,9 @@ The laboratory supports three execution environments.
 |---|---|---|
 | Native Linux | System calls, debugging, performance, kernel interaction | Depends on host kernel, permissions, and hardware |
 | Container | Repeatable builds and isolated userspace dependencies | Shares the host kernel |
-| QEMU | Kernel development and boot experiments | KVM optional; TCG fallback required |
+| QEMU | Kernel development and boot experiments | KVM optional; TCG required |
 
-### 5.1 Native environment
+### 5.1 Native Linux
 
 Use the native environment when an exercise requires direct interaction with the host kernel or hardware.
 
@@ -250,7 +291,7 @@ Examples include:
 - eBPF and kernel observability.
 - `io_uring`.
 
-Native exercises must report relevant host limitations.
+Native exercises must report relevant host limitations, kernel version, permissions, and available capabilities.
 
 ### 5.2 Container environment
 
@@ -266,7 +307,9 @@ Requirements:
 - Keep host and container configuration separate.
 - Do not assume container isolation provides a separate kernel.
 
-A container cannot independently validate kernel functionality that depends on the host kernel.
+Containers share the host kernel. They can provide userspace reproducibility, but they cannot independently validate kernel functionality that depends on a different kernel.
+
+Any required host capability must be checked and reported.
 
 ### 5.3 QEMU environment
 
@@ -274,7 +317,7 @@ QEMU provides the virtual-machine environment for kernel and boot experiments.
 
 Requirements:
 
-- QEMU must use the pinned version.
+- Use the pinned QEMU version.
 - QEMU TCG must work without hardware virtualization.
 - KVM may be used when available.
 - Serial output must be available for early boot diagnostics.
@@ -283,6 +326,8 @@ Requirements:
 - VM scripts must not modify host boot configuration.
 
 TCG is the required execution path. KVM is an optional performance enhancement.
+
+A successful KVM run does not replace the required TCG validation.
 
 ### 5.4 Host system safety
 
@@ -300,7 +345,7 @@ The following operations require explicit approval:
 - Mounting or modifying filesystems.
 - Changing bootloader configuration.
 
-A diagnostic command must report the required permission or capability rather than attempting to grant it.
+Diagnostic commands must report the required permission or capability rather than attempting to grant it.
 
 Any exercise requiring elevated privileges must explain:
 
@@ -310,9 +355,11 @@ Any exercise requiring elevated privileges must explain:
 4. How to inspect the change.
 5. How to restore the previous state, where restoration is possible.
 
-## 6. Laboratory tooling commands
+Never require elevated privileges merely to simplify a test.
 
-The root Makefile is intended to expose these commands:
+## 6. Laboratory commands
+
+The root Makefile is intended to expose the following commands:
 
 | Command | Behaviour |
 |---|---|
@@ -325,7 +372,7 @@ These commands must not be considered available until the Makefile and correspon
 
 ### 6.1 Doctor statuses
 
-`doctor.sh` uses these statuses:
+`doctor.sh` must use these statuses:
 
 | Status | Meaning |
 |---|---|
@@ -343,13 +390,13 @@ Each non-OK result must include:
 - The reason for the result.
 - A practical remediation.
 
-Version parsing must be tool-specific. Do not assume that every executable reports its version using the same format.
+Version parsing must be tool-specific. Do not assume every executable reports its version using the same format.
 
 The doctor command must be read-only. It must not install tools, update packages, change permissions, or modify host configuration.
 
 ### 6.2 Exit codes
 
-The laboratory commands use consistent exit-code semantics:
+Laboratory commands use consistent exit-code semantics:
 
 | Exit code | Meaning |
 |---|---|
@@ -362,13 +409,34 @@ A skipped test is not a passing test.
 
 If a check cannot run because of missing permissions, unsupported hardware, or unavailable kernel functionality, report it as skipped or unsupported with a reason.
 
-Do not convert skipped tests into successful results.
+Do not convert skipped tests into successful test results.
 
-CI treats exit codes `0` and `3` as green-with-warning, and `1` and `2` as red.
+### 6.3 CI exit-code handling
 
-A workflow must preserve the distinction between a successful test run and a run with incomplete coverage.
+Standard shell and GitHub Actions execution treats nonzero exit codes as failures. Therefore, a command returning `3` must not be passed directly to a workflow step that expects a zero exit status.
+
+The CI adapter must:
+
+1. Capture the laboratory command's original exit code.
+2. Preserve the command output.
+3. Record skipped and unsupported checks in the job summary.
+4. Map exit code `3` to a successful workflow step with an explicit warning.
+5. Preserve exit codes `1` and `2` as failures.
+6. Never report skipped or unsupported checks as passed.
+
+The workflow must distinguish:
+
+- Passed checks.
+- Failed checks.
+- Skipped checks.
+- Unsupported checks.
+- Incomplete coverage.
+
+A workflow with skipped checks may complete successfully with a warning, but it must not claim complete validation.
 
 ## 7. Module environment map
+
+The following table identifies the normal execution environment for each module.
 
 | Module | Focus | Environment |
 |---|---|---|
@@ -387,12 +455,14 @@ A workflow must preserve the distinction between a successful test run and a run
 | M13 | Rust async and FFI | Native or container |
 | M14 | Zig | Native or container |
 | M15 | Hardening and fuzzing | Native |
-| M16 | kv-server | Native or container |
+| M16 | Persistent network key-value server | Native or container |
 | M17 | Attack, optimize, and document | Native or container |
 
-The environment map identifies the normal execution environment. Individual exercises may require additional host capabilities, which must be documented.
+Individual exercises may require additional host capabilities. Document those requirements in the exercise README.
 
-## 8. Module-specific constraints
+## 8. Module-specific technical constraints
+
+This section defines technical environment constraints. The curriculum remains authoritative for learning objectives, deliverables, and exit criteria.
 
 ### 8.1 M01 — Toolchain and build pipeline
 
@@ -401,6 +471,7 @@ The environment map identifies the normal execution environment. Individual exer
 - Explain the difference between hosted and freestanding builds.
 - Document startup code and linking requirements for freestanding programs.
 - Verify build outputs rather than relying only on successful compiler exit codes.
+- Record compiler and linker versions used for each build.
 
 ### 8.2 M02 — C++ memory and ownership
 
@@ -442,6 +513,18 @@ The environment map identifies the normal execution environment. Individual exer
 - Flush and unmap data before measuring relevant cache behaviour.
 - Document measurement limitations and environmental effects.
 
+For page-cache experiments:
+
+1. Use a disk-backed filesystem rather than assuming tmpfs behaves like persistent storage.
+2. Synchronize file data when the experiment requires clean, written data.
+3. Unmap the relevant mapping.
+4. Request eviction with `posix_fadvise(..., POSIX_FADV_DONTNEED)`.
+5. Treat the advice as advisory and verify the observed result.
+6. Use global cache eviction only when necessary and explicitly approved.
+7. Record the cache conditions and measurement limitations.
+
+Writing `3` to `/proc/sys/vm/drop_caches` affects the entire system. It is not a routine laboratory operation and must never be automated.
+
 ### 8.7 M07 — Threads and atomics
 
 - Document shared-state ownership.
@@ -456,7 +539,7 @@ The environment map identifies the normal execution environment. Individual exer
 - Handle partial sends and receives.
 - Distinguish connection errors from protocol errors.
 - Include timeout and disconnect tests.
-- Avoid assuming that one `send()` or `recv()` corresponds to one complete application message.
+- Do not assume that one `send()` or `recv()` corresponds to one complete application message.
 
 ### 8.9 M09 — epoll event loops
 
@@ -525,7 +608,7 @@ The built-in Rust target is Tier 2. Installing the target does not prove that th
 
 The boot path is validated only when the prototype successfully builds and boots under QEMU TCG.
 
-See [`index.md`](index.md) M12 for the full deliverable list and exit criteria.
+The curriculum's M12 card defines the deliverables and exit criteria.
 
 The *Writing an OS in Rust* tutorial may be used as supplementary reading. It is not the build specification for this project.
 
@@ -557,9 +640,9 @@ The *Writing an OS in Rust* tutorial may be used as supplementary reading. It is
 - Include regression tests for discovered defects.
 - Review the licenses of fuzzing tools before redistribution.
 
-**Fuzzer choice.** libFuzzer is the default because it ships with Clang under Apache-2.0-with-LLVM-exceptions — no additional license, no extra install, and it matches the pinned compiler. AFL++ is the stretch option; the AGPL licensing note in §2.3 explains why the default avoids it.
+**Fuzzer choice.** libFuzzer is the default because it ships with Clang under Apache-2.0-with-LLVM-exceptions — no additional license, no extra install, and it matches the pinned compiler. AFL++ is the stretch option; the AGPL note in §2.4 explains why the default avoids it.
 
-### 8.16 M16 — kv-server
+### 8.16 M16 — Persistent network key-value server
 
 The server must document its persistence and durability contract.
 
@@ -602,7 +685,7 @@ Tests must cover:
 
 `SIGKILL` tests process termination. It does not simulate a kernel crash or power loss. Those scenarios must be described separately, and any simulation must be labelled as such.
 
-See [`index.md`](index.md) M16 for the full deliverable list, exit criteria, and the durability contract table.
+The curriculum's M16 card defines the deliverables, exit criteria, and durability contract table.
 
 ### 8.17 M17 — Attack, optimize, and document
 
@@ -654,7 +737,7 @@ It must:
 - Report available updates.
 - Avoid modifying the manifest automatically.
 - Exclude development and prerelease versions.
-- Preserve the recorded version-check date until a reviewed update is accepted.
+- Preserve the recorded baseline review date until a reviewed update is accepted.
 
 ### 9.4 CI constraints
 
@@ -666,6 +749,7 @@ It must:
 - Report unavailable tests explicitly.
 - Distinguish passed, failed, skipped, and unsupported checks.
 - Never report skipped tests as passed.
+- Follow the exit-code adapter in §6.3.
 
 ## 10. Implementation milestones
 
@@ -712,7 +796,7 @@ Follow this process:
 2. Confirm that the release is stable.
 3. Review breaking changes and compatibility requirements.
 4. Verify the release artifact and its integrity.
-5. Update the manifest and version-check date.
+5. Update the manifest and baseline review date.
 6. Run affected laboratory checks.
 7. Run the complete compatibility checks where necessary.
 8. Update relevant documentation.
@@ -726,11 +810,11 @@ A version update must preserve the programme's stable-toolchain policy and must 
 
 ### Boot and kernel
 
-- [Limine bootloader](https://github.com/limine-bootloader/limine) — pinned release and protocol bindings
-- [Limine boot protocol](https://github.com/limine-bootloader/limine/blob/trunk/PROTOCOL.md) — handoff specification
-- [Rust platform support](https://doc.rust-lang.org/rustc/platform-support.html) — includes the `x86_64-unknown-none` target
-- [QEMU downloads](https://www.qemu.org/download/) — pinned emulator source
-- [Linux kernel](https://kernel.org/) — for M10 `io_uring`, M11 `perf`/eBPF, M16 durability behavior
+- [Limine bootloader](https://github.com/limine-bootloader/limine)
+- [Limine boot protocol](https://github.com/limine-bootloader/limine/blob/trunk/PROTOCOL.md)
+- [Rust platform support](https://doc.rust-lang.org/rustc/platform-support.html)
+- [QEMU downloads](https://www.qemu.org/download/)
+- [Linux kernel](https://kernel.org/)
 
 ### Tools
 
@@ -749,14 +833,14 @@ A version update must preserve the programme's stable-toolchain policy and must 
 
 ### Standards and documentation
 
-- [eBPF](https://ebpf.io/) — kernel-side observability and policy
+- [eBPF](https://ebpf.io/)
 - [Writing an OS in Rust](https://os.phil-opp.com/) — supplementary reading for M12; not the build specification
-- [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) — documentation license
+- [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ### Repository
 
 - [Curriculum (`index.md`)](index.md)
 - [README](../README.md)
 - [Contributing](../CONTRIBUTING.md)
-- [MIT License (`LICENSE`)](../LICENSE) — software and code
-- [CC BY 4.0 (`LICENSE-docs`)](../LICENSE-docs) — written documentation and educational content
+- [MIT License (`LICENSE`)](../LICENSE)
+- [CC BY 4.0 (`LICENSE-docs`)](../LICENSE-docs)
