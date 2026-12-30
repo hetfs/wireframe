@@ -14,7 +14,7 @@ A HETFS Linux systems development programme covering C++, Linux internals, Rust 
 
 The first two control learning requirements. The laboratory specification cannot override them.
 
-New learners start with the Foundation Pathway diagnostic. Learners who demonstrate all 28 competencies proceed to the curriculum.
+New learners start with the Foundation Pathway diagnostic. Entry to the core curriculum requires all three foundation projects and **Competent** decisions for all 28 competencies.
 
 ## Programme
 
