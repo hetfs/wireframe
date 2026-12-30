@@ -88,7 +88,7 @@ Projects are supporting evidence. A working project does not by itself establish
 | CPP-05 | Standard library | Use of `std::string` and `std::vector` |
 | CPP-06 | Classes | Working class-based implementation |
 | CPP-07 | Object lifetime | Demonstration and explanation |
-| CPP-08 | RAII | Small class that acquires a resource in its constructor and releases it in its destructor, with explanation |
+| CPP-08 | RAII | Use `std::ofstream` in a limited scope and explain when the file opens and closes |
 | CPP-09 | Compilation and linking | Multi-file build with documented commands |
 
 ### Linux
@@ -137,7 +137,7 @@ One shared diagnostic records a result for each competency.
 - Each modification is unseen, completed independently and observed by an assessor.
 - Variants are equivalent and test only foundation competencies.
 - The learner builds, tests, verifies and explains each change.
-- Competencies the modifications do not show, including the RAII task, are assessed in the workflow block.
+- Competencies the modifications do not show, including the RAII demonstration, are assessed in the workflow block.
 - Valid Week 4 evidence is retained.
 - Extend assessment if reliable evidence cannot be collected in time.
 
