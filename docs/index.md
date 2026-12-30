@@ -4,7 +4,20 @@ A 17-module Linux systems development programme from HETFS, covering C++, Linux 
 
 Workload: 51 weeks at 10–15 hours per week. Week counts are estimates, not deadlines.
 
-Scope · Rules · Prerequisites · Environment · Laboratory · Dashboard · Stage 1 · Stage 2 · Stage 3 · Stage 4 · Stage 5 · Logs
+## Contents
+
+- [Scope](#scope)
+- [Rules](#rules)
+- [Prerequisites](#prerequisites)
+- [Environment](#environment)
+- [Laboratory](#laboratory)
+- [Dashboard](#dashboard)
+- [Stage 1: Meet the machine](#stage-1-meet-the-machine)
+- [Stage 2: Talk to the kernel](#stage-2-talk-to-the-kernel)
+- [Stage 3: Scale without dying](#stage-3-scale-without-dying)
+- [Stage 4: Rust, Zig and safety](#stage-4-rust-zig-and-safety)
+- [Stage 5: Capstone](#stage-5-capstone)
+- [Logs](#logs)
 
 ## Scope
 
@@ -16,13 +29,13 @@ It is separate from the Systems Engineering Programme.
 
 Unresolved: programme mapping. This decision must be recorded before the programme is integrated with the Systems Engineering Programme.
 
-- [ ] Parallel: run Wireframe alongside the Systems Engineering Programme without changing either curriculum.
-- [ ] Remap: move M08–M10 to the networking block and M12–M15 to the languages block; drop the remaining Wireframe modules from the integrated programme.
-- [ ] Drop: do not integrate Wireframe into the Systems Engineering Programme. Record the reason in the change log.
+- [ ] **Parallel:** run Wireframe alongside the Systems Engineering Programme without changing either curriculum.
+- [ ] **Remap:** move M08–M10 to the networking block and M12–M15 to the languages block; drop the remaining Wireframe modules from the integrated programme.
+- [ ] **Drop:** do not integrate Wireframe into the Systems Engineering Programme. Record the reason in the change log.
 
 ## Rules
 
-- A module is Done only when every deliverable and exit criterion is checked and verified.
+- A module is **Done** only when every deliverable and exit criterion is checked and verified.
 - Complete a stage gate before starting the next stage.
 - Record waivers, swaps and scope changes in the change log.
 - Track status, dates and hours only in the dashboard.
@@ -114,7 +127,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] One Makefile with dynamic, static and freestanding builds
 - [ ] Clang builds, with GCC checks where applicable
 - [ ] Documented startup code, linker setup and runtime assumptions for the freestanding build
-- [ ] `M01/README.md` with annotated binary inspection
+- [ ] `labs/module-01/README.md` with annotated binary inspection
 
 **Exit criteria**
 
@@ -142,7 +155,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Move-only RAII `Buffer`
 - [ ] Bump-pointer arena
 - [ ] Tests for moves, leaks and destructor order
-- [ ] `M02/README.md` tracing object lifetimes
+- [ ] `labs/module-02/README.md` tracing object lifetimes
 
 **Exit criteria**
 
@@ -169,7 +182,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Program with use-after-free, out-of-bounds write, signed overflow and data race bugs
 - [ ] `run_sanitizers.sh` with separate ASan, UBSan, TSan and Valgrind runs
 - [ ] One crash diagnosed from a core dump
-- [ ] `M03/README.md` with tool, message and root cause for each bug
+- [ ] `labs/module-03/README.md` with tool, message and root cause for each bug
 
 **Exit criteria**
 
@@ -205,7 +218,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] `cat` clone with multiple files, `-n` and stdin
 - [ ] Raw syscall and stdio versions
 - [ ] Error handling for every syscall
-- [ ] `M04/README.md` comparing `strace -c` results
+- [ ] `labs/module-04/README.md` comparing `strace -c` results
 
 **Exit criteria**
 
@@ -269,7 +282,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] `MAP_SHARED` write, evict, remap and read program that reports faults
 - [ ] `read`/`write` versus `mmap` timings with cache conditions stated
 - [ ] Guard page that causes `SIGSEGV`
-- [ ] `M06/README.md` with an annotated memory map and results
+- [ ] `labs/module-06/README.md` with an annotated memory map and results
 
 **Exit criteria**
 
@@ -297,7 +310,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Lock-free single-producer, single-consumer (SPSC) ring buffer
 - [ ] One-producer, one-consumer stress test with checksums
 - [ ] Repeated TSan-clean runs
-- [ ] `M07/README.md` justifying each memory order
+- [ ] `labs/module-07/README.md` justifying each memory order
 
 **Stretch:** multi-producer, multi-consumer queue with matching tests.
 
@@ -335,7 +348,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Length-prefixed echo server and client
 - [ ] Graceful shutdown on `SIGINT`
 - [ ] Random-input harness with no crashes
-- [ ] `M08/README.md` explaining message boundaries
+- [ ] `labs/module-08/README.md` explaining message boundaries
 
 **Exit criteria**
 
@@ -363,7 +376,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 - [ ] Echo server with 1,000 concurrent connections
 - [ ] Edge-triggered drain bug reproduced and fixed
 - [ ] Load generator and results at 10, 100 and 1,000 connections
-- [ ] `M09/README.md` with a state diagram
+- [ ] `labs/module-09/README.md` with a state diagram
 
 **Exit criteria**
 
@@ -390,7 +403,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 
 - [ ] liburing file copier
 - [ ] Repeatable benchmark against `read`/`write`
-- [ ] `M10/README.md` with request lifecycle and fixed-buffer results
+- [ ] `labs/module-10/README.md` with request lifecycle and fixed-buffer results
 
 **Stretch:** io_uring TCP echo server, required before using io_uring in M16.
 
@@ -417,7 +430,7 @@ M12 takes 3 weeks if Rustlings is already complete (total: 49). The M11 stretch 
 **Deliverables**
 
 - [ ] Flame graphs from three M09 load runs
-- [ ] `M11/README.md` with three hotspots and one attempted fix
+- [ ] `labs/module-11/README.md` with three hotspots and one attempted fix
 - [ ] Personal `perf` cheat sheet
 
 **Stretch:** answer one workload question with `bpftrace`.
@@ -461,7 +474,7 @@ The boot path must pass a prototype test before the laboratory implementation is
 - [ ] Stable Rust `no_std` ELF kernel that boots in QEMU through Limine and prints to the serial console
 - [ ] Panic handler that prints a diagnostic and halts
 - [ ] Documented boot protocol handoff and kernel entry path
-- [ ] `M12/README.md` listing unavailable or replaced `std` facilities and explaining the allocator strategy
+- [ ] `labs/module-12/README.md` listing unavailable or replaced `std` facilities and explaining the allocator strategy
 
 **Exit criteria**
 
@@ -488,7 +501,7 @@ The boot path must pass a prototype test before the laboratory implementation is
 
 - [ ] Rust library called from C++
 - [ ] Async echo server with graceful shutdown
-- [ ] `M13/README.md` with the ownership contract for each export
+- [ ] `labs/module-13/README.md` with the ownership contract for each export
 - [ ] Soundness argument for one `unsafe` block
 
 **Exit criteria**
@@ -517,7 +530,7 @@ The boot path must pass a prototype test before the laboratory implementation is
 - [ ] One code path run with two allocators
 - [ ] C library called through translated headers
 - [ ] Zig version recorded in the manifest
-- [ ] `M14/README.md` justifying each allocation site
+- [ ] `labs/module-14/README.md` justifying each allocation site
 
 **Stretch:** boot a minimal Zig kernel in QEMU.
 
@@ -546,7 +559,7 @@ The boot path must pass a prototype test before the laboratory implementation is
 - [ ] Fuzz target for the M08 parser
 - [ ] One bug found, minimized and fixed
 - [ ] Regression test
-- [ ] `M15/README.md` with trigger, root cause and fix
+- [ ] `labs/module-15/README.md` with trigger, root cause and fix
 
 If no real bug appears, seed one and label it as seeded.
 
@@ -567,7 +580,7 @@ If no real bug appears, seed one and label it as seeded.
 
 ### M16: Build the kv-server
 
-**Goal:** build a persistent Redis-style server.
+**Goal:** build a persistent network key-value server implementing a RESP subset.
 
 **Requirements**
 
@@ -617,7 +630,7 @@ In every mode:
 - [ ] Recovery tests, including incomplete final records and middle-of-log corruption
 - [ ] Tests for write and synchronization failures
 - [ ] Throughput, p99 latency and memory benchmarks
-- [ ] `M16/README.md` with architecture, decisions, fsync semantics, tested failures and gaps
+- [ ] `labs/module-16/README.md` with architecture, decisions, fsync semantics, tested failures and gaps
 
 **Exit criteria**
 
