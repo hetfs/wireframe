@@ -1,50 +1,43 @@
-# wireframe
+# Wireframe
 
-**Bare metal to the wire.** A 17-module systems programming programme in C++, the kernel, Rust, and Zig — from toolchains and memory ownership, through syscalls, sockets, and `epoll`, to Rust, Zig, hardening, and a persistent Redis-style server.
+Bare metal to the wire. A 17-module Linux systems programming programme in C++, Rust and Zig, from toolchains and memory ownership through system calls and networking to a hardened, persistent Redis-style server.
 
 ## Start here
 
-→ **[docs/index.md](docs/index.md)**
+- [Curriculum](docs/index.md): scope, prerequisites, modules, stage gates, progress and logs. This is the single source of truth.
+- [Laboratory specification](docs/laboratory.md): tool versions, environments and checks. It describes the design, not finished tooling.
 
-Everything lives in that file: scope, prerequisites, environment, the progress dashboard, all 17 module cards with checklists, stage gates, and logs. **`docs/index.md` is the single source of truth** — this README is a pointer, nothing more.
+## Programme
 
-## What this is
+- 5 stages, 17 modules
+- About 51 weeks at 10–15 hours per week
+- Linux only
+- Capstone: build, test, harden, profile and document a key-value server
 
-A structured, self-paced engineering programme. Each module has a goal, topics, a deliverable, and exit criteria; each stage has a gate; each deviation gets logged. A module is `Done` only when every deliverable and exit criterion is checked — reading is not completion.
+A module is Done only when every deliverable and exit criterion is verified. Reading alone does not count.
 
-- **17 modules**, 5 stages, **51 weeks** at 10–15 hrs/week
-- **Languages:** C++, Rust, Zig
-- **Capstone:** a persistent Redis-style key-value server — built, attacked, optimized, documented
-
-## What this is not
-
-- Not a general-purpose programming curriculum — it stays in low-level systems engineering
-- Not a collection of exercises — every module produces a working artifact you can measure, debug, and defend
-- Not a roadmap — it is a project you execute
+Wireframe is not a general programming course or a distribution administration course.
 
 ## Repository layout
 
-```
+```text
 wireframe/
-├── README.md          # this file — a pointer
-├── CONTRIBUTING.md    # house rules, PR scope, issue format
-├── LICENSE            # MIT — code
-├── LICENSE-docs       # CC BY 4.0 — written programme
+├── README.md
+├── CONTRIBUTING.md
+├── LICENSE          # MIT, code
+├── LICENSE-docs     # CC BY 4.0, written content
 └── docs/
-    └── index.md       # the programme — canonical
+    ├── index.md
+    └── laboratory.md
 ```
 
-As modules are completed, `labs/` and `logs/` will appear alongside `docs/`. They do not exist yet.
+`labs/` and `logs/` will be added when work needs them.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for issues, pull requests, and the house rules the docs obey.
+Corrections and focused improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ## License
 
-Dual-licensed:
-
-- **Code** — everything under `labs/`, plus any scripts and the capstone — [MIT](LICENSE)
-- **Written programme** — `docs/`, `README.md`, `CONTRIBUTING.md` — [CC BY 4.0](LICENSE-docs)
-
-The split exists because prose and code want different grants. MIT is the default for source code; CC BY 4.0 is the standard for educational writing and preserves attribution while allowing reuse and translation.
+- Code: [MIT License](LICENSE)
+- Written content: [Creative Commons Attribution 4.0 International](LICENSE-docs)
