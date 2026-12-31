@@ -73,7 +73,7 @@ libFuzzer ships with Clang (Apache-2.0 with LLVM exceptions). AFL++ is optional 
 Set `BASELINE_STATUS=TESTED` only when:
 
 - [ ] Downloads are verified.
-- [ ] C++20 builds pass with Clang and the GCC compatibility check.
+- [ ] C++23 builds pass with Clang and the GCC compatibility check.
 - [ ] Module 00 builds and tests pass with CMake and Ninja.
 - [ ] Rust and Zig builds pass.
 - [ ] QEMU boots the M12 image under TCG and the debugger attaches.
