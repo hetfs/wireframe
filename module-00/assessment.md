@@ -170,8 +170,12 @@ If the allocation does not provide enough time to make reliable decisions, revis
 
 ## Status
 
+**Approved**
+
+- The Week 6 allocation of 600 minutes.
+- The timing pilot protocol.
+- The competency pass conditions and project acceptance tests.
+
 **Planned:** Private, equivalent modification and reassessment variants, held outside this repository.
 
-**Approved:** The Week 6 timing allocation and pilot protocol.
-
-**Unresolved:** Pilot the assessment tasks and Week 6 timing. The allocation remains provisional until the pilot demonstrates that reliable competency decisions can be made within the allotted time. Competency pass conditions remain unchanged.
+**Unresolved:** Execute the assessment pilot and validate whether the approved Week 6 allocation supports reliable competency decisions. The pilot does not change competency pass conditions.
