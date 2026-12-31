@@ -2,9 +2,8 @@
 
 Defines the tools, environments, safety rules and validation for Wireframe laboratories.
 
-**Status:** Design specification; tooling is not implemented
+**Status:** Design specification; scripts and environments are not implemented
 **Platform:** Linux, x86-64 primary
-**Versions checked:** 2026-12-30
 
 ## Authority
 
@@ -16,6 +15,8 @@ This specification cannot override any of them. A file, command or capability is
 
 ## Version policy
 
+Pins are defined in [`tooling/versions.env`](tooling/versions.env).
+
 - Pin every tool and dependency to the latest stable upstream release.
 - Do not use nightly, development, preview or release-candidate builds, unstable features or `RUSTC_BOOTSTRAP`.
 - Do not use floating versions, ranges or unpinned branches.
@@ -24,37 +25,6 @@ This specification cannot override any of them. A file, command or capability is
 - A newer release makes the manifest stale. Update and retest affected exercises before the next module.
 - If a release fails an exercise, record the incompatibility and mark the capability unsupported. Do not silently downgrade.
 - Record the exact versions used for every validated build and test.
-
-### Manifest
-
-Proposed content for `tooling/versions.env`:
-
-```bash
-VERSIONS_CHECKED=2026-12-30
-BASELINE_STATUS=UNTESTED
-
-CLANG_VERSION=23.1.8      # includes libFuzzer and sanitizers
-GCC_VERSION=16.2.0
-BINUTILS_VERSION=2.47
-MAKE_VERSION=4.4.1
-CMAKE_VERSION=4.5.2
-NINJA_VERSION=1.13.2
-RUST_VERSION=1.101.0
-ZIG_VERSION=0.17.1
-QEMU_VERSION=11.2.0
-LIMINE_VERSION=12.12.0
-LIMINE_CRATE_VERSION=0.6.5
-LIBURING_VERSION=2.16
-LLDB_VERSION=23.1.8       # standard debugger
-GDB_VERSION=18.1          # accepted alternative
-VALGRIND_VERSION=3.28.1
-STRACE_VERSION=7.4
-BPFTRACE_VERSION=0.27.1
-AFLPP_VERSION=5.03c
-SHELLCHECK_VERSION=0.12.0
-VALE_VERSION=3.33.1
-MARKDOWNLINT_CLI2_VERSION=0.25.0
-```
 
 ### Other dependencies
 
@@ -199,7 +169,7 @@ C++ work uses C++23, with Clang primary and GCC for compatibility. LLDB is the s
 
 | Module | Environment | Constraints |
 | --- | --- | --- |
-| M00 | Native | Observe real processes and permissions; use CMake and Ninja; use LLDB as the standard debugger or GDB as an accepted alternative |
+| M00 | Native | Observe real processes and permissions; use CMake and Ninja |
 | M01 | Native or container | Document freestanding C++ startup and linking; record compiler and linker versions |
 | M02 | Native or container | Test ownership and lifetime failures with sanitizers |
 | M03 | Native | Separate sanitizer builds; Valgrind on uninstrumented binaries; reproducible inputs |
