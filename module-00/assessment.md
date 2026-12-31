@@ -1,6 +1,6 @@
 # Foundation Assessment Specification
 
-Defines how the [Foundation Pathway](index.md) competencies and projects are assessed. Conditions, Week 6 allocation, remediation and progression are set there.
+Defines how the [Foundation Pathway](index.md) competencies and projects are assessed. Assessment conditions, Week 6 allocation, remediation, reassessment and progression requirements are set here.
 
 ## Decision rules
 
@@ -135,6 +135,8 @@ The approved Week 6 allocation is the starting point for the pilot.
 | Explanation and demonstration | 120 minutes |
 | Assessor review and feedback | 120 minutes |
 | **Total** | **600 minutes (10 hours)** |
+
+The 600-minute allocation defines learner assessment time. Record assessor time separately. Assessor observation and evidence recording should occur within the corresponding assessment block where practicable. Any additional elapsed time must be recorded separately and must not be counted as learner assessment time.
 
 Run the pilot with at least three learners who have different starting levels. Record each learner's starting level and the evidence used to establish it.
 
