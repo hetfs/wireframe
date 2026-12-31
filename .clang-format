@@ -1,5 +1,5 @@
-# HETFS C Programming Course
-# Requires ClangFormat 15 or later.
+# HETFS Wireframe Systems Engineering Programme
+# C++23 formatting configuration.
 
 BasedOnStyle: LLVM
 
