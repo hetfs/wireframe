@@ -1,31 +1,33 @@
 # Professional Development
 
-## Purpose and scope
+## Purpose
 
 The Wireframe professional development framework defines the professional capabilities learners should develop alongside the technical knowledge and practical experience provided by the approved curriculum.
 
-Its purpose is to help learners transition from technical study into professional engineering environments, understand their responsibilities, communicate their capabilities, collaborate effectively and continue developing throughout their careers.
+It focuses on preparing learners to apply their engineering knowledge responsibly, communicate effectively, collaborate with others and continue developing throughout their careers.
 
-## Relationship to the curriculum
+## Scope
 
-The professional development framework supplements the Wireframe curriculum. It does not redefine technical learning objectives, competencies, projects, progression requirements or assessment criteria.
+The framework covers professional outcomes and the observable behaviours associated with them.
+
+It does not redefine technical learning objectives, competencies, projects, progression requirements or assessment criteria.
 
 The approved curriculum remains the authority for technical programme completion:
 
-- Foundation Pathway
-- Foundation Assessment
-- Core Curriculum
-- Laboratory Specification
+- [Foundation Pathway](../../module-00/index.md)
+- [Foundation Assessment](../../module-00/assessment.md)
+- [Core Curriculum](../../COURSE.md)
+- [Laboratory Specification](../../LABORATORY.md)
 
-Professional outcomes are distinct from technical completion. Completing the curriculum does not automatically establish readiness for every professional role.
+Professional development complements technical education. Completing the technical curriculum does not automatically establish readiness for every professional role.
 
 ## Framework documents
 
-| Document | Purpose |
+| Document | Responsibility |
 |---|---|
-| Graduate Outcomes | Defines the professional capabilities expected of Wireframe graduates. |
-| Graduate Competencies | Defines the observable behaviours associated with those outcomes. |
+| [Graduate Outcomes](graduate-outcomes.md) | Defines the professional capabilities expected of Wireframe graduates. |
+| [Graduate Competencies](graduate-competencies.md) | Defines the observable behaviours associated with those outcomes. |
 
 ## Guiding principle
 
-Professional development should complement technical education, not duplicate it. The framework focuses on the professional responsibilities and capabilities needed to apply engineering knowledge effectively in real working environments.
+Professional development should complement technical education, not duplicate it. The framework focuses on the professional responsibilities and capabilities required to apply engineering knowledge effectively in professional environments.
