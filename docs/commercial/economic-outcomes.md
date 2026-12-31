@@ -97,7 +97,7 @@ A vacancy in one country does not establish demand across an entire region. Simi
 
 **Market evidence:**
 
-InterviewStack analysed 153,215 active job postings and reported that PostgreSQL appeared in 23% of sampled backend and full-stack developer postings and 10% of sampled Site Reliability Engineer and DevOps postings during the 90 days ending 28 November 2026.
+InterviewStack analysed 153,215 active job postings and reported that PostgreSQL appeared in 23% of sampled backend developer postings, 23% of full-stack developer postings, and 10% each of sampled Site Reliability Engineer and DevOps Engineer postings during the 90 days ending 28 November 2026.
 
 These figures indicate that PostgreSQL is relevant beyond dedicated database positions. They do not measure the total number of database engineering vacancies or represent every employer and recruitment platform.
 
@@ -266,19 +266,19 @@ Completing the technical curriculum does not automatically establish readiness f
 
 ### 7. Research references
 
-The following sources support the market evidence in this document. Vacancy pages are representative examples and may change or expire.
+The following sources support the market evidence in this document. Vacancy pages are representative examples and may change, expire or be replaced. Their locations and eligibility requirements may limit accessibility to candidates outside the advertised jurisdiction.
 
 **Labour-market data and industry forecasts**
 
-- InterviewStack — *PostgreSQL Demand in 2026.* Posting sample and role-level PostgreSQL mentions, covering the 90 days ending 28 November 2026.
-- Jobberman Ghana — *Ghana 2026 Tech & Financial Talent Benchmark.* Ghana recruitment sample, specialist-role findings and advertised salary benchmarks.
-- S&P Global — *AI Infrastructure Results in 2025: Top Expectations, Forecast Upgraded.* AI inference and training infrastructure revenue forecast.
+- InterviewStack — [PostgreSQL Demand in 2026: 23% of Backend and Full-Stack Postings](https://interviewstack.io/blog/postgresql-skill-demand-and-pay). Posting sample and role-level PostgreSQL mentions, covering the 90 days ending 28 November 2026.
+- Jobberman Ghana — [Ghana 2026 Tech & Financial Talent Benchmark](https://www.jobberman.com.gh/discover/ghana-2026-tech-financial-talent-benchmark-banking-finance-insurance-and-it-talent-report). Ghana recruitment sample, specialist-role findings and advertised salary benchmarks.
+- S&P Global — [AI Infrastructure Results in 2025: Top Expectations, Forecast Upgraded](https://www.spglobal.com/energy/en/technology-ai-research-insights/blogs/ai-infrastructure-results-in-2025-top-expectations-forecast-upgraded). AI inference and training infrastructure revenue forecast.
 
 **Representative vacancies**
 
-- PointClickCare — *Database Reliability Engineer.* Database administration, performance, replication, availability and recovery.
-- Cloudflare — *Systems Engineer, Network Data Plane Software.* Network software, packet processing, Linux networking and performance.
-- OpenAI — *System Performance Engineer, Consumer Devices.* Native software, operating systems, profiling and performance engineering.
-- ACI Worldwide — *Platform Engineer.* Internal developer platforms, Kubernetes, automation and observability.
-- OpenAI — *Software Engineer, Inference Services.* Distributed inference infrastructure, cloud systems, GPU capacity and performance.
-- Netpreme — *AI Infrastructure Engineer.* Model serving, inference optimisation and GPU infrastructure.
+- PointClickCare — [Intermediate Database Reliability Engineer](https://jobs.lever.co/pointclickcare/44f485fb-6d6f-44ed-a034-bb823a5caf1e). Database administration, performance, replication, availability and recovery.
+- Cloudflare — [Systems Engineer – Network Data Plane Software](https://job-boards.greenhouse.io/cloudflare/jobs/8401119). Network software, packet processing, Linux networking and performance.
+- OpenAI — [System Performance Engineer, Consumer Devices](https://openai.com/careers/system-performance-engineer-consumer-devices-san-francisco/). Native software, operating systems, profiling and performance engineering.
+- ACI Worldwide — [Platform Engineer](https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20315). Internal developer platforms, Kubernetes, automation and observability. The advertised role is based in Ireland and requires existing work authorisation.
+- OpenAI — [Software Engineer, Inference Services – Multicloud](https://jobs.ashbyhq.com/openai/1fcff8ac-eb85-47f9-9206-62937dcb1f3b/). Distributed inference infrastructure, cloud systems, GPU capacity and performance.
+- Netpreme — [AI Infrastructure Engineer](https://jobs.ashbyhq.com/netpreme/fc4fe471-b0ed-43a3-964b-5f7ced007751/). Model serving, inference optimisation and GPU infrastructure. The advertised role is on-site in the United States.
