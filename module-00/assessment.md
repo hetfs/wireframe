@@ -19,6 +19,22 @@ Permitted documentation lookup is not a failure. The learner may correct mistake
 - Unfamiliar tasks stay at foundation level and test only the stated competency.
 - PRG-07 and LNX-10 use controlled, assessor-provided defects with observable expected behaviour.
 
+## Assessment coverage
+
+| Primary assessment | Competencies |
+| --- | --- |
+| Calculator modification | PRG-03, PRG-04, PRG-06, CPP-01, CPP-03 |
+| Expense Calculator modification | PRG-05, PRG-08, CPP-04, CPP-05 |
+| Inventory Counter modification | PRG-01, PRG-02, CPP-02, CPP-06 |
+| Technical workflow block | PRG-07, CPP-07–09, LNX-02, LNX-05–11 |
+| Week 4 practical | LNX-01, LNX-03, LNX-04 |
+
+Each variant must require evidence for its listed competencies. Other attributable evidence may also count.
+
+## Variant requirements
+
+Each private variant records its ID, competency IDs, starting state, required change, test cases, time allowance, permitted help and assessor notes. Review it before use. Equivalent variants keep the same competencies, complexity, time and conditions.
+
 ## Programming
 
 | ID | Pass when the learner | Evidence | Fails if |
@@ -112,7 +128,7 @@ Duplicates are never merged or discarded. Each counts toward the total and the 2
 | --- | --- |
 | Learner and assessor | |
 | Competency ID and date | |
-| Activity and conditions | |
+| Activity, variant ID and conditions | |
 | Evidence reference | |
 | Observations | |
 | Outcome | Competent / Not Yet Competent / Insufficient Evidence |
@@ -124,4 +140,4 @@ Duplicates are never merged or discarded. Each counts toward the total and the 2
 
 **Planned:** private, equivalent modification and reassessment variants, held outside this repository.
 
-**Unresolved:** pilot the pass conditions and Week 6 timing.
+**Unresolved:** pilot the pass conditions and Week 6 timing, starting with the technical workflow block (12 competencies in 3 hours).
