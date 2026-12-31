@@ -16,7 +16,7 @@ These competencies describe professional practice. They do not introduce additio
 
 A learner demonstrates this competency by:
 
-- Representing their skills, experience and contributions honestly.
+- Representing skills, experience and contributions honestly.
 - Respecting confidentiality and handling information responsibly.
 - Respecting intellectual property and software licensing.
 - Identifying potential security, privacy and ethical concerns.
@@ -43,7 +43,7 @@ A learner demonstrates this competency by:
 - Providing useful and respectful feedback.
 - Considering feedback and making appropriate improvements.
 - Respecting shared working agreements.
-- Identifying individual contributions and acknowledging others’ work.
+- Identifying individual contributions and acknowledging others' work.
 - Addressing disagreements professionally.
 
 #### 2.4 Problem analysis and decision-making
@@ -73,7 +73,7 @@ A learner demonstrates this competency by:
 
 A learner demonstrates this competency by:
 
-- Identifying gaps in their knowledge and capabilities.
+- Identifying gaps in knowledge and capabilities.
 - Finding and evaluating reliable learning resources.
 - Applying new knowledge to practical situations.
 - Seeking and using feedback to improve.
@@ -84,8 +84,8 @@ A learner demonstrates this competency by:
 
 A learner demonstrates this competency by:
 
-- Identifying professional roles relevant to their capabilities.
-- Comparing role requirements with their demonstrated experience.
+- Identifying professional roles relevant to demonstrated capabilities.
+- Comparing role requirements with their experience.
 - Presenting project contributions accurately.
 - Explaining professional interests and development goals.
 - Preparing relevant application and interview materials.
@@ -94,9 +94,9 @@ A learner demonstrates this competency by:
 
 ### 3. Evidence of competency
 
-Competencies should be evaluated through observable behaviour and relevant evidence, rather than self-reported confidence or knowledge alone.
+Professional competencies should be evaluated through observable behaviour and relevant evidence, rather than self-reported confidence or knowledge alone.
 
-Evidence may include:
+Illustrative evidence may include:
 
 - Technical discussions and presentations.
 - Project documentation and decision records.
@@ -109,29 +109,28 @@ Evidence may include:
 
 Evidence should be relevant to the competency being evaluated and attributable to the individual.
 
+The examples above are not a mandatory checklist. Specific evidence requirements must be determined by the applicable assessment context.
+
 ### 4. Development and assessment
 
-Professional competencies develop through practice and experience. Not every learner will demonstrate every competency at the same level by the time they complete the technical curriculum.
+Professional competencies develop through practice and experience. Learners may demonstrate different levels of capability across the competency areas.
 
-Assessment should therefore:
+Development and assessment should:
 
-- Use observable evidence.
+- Use observable and relevant evidence.
 - Consider the context and complexity of the activity.
 - Distinguish demonstrated capability from assumed capability.
 - Identify strengths and areas for further development.
 - Provide clear, constructive feedback.
 
-This document defines competency expectations, not a formal scoring system or graduation threshold. Any formal assessment rubric must be separately developed, reviewed and approved.
+This document defines competency expectations, not a formal scoring system or graduation threshold.
+
+Any formal assessment rubric, proficiency levels or graduation requirements must be separately developed, reviewed and approved.
 
 ### 5. Scope and authority
 
 This document covers professional behaviours only.
 
-Technical competencies, project acceptance criteria, foundation progression and technical assessments remain governed by the approved Wireframe curriculum:
-
-- [Foundation Pathway](../../module-00/index.md)
-- [Foundation Assessment](../../module-00/assessment.md)
-- [Core Curriculum](../../COURSE.md)
-- [Laboratory Specification](../../LABORATORY.md)
+Technical competencies, project acceptance criteria, foundation progression and technical assessments remain governed by the approved Wireframe curriculum.
 
 The professional competency framework does not independently establish professional accreditation, statutory licensure, employment eligibility or commercial qualification.
