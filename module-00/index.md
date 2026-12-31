@@ -12,8 +12,7 @@ For learners with any level of experience, including none. Learners progress by 
 | Language | C++23 |
 | Environment | Linux |
 | Compiler | Clang (mandatory), GCC (supplementary) |
-| Standard debugger | LLDB 23.1.8 |
-| Accepted debugger alternative | GDB 18.1 |
+| Debugger | LLDB (standard), GDB (accepted); versions in [`versions.env`](../tooling/versions.env) |
 | Mandatory projects | 3 |
 | Mandatory competencies | 28 |
 
@@ -36,19 +35,25 @@ Learners study only what they have not demonstrated. All three projects remain m
 
 ## Programming gaps
 
-Use the relevant lessons in the independent HETFS C Programming programme:
+Use relevant lessons from the independent HETFS C Programming programme when additional introductory study is needed.
 
-| Gap | Lessons |
-| --- | --- |
-| Problem solving | [Module 01](https://github.com/hetfs/C-programming/tree/main/module-01): 01–02 |
-| Algorithms | Module 01: 04 |
-| Variables, control flow, functions | Module 01: 11–13 |
-| Headers, input, testing, build tools | Module 01: 14–16 |
-| Debugging | [Module 02](https://github.com/hetfs/C-programming/tree/main/module-02): 08–09 |
+| Competency gap | Reference | Scope |
+| --- | --- | --- |
+| Problem decomposition | [Module 01, Lesson 02](https://github.com/hetfs/C-programming/blob/main/module-01/02-problem-solving.md) | Problem analysis, inputs, outputs and constraints |
+| Algorithms | [Module 01, Lesson 04](https://github.com/hetfs/C-programming/blob/main/module-01/04-algorithms.md) | Algorithms, pseudocode and flowcharts |
+| Variables and data | [Module 01, Lesson 11](https://github.com/hetfs/C-programming/blob/main/module-01/11-variables-operators.md) | Variables, data and operators |
+| Control flow | [Module 01, Lesson 12](https://github.com/hetfs/C-programming/blob/main/module-01/12-conditionals-loops.md) | Conditions, decisions and loops |
+| Functions | [Module 01, Lesson 13](https://github.com/hetfs/C-programming/blob/main/module-01/13-functions.md) | Declarations, parameters and return values |
+| Input validation | [Module 01, Lesson 15](https://github.com/hetfs/C-programming/blob/main/module-01/15-arguments-validation.md) | Validation, error handling and program outcomes |
+| Testing | [Module 01, Lesson 16](https://github.com/hetfs/C-programming/blob/main/module-01/16-testing.md) | Test design and test cases |
+| Debugging | [Module 02, Lesson 08](https://github.com/hetfs/C-programming/blob/main/module-02/08-debugging.md) | Debugging workflow and defect investigation |
+
+The C-specific code and exercises are supplementary. Learners demonstrate programming competencies in C++23.
 
 - External study is outside the 60 hours.
 - Completing lessons does not establish competency.
-- Completing the C programme is not a prerequisite.
+- Completing the C Programming programme is not a prerequisite.
+- C++ project structure, compilation and linking are taught and assessed through Wireframe.
 
 ## Projects
 
@@ -108,7 +113,7 @@ Projects are supporting evidence. A working project does not by itself establish
 | LNX-07 | Diagnostics | Fix a compilation problem from diagnostics |
 | LNX-08 | Build tools | Configure and build with CMake and Ninja |
 | LNX-09 | Testing | Run tests and explain failures |
-| LNX-10 | Debugging | Use LLDB as the standard debugger, or GDB as the accepted alternative, to pause execution, inspect relevant state and confirm a fix |
+| LNX-10 | Debugging | Pause execution, inspect state and confirm a fix |
 | LNX-11 | Documentation | Find, cite and apply references |
 
 ## Assessment
@@ -157,13 +162,6 @@ One shared diagnostic records a result for each competency.
 
 The [assessment specification](assessment.md) defines pass criteria, outcomes, project acceptance tests and the evidence record. Accepted evidence stays valid unless there is a documented concern.
 
-The Module 00 debugger decision is:
-
-- LLDB 23.1.8 is the standard debugger.
-- GDB 18.1 is an accepted alternative.
-
-This decision defines the assessment requirement. It does not establish that either debugger has been installed or validated in the laboratory environment.
-
 ## Remediation
 
 - Reassess only unmet competencies, using an equivalent but different task.
@@ -180,9 +178,8 @@ Entry to the core programme requires all three projects and **Competent** for al
 **Planned**
 
 - Private, equivalent modification and reassessment variants.
-- Tool versions will come from `tooling/versions.env`; verify the file before relying on it.
 
 **Unresolved**
 
 - Pilot the [pass criteria](assessment.md) and Week 6 time split.
-- Confirm the availability of the referenced C Programming lessons.
+- Confirm the linked C Programming lessons open and cover the mapped gaps.
