@@ -9,9 +9,10 @@ Defines the tools, environments, safety rules and validation for Wireframe labor
 ## Authority
 
 - [`module-00/index.md`](module-00/index.md) controls foundation requirements.
+- [`module-00/assessment.md`](module-00/assessment.md) controls foundation pass criteria and project acceptance tests.
 - [`COURSE.md`](COURSE.md) controls core objectives, order, dependencies, deliverables, gates and assessment.
 
-This specification cannot override either. A file, command or capability is implemented only when it exists and its tests pass.
+This specification cannot override any of them. A file, command or capability is implemented only when it exists and its tests pass.
 
 ## Version policy
 
@@ -44,7 +45,8 @@ QEMU_VERSION=11.2.0
 LIMINE_VERSION=12.12.0
 LIMINE_CRATE_VERSION=0.6.5
 LIBURING_VERSION=2.16
-GDB_VERSION=18.1
+LLDB_VERSION=23.1.8       # standard debugger
+GDB_VERSION=18.1          # accepted alternative
 VALGRIND_VERSION=3.28.1
 STRACE_VERSION=7.4
 BPFTRACE_VERSION=0.27.1
@@ -76,7 +78,7 @@ Set `BASELINE_STATUS=TESTED` only when:
 - [ ] C++23 builds pass with Clang and the GCC compatibility check.
 - [ ] Module 00 builds and tests pass with CMake and Ninja.
 - [ ] Rust and Zig builds pass.
-- [ ] QEMU boots the M12 image under TCG and the debugger attaches.
+- [ ] QEMU boots the M12 image under TCG, and LLDB attaches successfully (GDB is the accepted alternative).
 - [ ] Sanitizers and memory-analysis tools run.
 - [ ] `io_uring`, eBPF and `perf` are checked against the running kernel.
 - [ ] Container builds reproduce expected results.
@@ -90,7 +92,9 @@ Target layout; not all paths exist yet.
 ```text
 wireframe/
 ├── .github/workflows/        # Deferred
-├── module-00/index.md
+├── module-00/
+│   ├── index.md
+│   └── assessment.md
 ├── labs/module-NN/
 │   ├── README.md
 │   └── exercise-NN/
@@ -191,11 +195,11 @@ Codes `1` and `2` take precedence over `3`.
 
 ## Module environments and constraints
 
-C++ work uses C++23, with Clang primary and GCC for compatibility.
+C++ work uses C++23, with Clang primary and GCC for compatibility. LLDB is the standard debugger; GDB is an accepted alternative.
 
 | Module | Environment | Constraints |
 | --- | --- | --- |
-| M00 | Native | Observe real processes and permissions; use CMake and Ninja |
+| M00 | Native | Observe real processes and permissions; use CMake and Ninja; use LLDB as the standard debugger or GDB as an accepted alternative |
 | M01 | Native or container | Document freestanding C++ startup and linking; record compiler and linker versions |
 | M02 | Native or container | Test ownership and lifetime failures with sanitizers |
 | M03 | Native | Separate sanitizer builds; Valgrind on uninstrumented binaries; reproducible inputs |
