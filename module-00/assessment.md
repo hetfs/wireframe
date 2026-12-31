@@ -31,7 +31,7 @@ Permitted documentation lookup is not a failure. The learner may correct mistake
 
 | ID | Pass when learner | Evidence | Fails if |
 | --- | --- | --- | --- |
-| CPP-01 | Writes code that builds as C++20 with Clang | Source and build output | Code does not build |
+| CPP-01 | Writes code that builds as C++23 with Clang | Source and build output | Code does not build |
 | CPP-02 | Organises headers, sources and entry point, and explains each | Project tree | Learner cannot say where a change belongs |
 | CPP-03 | Defines and calls functions with parameters and return values | Code and test run | A signature or return is wrong |
 | CPP-04 | Modifies a caller's object by reference and uses `const&` for reading | Code and explanation | Cannot explain reference versus copy |
