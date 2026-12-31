@@ -9,7 +9,7 @@ For learners with any level of experience, including none. Learners progress by 
 | Property | Requirement |
 | --- | --- |
 | Standard duration | 6 weeks at 10 hours (60 hours) |
-| Language | C++20 |
+| Language | C++23 |
 | Environment | Linux |
 | Compiler | Clang (mandatory), GCC (supplementary) |
 | Mandatory projects | 3 |
