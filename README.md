@@ -35,7 +35,7 @@ Durations are estimates, not deadlines or completion caps.
 
 **Established:** programme structure and planning baselines.
 
-**Planned:** laboratory exercises, tooling, tests and CI. See the [laboratory milestones](LABORATORY.md#milestones).
+**Planned:** laboratory scripts, environments, exercises, tests and CI. See the [laboratory milestones](LABORATORY.md#milestones).
 
 **Unresolved:** the relationship with the separate Systems Engineering Programme.
 
@@ -43,9 +43,13 @@ Durations are estimates, not deadlines or completion caps.
 
 ```text
 wireframe/
+├── .clang-format
+├── .editorconfig
 ├── module-00/
 │   ├── index.md           # Foundation Pathway
 │   └── assessment.md      # Foundation assessment
+├── tooling/
+│   └── versions.env       # Tool version manifest
 ├── COURSE.md              # Core curriculum
 ├── LABORATORY.md          # Laboratory specification
 ├── README.md
