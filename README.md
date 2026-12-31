@@ -8,11 +8,12 @@ A HETFS Linux systems development programme covering C++, Linux internals, Rust 
 
 | Document | Defines |
 | --- | --- |
-| [Foundation Pathway](module-00/index.md) | Entry competencies, projects and readiness assessment |
+| [Foundation Pathway](module-00/index.md) | Entry competencies, projects and readiness requirements |
+| [Foundation assessment](module-00/assessment.md) | Pass criteria, project tests and evidence record |
 | [Curriculum](COURSE.md) | Core modules, dependencies, stage gates and assessment |
 | [Laboratory specification](LABORATORY.md) | Tool versions, environments, safety and validation |
 
-The first two control learning requirements. The laboratory specification cannot override them.
+The first three control learning requirements. The laboratory specification cannot override them.
 
 New learners start with the Foundation Pathway diagnostic. Entry to the core curriculum requires all three foundation projects and **Competent** decisions for all 28 competencies.
 
@@ -42,7 +43,9 @@ Durations are estimates, not deadlines or completion caps.
 
 ```text
 wireframe/
-├── module-00/index.md     # Foundation Pathway
+├── module-00/
+│   ├── index.md           # Foundation Pathway
+│   └── assessment.md      # Foundation assessment
 ├── COURSE.md              # Core curriculum
 ├── LABORATORY.md          # Laboratory specification
 ├── README.md
