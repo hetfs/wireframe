@@ -25,10 +25,10 @@ Excluded: advanced templates, in-depth move semantics, allocators, concurrency, 
 | Week | Focus | Deliverable |
 | --- | --- | --- |
 | 1 | Shared diagnostic and learning plan | Competency profile |
-| 2 | Linux setup, compilation, syntax, control flow, functions, references | Simple Calculator |
-| 3 | Standard library, classes, object lifetime, RAII, multi-file builds | Personal Expense Calculator; start Inventory Counter |
-| 4 | Filesystem, shell, permissions, processes, Git | Basic Inventory Counter; LNX-01, 03, 04 demonstrations |
-| 5 | Clang diagnostics, CMake, Ninja, testing, debugging, documentation | Built and tested projects |
+| 2 | Linux setup, compilation, syntax, control flow, functions and references | Simple Calculator |
+| 3 | Standard library, classes, object lifetime, RAII and multi-file builds | Personal Expense Calculator; start Inventory Counter |
+| 4 | Filesystem, shell, permissions, processes and Git | Basic Inventory Counter; LNX-01, LNX-03 and LNX-04 demonstrations |
+| 5 | Clang diagnostics, CMake, Ninja, testing, debugging and documentation | Built and tested projects |
 | 6 | Summative assessment and feedback | Assessment record |
 
 Learners study only what they have not demonstrated. All three projects remain mandatory.
@@ -60,8 +60,8 @@ The C-specific code and exercises are supplementary. Learners demonstrate progra
 | Project | Required behaviour | Excluded |
 | --- | --- | --- |
 | Simple Calculator | Four arithmetic operations; reject invalid numbers, operators and division by zero; repeat until exit | Expression parsing, GUI |
-| Personal Expense Calculator | Up to 20 entries (description, amount); list, total, average, highest, lowest; reject invalid input | Persistence, financial APIs |
-| Basic Inventory Counter | Up to 20 records (name, quantity); list, total, zero-stock items; reject invalid input; use classes | Persistence, networking |
+| Personal Expense Calculator | Up to 20 entries (description, amount); list, total, average, highest and lowest; reject invalid input | Persistence, financial APIs |
+| Basic Inventory Counter | Up to 20 records (name, quantity); list, total and zero-stock items; reject invalid input; use classes | Persistence, networking |
 
 See the [project acceptance tests](assessment.md#project-acceptance-tests).
 
@@ -71,7 +71,7 @@ Projects are supporting evidence. A working project does not by itself establish
 
 ## Competencies
 
-"Separate" means a standalone practical demonstration. All others are assessed through the projects and Week 6 assessment.
+"Separate" means a standalone practical demonstration. All other competencies are assessed through the projects and Week 6 assessment.
 
 ### Programming
 
@@ -133,34 +133,39 @@ One shared diagnostic records a result for each competency.
 
 ### Week 6
 
-| Activity | Hours |
+The approved Week 6 allocation is 10 hours.
+
+| Activity | Allocation |
 | --- | ---: |
-| Simple Calculator modification | 1 |
-| Personal Expense Calculator modification | 1 |
-| Basic Inventory Counter modification | 1 |
-| Technical workflow and outstanding competencies | 3 |
-| Explanation and demonstration | 2 |
-| Assessor review and feedback | 2 |
-| **Total** | **10** |
+| Simple Calculator modification | 75 minutes |
+| Personal Expense Calculator modification | 75 minutes |
+| Basic Inventory Counter modification | 75 minutes |
+| Technical workflow and outstanding competencies | 135 minutes |
+| Explanation and demonstration | 120 minutes |
+| Assessor review and feedback | 120 minutes |
+| **Total** | **600 minutes (10 hours)** |
 
-- Each modification is unseen, completed independently and observed by an assessor.
-- Variants are equivalent and test only foundation competencies.
+Assessment requirements:
+
+- Each project modification is an unseen task, completed independently and observed by an assessor.
+- Variants are equivalent and assess only the foundation competencies specified for each task.
+- Each variant must preserve the same competency coverage, complexity, time allowance and assessment conditions as its equivalent.
 - The learner builds, tests, verifies and explains each change.
-- Competencies the modifications do not show, including the RAII demonstration, are assessed in the workflow block.
-- Valid Week 4 evidence is retained.
-- Extend assessment if reliable evidence cannot be collected in time.
+- Competencies not demonstrated through the project modifications, including the RAII demonstration, are assessed in the technical workflow block.
+- PRG-07 and LNX-10 use controlled, assessor-provided defects.
+- Valid Week 4 evidence is retained and does not need to be repeated without a documented reason to question its validity.
+- The assessor records a separate decision for every competency.
+- Extend the assessment or arrange targeted reassessment if reliable evidence cannot be collected within the allocation.
 
-### Conditions
+The [assessment specification](assessment.md) defines the individual pass conditions, evidence requirements, project acceptance tests, pilot protocol and evidence record.
 
-- Permitted: official documentation, approved references, compilers, build, testing and debugging tools.
+### Assessment conditions
+
+- Permitted: official documentation, approved references, compilers, build tools, testing tools and debugging tools.
 - Not permitted: AI generating, completing, debugging or modifying assessed work.
-- Not permitted: solutions or task-specific guidance from other people.
-- AI-assisted learning is permitted during instruction.
+- Not permitted: solutions or task-specific implementation guidance from other people.
+- AI-assisted learning and feedback are permitted during instruction.
 - These conditions also apply to the Week 4 Linux demonstrations.
-
-## Decisions
-
-The [assessment specification](assessment.md) defines pass criteria, outcomes, project acceptance tests and the evidence record. Accepted evidence stays valid unless there is a documented concern.
 
 ## Remediation
 
@@ -171,9 +176,20 @@ The [assessment specification](assessment.md) defines pass criteria, outcomes, p
 
 ## Progression
 
-Entry to the core programme requires all three projects and **Competent** for all 28 competencies. Scores do not compensate across competencies. Early progression is permitted.
+Entry to the core programme requires all three projects and **Competent** for all 28 competencies.
+
+Scores do not compensate across competencies. Attendance, course completion and project submission do not independently establish competency.
+
+Early progression is permitted when all requirements have been demonstrated. Completing six weeks does not automatically qualify a learner for progression.
 
 ## Status
+
+**Approved**
+
+- Six-week standard foundation pathway.
+- Three mandatory projects and 28 mandatory competencies.
+- Week 6 allocation of 600 minutes.
+- Assessment and pilot protocol.
 
 **Planned**
 
@@ -181,4 +197,4 @@ Entry to the core programme requires all three projects and **Competent** for al
 
 **Unresolved**
 
-- Pilot the [pass criteria](assessment.md) and Week 6 time split.
+- Execute the assessment pilot and validate whether the approved Week 6 allocation supports reliable competency decisions.
