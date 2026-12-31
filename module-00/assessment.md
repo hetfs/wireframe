@@ -50,7 +50,7 @@ Permitted documentation lookup is not a failure. The learner may correct mistake
 | LNX-03 | Inspects, sets and verifies requested permissions | Before and after listing | Permissions are wrong or broader than requested |
 | LNX-04 | Finds a named process, gives its PID and explains its state | Observed session | Wrong process or cannot explain output |
 | LNX-05 | Clones, changes, commits and inspects history | Repository log | Change is uncommitted or history unexplained |
-| LNX-06 | Compiles and runs a C++20 program with Clang | Commands and output | No working executable |
+| LNX-06 | Compiles and runs a C++23 program with Clang | Commands and output | No working executable |
 | LNX-07 | Explains a diagnostic, fixes its cause and rebuilds cleanly | Diagnostic, fix, rebuild | Cause is unexplained, or the diagnostic is only hidden or suppressed |
 | LNX-08 | Writes a CMake configuration and builds with Ninja | `CMakeLists.txt` and output | A clean build fails |
 | LNX-09 | Runs tests and explains a failure | Test output | Failure is missed or misread |
