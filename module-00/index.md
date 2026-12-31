@@ -175,4 +175,6 @@ Entry to the core programme requires all three projects and **Competent** for al
 
 **Unresolved**
 
-- Pilot the [pass criter
+- Pilot the [pass criteria](assessment.md) and Week 6 time split.
+- Choose the standard assessment debugger and approved alternatives.
+- Availability of the referenced C Programming lessons.
