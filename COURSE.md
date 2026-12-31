@@ -45,7 +45,7 @@ The [laboratory specification](LABORATORY.md) defines versions, execution enviro
 | Decision | Choice |
 | --- | --- |
 | Platform | Linux, x86-64 primary |
-| C++ | C++20 |
+| C++ | C++23 |
 | Compilers | Clang primary, GCC compatibility check |
 | Rust and Zig | Stable releases, exact versions |
 | Privileges | Least required; document, approve and restore changes |
