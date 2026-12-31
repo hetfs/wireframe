@@ -56,6 +56,8 @@ Use the relevant lessons in the independent HETFS C Programming programme:
 | Personal Expense Calculator | Up to 20 entries (description, amount); list, total, average, highest, lowest; reject invalid input | Persistence, financial APIs |
 | Basic Inventory Counter | Up to 20 records (name, quantity); list, total, zero-stock items; reject invalid input; use classes | Persistence, networking |
 
+See the [project acceptance tests](assessment.md#project-acceptance-tests).
+
 Submit for each project: source, build configuration, Clang build output, execution and test results, debugging evidence, Git history and basic documentation.
 
 Projects are supporting evidence. A working project does not by itself establish competency.
@@ -147,18 +149,11 @@ One shared diagnostic records a result for each competency.
 - Not permitted: AI generating, completing, debugging or modifying assessed work.
 - Not permitted: solutions or task-specific guidance from other people.
 - AI-assisted learning is permitted during instruction.
+- These conditions also apply to the Week 4 Linux demonstrations.
 
 ## Decisions
 
-Assess execution, understanding, independence and verification.
-
-| Outcome | Meaning |
-| --- | --- |
-| Competent | All criteria met with attributable evidence, including independent performance |
-| Not Yet Competent | One or more criteria not met |
-| Insufficient Evidence | A reliable decision is not possible |
-
-Record the competency ID, activity, evidence reference, conditions, observations, decision and feedback. Accepted evidence stays valid unless there is a documented concern.
+The [assessment specification](assessment.md) defines pass criteria, outcomes, project acceptance tests and the evidence record. Accepted evidence stays valid unless there is a documented concern.
 
 ## Remediation
 
@@ -175,11 +170,9 @@ Entry to the core programme requires all three projects and **Competent** for al
 
 **Planned**
 
-- An assessment specification will hold pass criteria and modification variants. Keep the variants private.
+- Private, equivalent modification and reassessment variants.
 - Tool versions will come from `tooling/versions.env`; verify the file before relying on it.
 
 **Unresolved**
 
-- Observable pass criteria for each competency. Define these before the first summative assessment.
-- Whether the Week 6 time split is sufficient. Pilot it first.
-- Availability of the referenced C Programming lessons.
+- Pilot the [pass criter
