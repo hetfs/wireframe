@@ -4,23 +4,28 @@ Wireframe is a single-author curriculum under active development. Corrections, t
 
 ## Before you start
 
+Read the documents relevant to your proposed contribution.
+
 | Document | Governs |
 | --- | --- |
-| [Foundation Pathway](module-00/index.md) | Entry readiness |
-| [Curriculum](COURSE.md) | Modules, dependencies, stage gates and assessment |
+| [Foundation Pathway](module-00/index.md) | Entry competencies, learning requirements and progression |
+| [Foundation assessment](module-00/assessment.md) | Assessment criteria, project acceptance tests and evidence requirements |
+| [Curriculum](COURSE.md) | Core modules, dependencies, stage gates and assessment |
 | [Laboratory specification](LABORATORY.md) | Tools, versions, environments, safety and validation |
 
-`README.md` is an overview only.
+`README.md` provides an overview. It does not override the requirements defined in the documents above.
+
+The Foundation Pathway and its assessment specification govern foundation learning and entry requirements. The curriculum governs the core programme. The laboratory specification defines technical implementation and validation requirements but cannot override curriculum or assessment requirements.
 
 ## Accepted contributions
 
-- Factual corrections, updated references and broken links.
-- Fixes for failing instructions, commands or exercises.
+- Factual corrections, updated references and broken-link corrections.
+- Fixes for incorrect or failing instructions, commands or exercises.
 - Dependency and assessment-clarity corrections.
-- Tests that expose a defect or verify documented behaviour.
-- Security, reliability and reproducibility fixes.
+- Tests that expose defects or verify documented behaviour.
+- Security, reliability and reproducibility improvements.
 
-Documentation changes are preferred while laboratory tooling is unimplemented.
+Documentation changes are preferred while laboratory tooling remains unimplemented.
 
 ## Not accepted
 
@@ -32,49 +37,86 @@ Documentation changes are preferred while laboratory tooling is unimplemented.
 - Nightly, preview, release-candidate or unstable tooling.
 - Changes to the author's dashboard status, dates or hours.
 - Unseen assessment variants or their solutions.
-- Cosmetic changes that fix no real problem.
+- Cosmetic changes that do not correct a real problem.
 
 ## Issues
 
-Open an issue before proposing a larger change. Use the title `M05: outdated TLPI reference`, with `M00` for the Foundation Pathway or `general:` for anything else.
+Open an issue before proposing a larger change.
+
+Use these title prefixes:
+
+| Prefix | Use for |
+| --- | --- |
+| `M00:` | Foundation Pathway |
+| `M01:` to `M17:` | Core modules |
+| `general:` | Cross-cutting concerns |
+
+Example: `M05: outdated TLPI reference`
 
 For environment problems, include:
 
-- Distribution, kernel (`uname -r`) and CPU architecture.
+- Distribution, kernel version (`uname -r`) and CPU architecture.
 - Environment: native, container, QEMU TCG or QEMU KVM.
 - Tool versions, exact commands and reproduction steps.
 - Expected and actual behaviour.
-- Full error output.
+- Complete relevant error output.
 
-Remove passwords, tokens, keys and other sensitive data.
+Remove passwords, tokens, private keys and other sensitive data before submitting reports.
 
 ## Pull requests
 
-Address one concern per pull request. State:
+Address one concern per pull request. Include:
 
-- The problem and the correction.
+- The problem and proposed correction.
 - Affected documents, modules or tools.
 - Validation performed and its results.
-- Limitations or unsupported behaviour.
+- Known limitations or unsupported behaviour.
 
-Preserve unrelated content and match existing terminology and formatting.
+Preserve unrelated content. Follow the repository's established terminology, structure and formatting.
+
+Do not introduce implementation files or claim that planned tooling, tests or capabilities exist when they have not been implemented and verified.
 
 ## Validation
 
-Code must follow the [laboratory specification](LABORATORY.md). Run the relevant checks:
+Validation requirements depend on the type and scope of the contribution.
 
-- **Documentation:** Markdown lint, Vale and link checks.
-- **Code:** shell syntax, manifest, build, success and failure tests, capability checks.
+### Current expectations
 
-Report each check as **Passed**, **Failed**, **Skipped** (with reason) or **Unsupported**. Do not claim checks you did not run.
+For documentation changes:
+
+- Review the complete affected document for consistency and accuracy.
+- Check that internal references and relative links point to the intended files.
+- Confirm that changes preserve approved curriculum and assessment decisions.
+- Report any checks that could not be completed.
+
+For code or tooling changes, follow the applicable requirements in the [laboratory specification](LABORATORY.md). Include relevant shell syntax checks, manifest checks, builds, success and failure tests, and capability checks when those facilities are implemented.
+
+### Automated validation
+
+Automated documentation and repository validation is planned but deferred. Markdown lint, Vale, automated link validation and GitHub Actions are not current contribution acceptance requirements.
+
+Do not report planned checks as completed. Report each performed or attempted check with one of these statuses:
+
+| Status | Meaning |
+| --- | --- |
+| **Passed** | The check ran and succeeded |
+| **Failed** | The check ran and identified a failure |
+| **Skipped** | The check was not run; give the reason |
+| **Unsupported** | The environment or tooling cannot perform it; explain the limitation |
+
+Only claim checks that were actually performed.
 
 ## Review
 
-Reviews are best-effort and may take several weeks. A contribution may be accepted, returned for changes, deferred or declined. Response and acceptance are not guaranteed.
+Reviews are best-effort and may take several weeks.
+
+A contribution may be accepted, returned for changes, deferred or declined. A response or acceptance is not guaranteed.
 
 ## Licensing
 
 - Code, including documentation samples: [MIT](LICENSE).
 - Documentation and educational content: [CC BY 4.0](LICENSE-docs).
 
-By contributing, you confirm you have the right to submit the material and agree to these licences. Identify any third-party material and its terms. See [README licensing](README.md#licensing).
+By contributing, you confirm that you have the right to submit the material and agree to the applicable licences.
+
+Identify third-party material and its licence terms. See [README licensing](README.md#licensing).
