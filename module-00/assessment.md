@@ -16,7 +16,7 @@ Permitted documentation lookup is not a failure. The learner may correct mistake
 
 ## Assessment controls
 
-- Unfamiliar tasks stay at foundation level and test only the stated competency.
+- Unfamiliar tasks stay at foundation level and test only the competencies stated for that task.
 - PRG-07 and LNX-10 use controlled, assessor-provided defects with observable expected behaviour.
 
 ## Assessment coverage
@@ -105,7 +105,7 @@ Division is numeric and supports fractional results.
 | Empty or whitespace-only description | Rejected |
 | 20th entry | Accepted |
 | 21st entry | Rejected; existing entries kept |
-| No entries | Shows “no entries”; no statistics |
+| No entries | Shows "no entries"; no statistics |
 
 ### Basic Inventory Counter
 
@@ -118,19 +118,51 @@ Division is numeric and supports fractional results.
 | Empty or whitespace-only name | Rejected |
 | 20th record | Accepted |
 | 21st record | Rejected; existing records kept |
-| No records | Shows “no entries” |
+| No records | Shows "no entries" |
 
 Duplicates are never merged or discarded. Each counts toward the total and the 20-record limit.
+
+## Timing pilot
+
+The approved Week 6 allocation is the starting point for the pilot.
+
+| Assessment block | Allocation |
+| --- | ---: |
+| Calculator modification | 75 minutes |
+| Expense Calculator modification | 75 minutes |
+| Inventory Counter modification | 75 minutes |
+| Technical workflow | 135 minutes |
+| Explanation and demonstration | 120 minutes |
+| Assessor review and feedback | 120 minutes |
+| **Total** | **600 minutes (10 hours)** |
+
+Run the pilot with at least three learners who have different starting levels. Record each learner's starting level and the evidence used to establish it.
+
+For each learner and assessment block, record:
+
+- Time used by the learner.
+- Time used by the assessor for observation and evidence records.
+- Competencies left as Insufficient Evidence, and why.
+- Unclear instructions or environment problems.
+
+Keep learner time and assessor time separate. Record the actual time for each block rather than only the overall assessment duration.
+
+The timing is validated when every learner's competencies can be decided as Competent or Not Yet Competent within the allocation. An Insufficient Evidence outcome does not establish successful completion of the pilot.
+
+If the allocation does not provide enough time to make reliable decisions, revise the timing or assessment tasks and pilot again. Do not lower, remove or weaken competency pass conditions to fit the allocation.
 
 ## Evidence record
 
 | Field | Entry |
 | --- | --- |
 | Learner and assessor | |
+| Learner starting level and supporting evidence | |
 | Competency ID and date | |
 | Activity, variant ID and conditions | |
 | Evidence reference | |
 | Observations | |
+| Learner time used | |
+| Assessor time used | |
 | Outcome | Competent / Not Yet Competent / Insufficient Evidence |
 | Evidence supporting the outcome | |
 | Feedback | |
@@ -138,6 +170,8 @@ Duplicates are never merged or discarded. Each counts toward the total and the 2
 
 ## Status
 
-**Planned:** private, equivalent modification and reassessment variants, held outside this repository.
+**Planned:** Private, equivalent modification and reassessment variants, held outside this repository.
 
-**Unresolved:** pilot the pass conditions and Week 6 timing, starting with the technical workflow block (12 competencies in 3 hours).
+**Approved:** The Week 6 timing allocation and pilot protocol.
+
+**Unresolved:** Pilot the assessment tasks and Week 6 timing. The allocation remains provisional until the pilot demonstrates that reliable competency decisions can be made within the allotted time. Competency pass conditions remain unchanged.
