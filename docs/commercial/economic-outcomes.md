@@ -73,7 +73,9 @@ The survey considers three market contexts:
 - **West Africa:** Regional opportunities associated with financial services, telecommunications, digital infrastructure and technology businesses.
 - **International and remote:** Specialist roles advertised by international employers, subject to their location, experience and work-authorisation requirements.
 
-**Survey date:** 31 December 2026.
+**Survey observation date:** 31 December 2026.
+
+The observation date identifies when this market assessment was prepared. It does not imply that every cited source was published on that date. Source publication dates and vacancy observation dates are identified separately where available.
 
 The findings distinguish three forms of evidence:
 
@@ -121,8 +123,6 @@ A representative Database Reliability Engineer vacancy at PointClickCare lists P
 
 Cloudflare's Systems Engineer – Network Data Plane Software vacancy describes engineering work involving packet processing, Linux networking, routing and forwarding, load balancing, network security, throughput and latency optimisation. The role uses systems programming and requires engineers to operate and debug the software they build.
 
-Arista Networks' routing software roles provide another example of the intersection between software engineering and networking. Their requirements include C or C++, Linux, IP routing protocols and the development and testing of network systems software.
-
 **Interpretation:** Networking opportunities extend beyond conventional network administration. Systems programming, protocol implementation, distributed systems and performance engineering create a path into software-defined networking and network infrastructure development.
 
 #### 4.4 Performance and Native Software
@@ -141,7 +141,7 @@ Arista Networks' routing software roles provide another example of the intersect
 
 A representative System Performance Engineer vacancy at OpenAI requires experience with C, C++ or Rust, operating systems fundamentals, profiling and debugging tools, and systems operating under tight latency and resource constraints.
 
-Cloudflare's network data-plane engineering vacancy also demonstrates demand for systems programming and performance analysis in production networking software.
+Cloudflare's network data-plane engineering vacancy also demonstrates the application of systems programming and performance analysis in production networking software.
 
 These examples demonstrate the application of native software and performance engineering. They do not establish a general growth rate for Rust employment or a reliable salary premium for C++ and Rust engineers.
 
@@ -161,7 +161,7 @@ These examples demonstrate the application of native software and performance en
 
 **Market evidence:**
 
-A recent Platform Engineer vacancy at ACI Worldwide describes an internal developer platform built around Kubernetes, cloud infrastructure, CI/CD, Infrastructure as Code, observability and developer enablement.
+A representative Platform Engineer vacancy at ACI Worldwide describes an internal developer platform built around Kubernetes, cloud infrastructure, CI/CD, Infrastructure as Code, observability and developer enablement.
 
 The role also includes reusable infrastructure modules, deployment automation, incident investigation and self-service capabilities.
 
@@ -185,7 +185,7 @@ S&P Global projects AI inference infrastructure revenue to grow from approximate
 
 This is an industry forecast, not a count of engineering vacancies or a measure of employment opportunities in Ghana.
 
-Representative vacancies reinforce the technical requirements behind this market. OpenAI's Inference Services role describes distributed model serving, cloud infrastructure, GPU capacity, networking, load balancing, observability and performance. Other specialist inference vacancies describe GPU scheduling, model-serving runtimes, memory management and latency optimisation.
+Representative vacancies reinforce the technical requirements behind this market. OpenAI's Inference Services role describes distributed model serving, cloud infrastructure, GPU capacity, networking, load balancing, observability and performance. The Netpreme AI Infrastructure Engineer vacancy provides another example of requirements involving GPU infrastructure, model serving and inference optimisation.
 
 **Interpretation:** AI inference infrastructure is an emerging application of systems, networking, distributed computing and performance engineering. It is distinct from AI application development and may require additional expertise in machine learning systems, accelerator hardware and specialised inference software.
 
@@ -266,19 +266,19 @@ Completing the technical curriculum does not automatically establish readiness f
 
 ### 7. Research references
 
-The following sources support the market evidence in this document. Vacancy pages are representative examples and may change, expire or be replaced. Their locations and eligibility requirements may limit accessibility to candidates outside the advertised jurisdiction.
+The following sources support the market evidence in this document. The survey observation date is 31 December 2026. Individual source publication dates are stated where available; the observation date should not be interpreted as the publication date of every source. Vacancy pages are representative examples and may change, expire or be replaced. Their locations and eligibility requirements may limit accessibility to candidates outside the advertised jurisdiction.
 
 **Labour-market data and industry forecasts**
 
-- InterviewStack — [PostgreSQL Demand in 2026: 23% of Backend and Full-Stack Postings](https://interviewstack.io/blog/postgresql-skill-demand-and-pay). Posting sample and role-level PostgreSQL mentions, covering the 90 days ending 28 November 2026.
-- Jobberman Ghana — [Ghana 2026 Tech & Financial Talent Benchmark](https://www.jobberman.com.gh/discover/ghana-2026-tech-financial-talent-benchmark-banking-finance-insurance-and-it-talent-report). Ghana recruitment sample, specialist-role findings and advertised salary benchmarks.
-- S&P Global — [AI Infrastructure Results in 2025: Top Expectations, Forecast Upgraded](https://www.spglobal.com/energy/en/technology-ai-research-insights/blogs/ai-infrastructure-results-in-2025-top-expectations-forecast-upgraded). AI inference and training infrastructure revenue forecast.
+- InterviewStack — *PostgreSQL Demand in 2026: 23% of Backend and Full-Stack Postings.* Published 28 November 2026. Posting sample and role-level PostgreSQL mentions, covering the 90 days ending 28 November 2026.
+- Jobberman Ghana — *Ghana 2026 Tech & Financial Talent Benchmark.* 2026 recruitment report covering the Ghana sample, specialist-role findings and advertised salary benchmarks.
+- S&P Global — *AI Infrastructure Results in 2025: Top Expectations, Forecast Upgraded.* AI inference and training infrastructure revenue forecast.
 
 **Representative vacancies**
 
-- PointClickCare — [Intermediate Database Reliability Engineer](https://jobs.lever.co/pointclickcare/44f485fb-6d6f-44ed-a034-bb823a5caf1e). Database administration, performance, replication, availability and recovery.
-- Cloudflare — [Systems Engineer – Network Data Plane Software](https://job-boards.greenhouse.io/cloudflare/jobs/8401119). Network software, packet processing, Linux networking and performance.
-- OpenAI — [System Performance Engineer, Consumer Devices](https://openai.com/careers/system-performance-engineer-consumer-devices-san-francisco/). Native software, operating systems, profiling and performance engineering.
-- ACI Worldwide — [Platform Engineer](https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20315). Internal developer platforms, Kubernetes, automation and observability. The advertised role is based in Ireland and requires existing work authorisation.
-- OpenAI — [Software Engineer, Inference Services – Multicloud](https://jobs.ashbyhq.com/openai/1fcff8ac-eb85-47f9-9206-62937dcb1f3b/). Distributed inference infrastructure, cloud systems, GPU capacity and performance.
-- Netpreme — [AI Infrastructure Engineer](https://jobs.ashbyhq.com/netpreme/fc4fe471-b0ed-43a3-964b-5f7ced007751/). Model serving, inference optimisation and GPU infrastructure. The advertised role is on-site in the United States.
+- PointClickCare — *Intermediate Database Reliability Engineer.* Database administration, performance, replication, availability and recovery.
+- Cloudflare — *Systems Engineer – Network Data Plane Software.* Network software, packet processing, Linux networking and performance.
+- OpenAI — *System Performance Engineer, Consumer Devices.* Native software, operating systems, profiling and performance engineering.
+- ACI Worldwide — *Platform Engineer.* Internal developer platforms, Kubernetes, automation and observability. The advertised role is based in Ireland and requires existing work authorisation.
+- OpenAI — *Software Engineer, Inference Services – Multicloud.* Distributed inference infrastructure, cloud systems, GPU capacity and performance.
+- Netpreme — *AI Infrastructure Engineer.* Model serving, inference optimisation and GPU infrastructure. The advertised role is on-site in the United States.
