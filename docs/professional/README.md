@@ -18,10 +18,10 @@ This framework supplements the existing curriculum. It does not replace or modif
 
 | Document | Authority |
 |---|---|
-| “Foundation Pathway” (`../../module-00/index.md`) | Entry competencies, foundation projects and progression requirements |
-| “Foundation Assessment” (`../../module-00/assessment.md`) | Foundation assessment criteria and evidence requirements |
-| “Core Curriculum” (`../../COURSE.md`) | Core modules, technical objectives, dependencies and stage gates |
-| “Laboratory Specification” (`../../LABORATORY.md`) | Technical environments, tools, safety and validation |
+| [Foundation Pathway](`../../module-00/index.md`) | Entry competencies, foundation projects and progression requirements |
+| [Foundation Assessment](`../../module-00/assessment.md`) | Foundation assessment criteria and evidence requirements |
+| [Core Curriculum](`../../COURSE.md`) | Core modules, technical objectives, dependencies and stage gates |
+| [Laboratory Specification](`../../LABORATORY.md`) | Technical environments, tools, safety and validation |
 
 The existing curriculum remains the source of truth for technical completion.
 
