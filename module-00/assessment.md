@@ -54,7 +54,7 @@ Permitted documentation lookup is not a failure. The learner may correct mistake
 | LNX-07 | Explains a diagnostic, fixes its cause and rebuilds cleanly | Diagnostic, fix, rebuild | Cause is unexplained, or the diagnostic is only hidden or suppressed |
 | LNX-08 | Writes a CMake configuration and builds with Ninja | `CMakeLists.txt` and output | A clean build fails |
 | LNX-09 | Runs tests and explains a failure | Test output | Failure is missed or misread |
-| LNX-10 | Uses an appropriate debugger to pause, inspect relevant state and confirm a fix | Observed debugging session | Cannot inspect the state or verify the fix |
+| LNX-10 | Uses LLDB as the standard debugger, or GDB as the accepted alternative, to pause execution, inspect relevant state and confirm a fix | Observed debugging session | Cannot inspect the state or verify the fix |
 | LNX-11 | Finds authoritative documentation and applies it | Reference and result | Source is missing or misapplied |
 
 ## Project acceptance tests
@@ -84,7 +84,7 @@ Division is numeric and supports fractional results.
 | Empty or whitespace-only description | Rejected |
 | 20th entry | Accepted |
 | 21st entry | Rejected; existing entries kept |
-| No entries | Shows “no entries”; no statistics |
+| No entries | Shows "no entries"; no statistics |
 
 ### Basic Inventory Counter
 
@@ -97,7 +97,7 @@ Division is numeric and supports fractional results.
 | Empty or whitespace-only name | Rejected |
 | 20th record | Accepted |
 | 21st record | Rejected; existing records kept |
-| No records | Shows “no entries” |
+| No records | Shows "no entries" |
 
 Duplicates are never merged or discarded. Each counts toward the total and the 20-record limit.
 
@@ -122,4 +122,3 @@ Duplicates are never merged or discarded. Each counts toward the total and the 2
 **Unresolved**
 
 - Pilot the pass conditions and Week 6 timing.
-- Choose the standard assessment debugger and approved alternatives.
