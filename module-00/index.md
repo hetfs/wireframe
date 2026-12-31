@@ -12,6 +12,8 @@ For learners with any level of experience, including none. Learners progress by 
 | Language | C++23 |
 | Environment | Linux |
 | Compiler | Clang (mandatory), GCC (supplementary) |
+| Standard debugger | LLDB 23.1.8 |
+| Accepted debugger alternative | GDB 18.1 |
 | Mandatory projects | 3 |
 | Mandatory competencies | 28 |
 
@@ -106,7 +108,7 @@ Projects are supporting evidence. A working project does not by itself establish
 | LNX-07 | Diagnostics | Fix a compilation problem from diagnostics |
 | LNX-08 | Build tools | Configure and build with CMake and Ninja |
 | LNX-09 | Testing | Run tests and explain failures |
-| LNX-10 | Debugging | Investigate and correct a defect |
+| LNX-10 | Debugging | Use LLDB as the standard debugger, or GDB as the accepted alternative, to pause execution, inspect relevant state and confirm a fix |
 | LNX-11 | Documentation | Find, cite and apply references |
 
 ## Assessment
@@ -155,6 +157,13 @@ One shared diagnostic records a result for each competency.
 
 The [assessment specification](assessment.md) defines pass criteria, outcomes, project acceptance tests and the evidence record. Accepted evidence stays valid unless there is a documented concern.
 
+The Module 00 debugger decision is:
+
+- LLDB 23.1.8 is the standard debugger.
+- GDB 18.1 is an accepted alternative.
+
+This decision defines the assessment requirement. It does not establish that either debugger has been installed or validated in the laboratory environment.
+
 ## Remediation
 
 - Reassess only unmet competencies, using an equivalent but different task.
@@ -176,5 +185,4 @@ Entry to the core programme requires all three projects and **Competent** for al
 **Unresolved**
 
 - Pilot the [pass criteria](assessment.md) and Week 6 time split.
-- Choose the standard assessment debugger and approved alternatives.
-- Availability of the referenced C Programming lessons.
+- Confirm the availability of the referenced C Programming lessons.
