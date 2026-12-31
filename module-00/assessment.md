@@ -1,184 +1,183 @@
-# Foundation Pathway
+# Foundation Assessment Specification
 
-Defines the entry-readiness requirements for the [Wireframe core programme](../COURSE.md).
+Defines how the [Foundation Pathway](index.md) competencies and projects are assessed. Assessment conditions, Week 6 allocation, remediation, reassessment and progression requirements are set here.
 
-## Scope
+## Decision rules
 
-For learners with any level of experience, including none. Learners progress by demonstrating competencies, not by completing weeks.
+Decide each competency separately.
 
-| Property | Requirement |
+| Outcome | Rule |
 | --- | --- |
-| Standard duration | 6 weeks at 10 hours (60 hours) |
-| Language | C++23 |
-| Environment | Linux |
-| Compiler | Clang (mandatory), GCC (supplementary) |
-| Debugger | LLDB (standard), GDB (accepted); versions in [`versions.env`](../tooling/versions.env) |
-| Mandatory projects | 3 |
-| Mandatory competencies | 28 |
+| Competent | The pass condition is met independently, explained and verified, with attributable evidence |
+| Not Yet Competent | A fail condition occurs, or the pass condition is not met |
+| Insufficient Evidence | The assessor cannot observe or attribute enough to decide |
 
-The pathway precedes the 17-module core programme (72-week planning baseline). The combined planning baseline is 78 weeks. Neither figure is a deadline or completion cap.
+Permitted documentation lookup is not a failure. The learner may correct mistakes within the allotted time.
 
-Excluded: advanced templates, in-depth move semantics, allocators, concurrency, system-call programming, networking, databases, performance engineering and deployment.
+## Assessment controls
 
-## Weekly pathway
+- Unfamiliar tasks stay at foundation level and test only the competencies stated for that task.
+- PRG-07 and LNX-10 use controlled, assessor-provided defects with observable expected behaviour.
 
-| Week | Focus | Deliverable |
-| --- | --- | --- |
-| 1 | Shared diagnostic and learning plan | Competency profile |
-| 2 | Linux setup, compilation, syntax, control flow, functions, references | Simple Calculator |
-| 3 | Standard library, classes, object lifetime, RAII, multi-file builds | Personal Expense Calculator; start Inventory Counter |
-| 4 | Filesystem, shell, permissions, processes, Git | Basic Inventory Counter; LNX-01, 03, 04 demonstrations |
-| 5 | Clang diagnostics, CMake, Ninja, testing, debugging, documentation | Built and tested projects |
-| 6 | Summative assessment and feedback | Assessment record |
+## Assessment coverage
 
-Learners study only what they have not demonstrated. All three projects remain mandatory.
-
-## Programming gaps
-
-Use relevant lessons from the independent HETFS C Programming programme when additional introductory study is needed.
-
-| Competency gap | Reference | Scope |
-| --- | --- | --- |
-| Problem decomposition | [Module 01, Lesson 02](https://github.com/hetfs/C-programming/blob/main/module-01/02-problem-solving.md) | Problem analysis, inputs, outputs and constraints |
-| Algorithms | [Module 01, Lesson 04](https://github.com/hetfs/C-programming/blob/main/module-01/04-algorithms.md) | Algorithms, pseudocode and flowcharts |
-| Variables and data | [Module 01, Lesson 11](https://github.com/hetfs/C-programming/blob/main/module-01/11-variables-operators.md) | Variables, data and operators |
-| Control flow | [Module 01, Lesson 12](https://github.com/hetfs/C-programming/blob/main/module-01/12-conditionals-loops.md) | Conditions, decisions and loops |
-| Functions | [Module 01, Lesson 13](https://github.com/hetfs/C-programming/blob/main/module-01/13-functions.md) | Declarations, parameters and return values |
-| Input validation | [Module 01, Lesson 15](https://github.com/hetfs/C-programming/blob/main/module-01/15-arguments-validation.md) | Validation, error handling and program outcomes |
-| Testing | [Module 01, Lesson 16](https://github.com/hetfs/C-programming/blob/main/module-01/16-testing.md) | Test design and test cases |
-| Debugging | [Module 02, Lesson 08](https://github.com/hetfs/C-programming/blob/main/module-02/08-debugging.md) | Debugging workflow and defect investigation |
-
-The C-specific code and exercises are supplementary. Learners demonstrate programming competencies in C++23.
-
-- External study is outside the 60 hours.
-- Completing lessons does not establish competency.
-- Completing the C Programming programme is not a prerequisite.
-- C++ project structure, compilation and linking are taught and assessed through Wireframe.
-
-## Projects
-
-| Project | Required behaviour | Excluded |
-| --- | --- | --- |
-| Simple Calculator | Four arithmetic operations; reject invalid numbers, operators and division by zero; repeat until exit | Expression parsing, GUI |
-| Personal Expense Calculator | Up to 20 entries (description, amount); list, total, average, highest, lowest; reject invalid input | Persistence, financial APIs |
-| Basic Inventory Counter | Up to 20 records (name, quantity); list, total, zero-stock items; reject invalid input; use classes | Persistence, networking |
-
-See the [project acceptance tests](assessment.md#project-acceptance-tests).
-
-Submit for each project: source, build configuration, Clang build output, execution and test results, debugging evidence, Git history and basic documentation.
-
-Projects are supporting evidence. A working project does not by itself establish competency.
-
-## Competencies
-
-"Separate" means a standalone practical demonstration. All others are assessed through the projects and Week 6 assessment.
-
-### Programming
-
-| ID | Competency | Required evidence |
-| --- | --- | --- |
-| PRG-01 | Problem decomposition | Analysis of a small problem |
-| PRG-02 | Algorithms | Correct algorithm for an unfamiliar basic problem |
-| PRG-03 | Variables and data | Use of appropriate types |
-| PRG-04 | Control flow | Implementation covering relevant cases |
-| PRG-05 | Functions | Function-based implementation |
-| PRG-06 | Input and output | Verified output and input validation |
-| PRG-07 | Debugging | Defect diagnosis, explanation and fix |
-| PRG-08 | Testing | Normal, boundary and invalid-input tests |
-
-### C++
-
-| ID | Competency | Required evidence |
-| --- | --- | --- |
-| CPP-01 | Syntax | Correct, compiling code |
-| CPP-02 | Program structure | Organised source and explanation |
-| CPP-03 | Functions | Parameters and return values |
-| CPP-04 | References | Implementation and explanation |
-| CPP-05 | Standard library | Use of `std::string` and `std::vector` |
-| CPP-06 | Classes | Working class-based implementation |
-| CPP-07 | Object lifetime | Demonstration and explanation |
-| CPP-08 | RAII | Use `std::ofstream` in a limited scope and explain when the file opens and closes |
-| CPP-09 | Compilation and linking | Multi-file build with documented commands |
-
-### Linux
-
-| ID | Competency | Required evidence |
-| --- | --- | --- |
-| LNX-01 | Filesystem | **Separate:** navigate, find, create and copy files |
-| LNX-02 | Shell | Commands with arguments |
-| LNX-03 | Permissions | **Separate:** inspect, change and verify permissions |
-| LNX-04 | Processes | **Separate:** find a process, inspect it and explain |
-| LNX-05 | Git | Clone, commit and inspect history |
-| LNX-06 | Compilation | Build C++ with Clang |
-| LNX-07 | Diagnostics | Fix a compilation problem from diagnostics |
-| LNX-08 | Build tools | Configure and build with CMake and Ninja |
-| LNX-09 | Testing | Run tests and explain failures |
-| LNX-10 | Debugging | Pause execution, inspect state and confirm a fix |
-| LNX-11 | Documentation | Find, cite and apply references |
-
-## Assessment
-
-The [assessment specification](assessment.md) defines pass conditions, competency coverage, project tests, the timing pilot and the evidence record.
-
-### Diagnostic
-
-One shared diagnostic records a result for each competency. It sets the learning plan and does not by itself establish progression.
-
-| Section | Competencies |
+| Primary assessment | Competencies |
 | --- | --- |
-| D01 Problem solving | PRG-01–02 |
-| D02 Programming | PRG-03–06 |
-| D03 C++ foundations | CPP-01–05 |
-| D04 Objects and builds | CPP-06–09 |
-| D05 Linux fundamentals | LNX-01–05 |
-| D06 Workflows | LNX-06–11, PRG-07–08 |
+| Calculator modification | PRG-03, PRG-04, PRG-06, CPP-01, CPP-03 |
+| Expense Calculator modification | PRG-05, PRG-08, CPP-04, CPP-05 |
+| Inventory Counter modification | PRG-01, PRG-02, CPP-02, CPP-06 |
+| Technical workflow block | PRG-07, CPP-07–09, LNX-02, LNX-05–11 |
+| Week 4 practical | LNX-01, LNX-03, LNX-04 |
 
-### Week 6
+Each variant must require evidence for its listed competencies. Other attributable evidence may also count.
 
-| Activity | Hours |
+## Variant requirements
+
+Each private variant records its ID, competency IDs, starting state, required change, test cases, time allowance, permitted help and assessor notes. Review it before use. Equivalent variants keep the same competencies, complexity, time and conditions.
+
+## Programming
+
+| ID | Pass when the learner | Evidence | Fails if |
+| --- | --- | --- | --- |
+| PRG-01 | Identifies the required inputs, outputs, constraints and principal steps for an unfamiliar task | Written breakdown and explanation | A required input, output or constraint is omitted or misunderstood |
+| PRG-02 | Produces finite, ordered algorithm steps for an unfamiliar basic problem and correctly traces them against supplied normal, boundary and relevant invalid cases | Pseudocode and completed traces | A required case gives a wrong result, or the algorithm cannot reach a valid termination |
+| PRG-03 | Selects data types that represent the required values and range without unintended loss, and explains the selection | C++ source and explanation | A type cannot represent a required value, or the selection cannot be explained |
+| PRG-04 | Implements the required decisions and repetition, including boundary and termination conditions | C++ source and test results | A required condition, branch, loop boundary or termination behaves incorrectly |
+| PRG-05 | Separates distinct responsibilities into functions with clear parameters and return values where appropriate | C++ source and explanation | Responsibilities are not separated, a function gives a wrong result, or its interface cannot be explained |
+| PRG-06 | Reads the required input, rejects invalid values without corrupting accepted data, and displays the required output | Observed execution and test results | Output is missing or wrong, invalid input is accepted, or the program crashes or cannot continue |
+| PRG-07 | Reproduces an assessor-provided defect, identifies its cause, explains the correction and verifies it | Observed session, defect description and corrected test result | The cause is unexplained, the defect remains or verification is missing |
+| PRG-08 | Runs normal, boundary and invalid-input tests, compares actual with expected results and records discrepancies | Test cases, expected and actual results | A category is omitted, results are not compared or discrepancies are missed |
+
+## C++
+
+| ID | Pass when the learner | Evidence | Fails if |
+| --- | --- | --- | --- |
+| CPP-01 | Writes and builds valid C++23 with the configured Clang | Source and build output | The source does not compile |
+| CPP-02 | Organises a multi-file project with appropriate declarations, definitions and entry point, and explains where changes belong | Project tree, source and explanation | The structure prevents a build, or the role of the main files cannot be explained |
+| CPP-03 | Defines, calls and uses functions with appropriate parameters and return values | Source and observed execution | A function has a wrong interface, call or result |
+| CPP-04 | Uses a non-`const` reference to modify a caller-owned object and a `const` reference to read one, and explains the difference | Source, execution and explanation | Either use is incorrect, or reference and copy behaviour cannot be distinguished |
+| CPP-05 | Uses `std::string` for text and `std::vector` for a collection, storing, accessing and processing contents correctly | Source and test results | Values are wrong, or access is out of range |
+| CPP-06 | Defines and uses a class with data members, a constructor and member functions for a required part of the application | Source and demonstration | The class is unused, does not represent the required data or behaviour, or does not work |
+| CPP-07 | Predicts and explains when a local object is constructed and destroyed in a demonstrated scope | Demonstration and explanation | The prediction or explanation is wrong |
+| CPP-08 | Uses `std::ofstream` in a limited scope, checks that the file opened and explains how destruction at scope exit releases it | Source, execution and explanation | Open failure is unhandled, or acquisition and release are misexplained |
+| CPP-09 | Builds and links a working multi-file program and explains compilation versus linking | Source, commands and build output | The build fails, or the two stages are confused |
+
+## Linux
+
+| ID | Pass when the learner | Evidence | Fails if |
+| --- | --- | --- | --- |
+| LNX-01 | Navigates a supplied workspace, locates files, creates a directory and copies files into the required structure | Terminal session and verified structure | An operation fails, the structure is wrong or unrelated files change |
+| LNX-02 | Runs shell commands with the required options, arguments and quoting | Terminal session and results | Arguments are misinterpreted or the result is wrong |
+| LNX-03 | Inspects permissions, applies the requested state and verifies owner, group and other bits | Before and after output, explanation | Permissions differ from the request or are broader |
+| LNX-04 | Finds a specified process, identifies its PID and explains the relevant information | Terminal session and explanation | Wrong process or PID, or the output cannot be explained |
+| LNX-05 | Clones the supplied repository, makes the change, commits it and inspects history | Repository state and history | The change is not committed or the history cannot be explained |
+| LNX-06 | Compiles and runs a C++23 program with Clang in the supplied environment | Commands and output | Compilation fails or the program does not run as required |
+| LNX-07 | Explains a supplied diagnostic, corrects its cause and rebuilds without hiding or suppressing it | Diagnostic, correction and rebuild output | The cause is unexplained, the fix fails or the diagnostic is only suppressed |
+| LNX-08 | Configures with CMake and builds with Ninja from a clean build directory | `CMakeLists.txt`, commands and output | Configuration or build fails |
+| LNX-09 | Runs supplied tests, identifies a failure and explains what it indicates | Test output and explanation | Tests are not run, a failure is missed or the result is misread |
+| LNX-10 | Uses LLDB, or GDB as the accepted alternative, to pause execution, inspect relevant state and verify a correction | Debugging session and explanation | State cannot be inspected or the correction is not demonstrated |
+| LNX-11 | Locates authoritative documentation for a supplied task and applies the guidance correctly | Reference, action and verified result | The source is not authoritative or relevant, or is misapplied |
+
+## Project acceptance tests
+
+Each program must build cleanly as C++23 with the configured Clang, CMake and Ninja toolchain. Invalid input must produce a message and let the user continue. Passing these tests does not by itself establish any competency.
+
+### Simple Calculator
+
+Division is numeric and supports fractional results.
+
+| Case | Expected |
+| --- | --- |
+| `6 + 2`, `6 - 2`, `6 * 2`, `6 / 2` | `8`, `4`, `12`, `3` |
+| `7 / 2` | `3.5` |
+| `5 / 0` | Rejected |
+| Operator `%` | Rejected |
+| `abc` or `12abc` as a numeric value | Rejected |
+| Exit command after several calculations | Clean exit |
+
+### Personal Expense Calculator
+
+| Case | Expected |
+| --- | --- |
+| Amounts 10, 20, 30 | Total 60, average 20, highest 30, lowest 10 |
+| Duplicate description | Both accepted |
+| Zero, negative or non-numeric amount | Rejected |
+| Empty or whitespace-only description | Rejected |
+| 20th entry | Accepted |
+| 21st entry | Rejected; existing entries kept |
+| No entries | Shows "no entries"; no statistics |
+
+### Basic Inventory Counter
+
+| Case | Expected |
+| --- | --- |
+| Quantities 5, 0, 3 | Total 8; the zero item listed |
+| Duplicate item names | Both accepted and retained separately |
+| `Bolt` and `bolt` | Both accepted and retained separately |
+| Negative, decimal or non-numeric quantity | Rejected |
+| Empty or whitespace-only name | Rejected |
+| 20th record | Accepted |
+| 21st record | Rejected; existing records kept |
+| No records | Shows "no entries" |
+
+Duplicates are never merged or discarded. Each counts toward the total and the 20-record limit.
+
+## Timing pilot
+
+The approved Week 6 allocation is the starting point for the pilot.
+
+| Assessment block | Allocation |
 | --- | ---: |
-| Simple Calculator modification | 1 |
-| Personal Expense Calculator modification | 1 |
-| Basic Inventory Counter modification | 1 |
-| Technical workflow and outstanding competencies | 3 |
-| Explanation and demonstration | 2 |
-| Assessor review and feedback | 2 |
-| **Total** | **10** |
+| Calculator modification | 75 minutes |
+| Expense Calculator modification | 75 minutes |
+| Inventory Counter modification | 75 minutes |
+| Technical workflow | 135 minutes |
+| Explanation and demonstration | 120 minutes |
+| Assessor review and feedback | 120 minutes |
+| **Total** | **600 minutes (10 hours)** |
 
-- Each modification is unseen, completed independently and observed by an assessor.
-- Variants are equivalent and test only foundation competencies.
-- The learner builds, tests, verifies and explains each change.
-- Competencies the modifications do not show, including the RAII demonstration, are assessed in the workflow block.
-- Valid Week 4 evidence is retained.
-- Extend assessment if reliable evidence cannot be collected in time.
+The 600-minute allocation defines learner assessment time. Record assessor time separately. Assessor observation and evidence recording should occur within the corresponding assessment block where practicable. Any additional elapsed time must be recorded separately and must not be counted as learner assessment time.
 
-### Conditions
+Run the pilot with at least three learners who have different starting levels. Record each learner's starting level and the evidence used to establish it.
 
-- Permitted: official documentation, approved references, compilers, build, testing and debugging tools.
-- Not permitted: AI generating, completing, debugging or modifying assessed work.
-- Not permitted: solutions or task-specific guidance from other people.
-- AI-assisted learning is permitted during instruction.
-- These conditions also apply to the Week 4 Linux demonstrations.
+For each learner and assessment block, record:
 
-## Remediation
+- Time used by the learner.
+- Time used by the assessor for observation and evidence records.
+- Competencies left as Insufficient Evidence, and why.
+- Unclear instructions or environment problems.
 
-- Reassess only unmet competencies, using an equivalent but different task.
-- Keep the same criteria and independence conditions.
-- Record new evidence and link the original decision.
-- Accepted evidence stays valid unless there is a documented concern.
-- There is no attempt limit. Remediation may extend beyond 60 hours.
+Keep learner time and assessor time separate. Record the actual time for each block rather than only the overall assessment duration.
 
-## Progression
+The timing is validated when every learner's competencies can be decided as Competent or Not Yet Competent within the allocation. An Insufficient Evidence outcome does not establish successful completion of the pilot.
 
-Entry to the core programme requires all three projects and **Competent** for all 28 competencies. Scores do not compensate across competencies. Early progression is permitted.
+If the allocation does not provide enough time to make reliable decisions, revise the timing or assessment tasks and pilot again. Do not lower, remove or weaken competency pass conditions to fit the allocation.
+
+## Evidence record
+
+| Field | Entry |
+| --- | --- |
+| Learner and assessor | |
+| Learner starting level and supporting evidence | |
+| Competency ID and date | |
+| Activity, variant ID and conditions | |
+| Evidence reference | |
+| Observations | |
+| Learner time used | |
+| Assessor time used | |
+| Outcome | Competent / Not Yet Competent / Insufficient Evidence |
+| Evidence supporting the outcome | |
+| Feedback | |
+| Reassessment reference | |
 
 ## Status
 
-**Planned**
+**Approved**
 
-- Private, equivalent modification and reassessment variants.
+- The Week 6 allocation of 600 minutes.
+- The timing pilot protocol.
+- The competency pass conditions and project acceptance tests.
 
-**Unresolved**
+**Planned:** Private, equivalent modification and reassessment variants, held outside this repository.
 
-- Pilot the [pass criteria](assessment.md) and Week 6 time split.
-- Confirm the linked C Programming lessons open and cover the mapped gaps.
+**Unresolved:** Execute the assessment pilot and validate whether the approved Week 6 allocation supports reliable competency decisions. The pilot does not change competency pass conditions.
