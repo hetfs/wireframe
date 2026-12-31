@@ -1,236 +1,218 @@
 # Commercial Readiness
 
-## Recognising, evaluating and pursuing economic opportunities
+## Recognising and pursuing economic opportunities responsibly
 
 ### 1. Purpose
 
 Commercial readiness describes the ability to recognise, evaluate and pursue economic opportunities using demonstrated engineering capabilities.
 
-It connects technical competence and professional practice to the responsibilities involved in employment, service delivery, product development and business operations.
+It connects technical competence and professional practice to employment, service delivery, product development and business operations.
 
-Commercial readiness is distinct from technical curriculum completion and professional readiness.
+Commercial readiness is distinct from technical curriculum completion and professional readiness. It is also pathway-specific: demonstrating readiness for one economic pathway does not establish readiness for another.
 
 ### 2. Scope and principles
 
-This document defines the readiness areas and evidence expectations associated with the four economic pathways in [Economic Outcomes](economic-outcomes.md). It does not define assessment thresholds, formal certification or a scoring system.
+This document defines the readiness areas and evidence expectations associated with the four pathways in [Economic Outcomes](economic-outcomes.md).
 
-Commercial readiness is governed by six principles:
+It does not establish assessment thresholds, scoring criteria, certification or a guarantee of economic success.
 
-- **Demonstrated, not assumed:** Readiness is established through evidence of capability, not through curriculum completion or self-assessment.
-- **Pathway-specific:** Readiness is evaluated against a defined pathway and role or opportunity, not in the abstract.
-- **Independent of technical and professional readiness:** Each classification is evaluated separately.
-- **Reversible decisions:** Readiness does not guarantee outcomes; it supports responsible commitment.
-- **Explicit limitations:** Competence boundaries and gaps are identified rather than concealed.
-- **Sustainable practice:** Readiness includes the ability to sustain what is committed, not only to deliver it once.
+Commercial readiness follows six principles:
+
+- **Evidence-based:** Readiness is supported by demonstrated capability rather than curriculum completion or self-assessment alone.
+- **Pathway-specific:** Readiness is considered against a defined role, customer or commercial opportunity.
+- **Independent:** Technical, professional and commercial readiness are evaluated separately.
+- **Realistic:** Capability, capacity, risks and limitations are disclosed before commitments are made.
+- **Sustainable:** Responsibilities after delivery are considered, including maintenance and support.
+- **Revisable:** Readiness may change as experience, circumstances and opportunities change.
 
 ### 3. Readiness areas
 
-The readiness areas describe the capabilities required to pursue economic opportunities responsibly. They apply across the four pathways, though the relative emphasis varies by pathway.
+The following areas describe the capabilities involved in pursuing economic opportunities responsibly. Their relative importance varies by pathway.
 
-#### 3.1 Opportunity recognition
+#### 3.1 Opportunity and customer understanding
 
-**Purpose:** Identify economic opportunities where engineering capabilities can create measurable value.
+**Purpose:** Identify a genuine opportunity where engineering capabilities can create measurable value.
 
-This includes understanding customer problems, recognising market needs and identifying suitable employment or commercial pathways.
+This requires understanding the intended employer or customer, the problem being addressed, available alternatives and the evidence supporting the opportunity.
 
 Observable indicators include the ability to:
 
-- Identify a specific problem experienced by a defined customer or employer.
-- Distinguish between problems that are technically interesting and problems that are worth addressing.
-- Recognise which economic pathway is appropriate for a given opportunity.
-- Identify opportunities beyond those directly presented.
+- Identify a specific employer need or customer problem.
+- Distinguish demonstrated demand from assumptions or general interest.
+- Recognise the relevant economic pathway.
+- Identify decision-makers, purchasing considerations and relevant constraints.
+- Explain the limitations of the available market evidence.
+
+Customer problem discovery and validation practices are defined in [Customer Validation](customer-validation.md).
 
 #### 3.2 Value proposition
 
-**Purpose:** Explain how an engineering capability, service or product addresses a specific need.
+**Purpose:** Explain how demonstrated engineering capabilities address a specific need.
 
 A credible value proposition identifies:
 
-- The intended customer or employer.
-- The problem being addressed.
-- The value delivered.
-- Relevant evidence of capability.
-- The distinction from available alternatives.
+- The intended employer or customer.
+- The problem or requirement.
+- The value expected from the proposed contribution.
+- Evidence supporting the claimed capability.
+- Relevant alternatives and limitations.
 
 Observable indicators include the ability to:
 
-- Articulate the value in terms the customer or employer recognises.
-- Support claims with evidence rather than assertion.
-- Explain why the proposed approach is preferable to alternatives, including doing nothing.
-- Adjust the value proposition for different audiences without misrepresenting capability.
+- Explain the value in terms the intended audience recognises.
+- Support capability claims with verifiable evidence.
+- Distinguish the proposed contribution from available alternatives.
+- Communicate limitations without overstating experience or competence.
+- Adapt the explanation to different audiences without misrepresenting the work.
 
 #### 3.3 Commercial understanding
 
-**Purpose:** Understand the basic commercial considerations involved in pursuing an opportunity.
+**Purpose:** Understand the financial and contractual considerations associated with an opportunity.
 
-These include pricing, costs, revenue models, contracts, customer acquisition and financial sustainability.
-
-Observable indicators include the ability to:
-
-- Estimate the cost of delivering a proposed service or product, including effort, infrastructure and ongoing maintenance.
-- Explain the difference between revenue, profit and available cash.
-- Select a commercial model appropriate to the uncertainty and risk of the engagement.
-- Identify the contractual, licensing and liability considerations relevant to the opportunity.
-- Recognise when commercial terms fall outside current capability or experience.
-
-Commercial model definitions are provided in [Service Delivery](service-delivery.md) Section 3.4 and [Business Development](business-development.md) Section 3.2.
-
-#### 3.4 Delivery responsibility
-
-**Purpose:** Demonstrate the ability to make realistic commitments and deliver agreed outcomes.
-
-This includes defining scope, communicating limitations, managing expectations, verifying deliverables and handling responsibilities after delivery.
+Relevant considerations include pricing, costs, revenue, profitability, cash flow, contracts, licensing and financial sustainability.
 
 Observable indicators include the ability to:
 
-- Define scope with explicit inclusions, exclusions and acceptance criteria.
-- Estimate effort and communicate uncertainty honestly.
-- Identify and raise risks before they compromise delivery.
-- Verify completed work against agreed criteria.
-- Provide handover materials sufficient for the customer to operate or maintain the deliverable.
-- Define support and maintenance responsibilities explicitly.
+- Estimate the resources and costs required to deliver an outcome.
+- Distinguish revenue, profit and available cash.
+- Understand the commercial model relevant to the opportunity.
+- Recognise relevant contractual, licensing and liability considerations.
+- Identify financial or contractual risks that require specialist advice.
 
-Delivery practices are defined in [Service Delivery](service-delivery.md) and [Product Development](product-development.md).
+Commercial models and their application are covered in [Service Delivery](service-delivery.md) and [Business Development](business-development.md).
 
-#### 3.5 Customer and market awareness
+#### 3.4 Delivery and accountability
 
-**Purpose:** Understand customer needs, purchasing considerations and market conditions.
-
-Use credible evidence to assess demand rather than relying on assumptions or technology enthusiasm.
+**Purpose:** Make realistic commitments and take responsibility for agreed outcomes.
 
 Observable indicators include the ability to:
 
-- Distinguish between expressed interest and demonstrated purchasing commitment.
-- Identify the decision-makers and budget holders relevant to an opportunity.
-- Classify evidence of demand according to the [Customer Validation](customer-validation.md) evidence ladder.
-- Recognise the limitations of the evidence gathered.
-- Identify competitive alternatives, including non-purchase.
+- Define deliverables, scope, exclusions and acceptance criteria.
+- Estimate effort and communicate uncertainty.
+- Identify and communicate delivery risks.
+- Verify outcomes against agreed requirements.
+- Provide appropriate documentation and handover.
+- Establish responsibilities for support, maintenance and unresolved issues.
 
-#### 3.6 Sustainable practice
+The operational practices are defined in [Service Delivery](service-delivery.md) and [Product Development](product-development.md).
 
-**Purpose:** Recognise the operational, financial, legal and ethical responsibilities involved in commercial activity.
+#### 3.5 Sustainable and responsible practice
 
-Commercial decisions should account for long-term maintenance, security, privacy, intellectual property and customer trust.
+**Purpose:** Recognise the obligations and risks associated with pursuing and sustaining an economic opportunity.
 
 Observable indicators include the ability to:
 
-- Identify the ongoing obligations that follow delivery, including support, security and maintenance.
-- Recognise legal, regulatory and licensing constraints relevant to the opportunity.
-- Protect customer data and intellectual property.
-- Decline or defer opportunities outside current competence or capacity.
-- Plan for continuity rather than relying on individual availability.
+- Identify ongoing operational and maintenance obligations.
+- Protect customer data, confidential information and intellectual property.
+- Recognise applicable legal, regulatory and licensing constraints.
+- Consider security, reliability and customer trust.
+- Decline or defer commitments beyond current competence or capacity.
+- Plan for continuity and responsibilities beyond individual availability.
 
 ### 4. Readiness by pathway
 
-The readiness areas apply across all pathways, but the emphasis and evidence differ. The table is indicative and does not establish minimum thresholds.
+The readiness areas apply across all four pathways, but the evidence required differs.
 
-| Pathway | Primary readiness areas | Typical evidence |
+| Pathway | Main considerations | Typical evidence |
 |---|---|---|
-| Employment | Opportunity recognition, value proposition, delivery responsibility | Applications, portfolio, interview performance, demonstrated contributions |
-| Services | Value proposition, commercial understanding, delivery responsibility, customer awareness | Service proposals, completed engagements, client references, delivery records |
-| Products | Customer and market awareness, value proposition, sustainable practice | Validated problem evidence, pilot results, adoption and willingness-to-pay evidence |
-| Businesses | Commercial understanding, sustainable practice, delivery responsibility | Business model, financial model, operational records, compliance records |
+| Employment | Role suitability, demonstrated capability, professional contribution and ability to meet employer requirements. | Technical portfolio, relevant project evidence, applications, interviews and references. |
+| Services | Customer problem, service value, pricing, delivery commitments and client responsibilities. | Validated customer need, service proposal, completed engagements, acceptance records and client references. |
+| Products | Problem validation, product value, user adoption, commercial viability and ongoing product obligations. | Customer research, prototypes, pilot results, usage evidence and willingness-to-pay evidence. |
+| Businesses | Market opportunity, business model, financial sustainability, operations and legal responsibilities. | Validated opportunity, business model, financial assumptions, customer evidence and operational records. |
+
+These examples are indicative. Evidence should be appropriate to the specific role or opportunity rather than collected solely to satisfy a generic checklist.
 
 ### 5. Relationship to technical and professional readiness
 
-Commercial readiness builds on three complementary areas:
+Commercial readiness complements two other areas of development:
 
-- **Technical development:** Engineering capabilities established by the approved curriculum.
-- **Professional development:** Behaviours and responsibilities defined by [Graduate Outcomes](../professional/graduate-outcomes.md) and [Graduate Competencies](../professional/graduate-competencies.md).
-- **Commercial development:** The ability to turn capabilities into economic value, defined by this framework.
+- **Technical development:** Engineering capabilities established through the approved curriculum.
+- **Professional development:** Professional outcomes and behaviours defined by [Graduate Outcomes](../professional/graduate-outcomes.md) and [Graduate Competencies](../professional/graduate-competencies.md).
+- **Commercial development:** The ability to apply those capabilities to economic opportunities, as defined by this framework.
 
-The three classifications are independent. A learner may:
+These areas are related but independent.
 
-- Complete the technical curriculum without demonstrating professional readiness.
-- Demonstrate professional readiness without commercial readiness.
-- Demonstrate commercial readiness in one pathway without readiness in another.
-- Hold readiness in one pathway that does not transfer directly to another.
+For example:
 
-Technical programme completion alone does not establish readiness for any economic pathway. Likewise, professional readiness does not automatically establish commercial readiness, and commercial readiness does not imply competence in every technical specialisation.
+- Completing the technical curriculum does not automatically establish professional or commercial readiness.
+- Professional readiness does not establish the ability to price, validate or operate a commercial opportunity.
+- Commercial readiness in employment does not automatically establish readiness to operate a business.
+- Readiness in one technical specialisation does not establish competence in every other specialisation.
 
-### 6. Readiness evidence
+Readiness must therefore be considered against the actual responsibilities and requirements of the opportunity being pursued.
 
-Commercial readiness should be supported by practical evidence rather than claims alone.
+### 6. Evidence and records
 
-Relevant evidence may include:
+Commercial readiness should be supported by practical evidence relevant to the intended pathway.
 
-- Employment applications and technical portfolios.
-- Clearly defined service proposals.
-- Completed client engagements.
-- Validated product concepts or pilots.
-- Customer feedback and documented demand.
-- Business models and financial assumptions.
-- Demonstrated delivery and operational responsibilities.
+Examples include:
 
-The appropriate evidence depends on the economic pathway being pursued. No single evidence type is mandatory for every learner.
+- Technical portfolios and demonstrated contributions.
+- Employment applications, interviews and professional references.
+- Validated customer problems and documented research.
+- Service proposals and completed client engagements.
+- Product prototypes, pilots and adoption evidence.
+- Business models, financial assumptions and operational records.
 
 Evidence should be:
 
-- **Attributable:** Clearly associated with the individual being assessed.
-- **Verifiable:** Supported by records, artefacts or references rather than assertion.
-- **Pathway-relevant:** Appropriate to the economic pathway under consideration.
-- **Recent:** Reflecting current capability rather than historical achievement.
-- **Bounded:** Accompanied by stated limitations and context.
+- **Attributable:** Clearly associated with the individual or team.
+- **Verifiable:** Supported by records, artefacts, results or references.
+- **Relevant:** Connected to the pathway and opportunity being considered.
+- **Current:** Representative of present capability and experience.
+- **Bounded:** Accompanied by relevant context, limitations and responsibilities.
+
+A readiness record may document the evidence considered, the pathway under consideration, demonstrated capabilities, outstanding gaps and further development required.
+
+The record supports informed decisions and professional discussions. It is not a certification or a substitute for an employer’s, client’s or other decision-maker’s own evaluation.
 
 ### 7. Common readiness gaps
 
-The following gaps recur across commercial readiness assessments. They are listed to support planning rather than to imply that every learner will exhibit them.
+The following examples identify common gaps between engineering capability and responsible participation in economic opportunities.
 
-| Gap | Typical cause | Development approach |
-|---|---|---|
-| Technical capability without commercial framing | Strong technical skills but limited exposure to customer problems. | Participating in customer validation and discovery conversations. |
-| Optimistic estimation | Limited experience delivering under commitments. | Delivering small engagements; reviewing estimates against actuals. |
-| Interest mistaken for demand | Insufficient customer validation. | Applying the [Customer Validation](customer-validation.md) evidence ladder. |
-| Scope ambiguity | Weak exclusions or acceptance criteria. | Using proposal templates with explicit exclusions lists. |
-| Operational obligations overlooked | Focus on delivery rather than post-delivery responsibilities. | Defining support terms before commitment, not after. |
-| Overcommitment | Accepting work beyond current competence or capacity. | Feasibility assessment with explicit competence boundaries. |
-| Single-pathway exposure | Experience limited to one pathway. | Deliberately exploring alternative pathways before committing. |
+| Gap | Development direction |
+|---|---|
+| Technical capability without customer or employer context | Engage with real requirements and understand the problem before proposing a solution. |
+| Unsupported capability claims | Build attributable project evidence and communicate limitations accurately. |
+| Interest mistaken for demand | Validate customer problems and purchasing commitment. |
+| Unrealistic estimates or commitments | Compare estimates with actual delivery effort and account for uncertainty. |
+| Unclear scope and acceptance criteria | Define deliverables, exclusions and verification requirements before commitment. |
+| Costs and ongoing obligations overlooked | Account for delivery costs, maintenance, support and operational responsibilities. |
+| Work accepted beyond current capacity | Evaluate feasibility and disclose competence and capacity limitations. |
 
-### 8. Records and evidence
+These are development considerations, not mandatory deficiencies or formal assessment categories.
 
-Commercial readiness should produce a record supporting assessment by employers, clients or the learner themselves.
-
-A reasonable readiness record includes:
-
-- Evidence gathered for each readiness area.
-- Pathway-specific evidence.
-- Stated limitations and outstanding gaps.
-- Development activities undertaken.
-- Reference or assessment points.
-
-This record supports the assessment expectations described in [Economic Outcomes](economic-outcomes.md) and the evidence standards in the related commercial documents.
-
-### 9. Relationship to other documents
+### 8. Relationship to other documents
 
 - [Commercial Development](README.md): Commercial framework and pathway overview.
-- [Economic Outcomes](economic-outcomes.md): The four economic pathways and their intended outcomes.
+- [Economic Outcomes](economic-outcomes.md): The four economic pathways and employment market context.
 - [Customer Validation](customer-validation.md): Identification and validation of customer problems.
-- [Service Delivery](service-delivery.md): Delivery of engineering services.
+- [Service Delivery](service-delivery.md): Professional delivery of engineering services.
 - [Product Development](product-development.md): Development and delivery of software products.
 - [Business Development](business-development.md): Formation and development of engineering businesses.
-- [Graduate Outcomes](../professional/graduate-outcomes.md): Professional outcomes complementing commercial readiness.
+- [Graduate Outcomes](../professional/graduate-outcomes.md): Professional outcomes.
 - [Graduate Competencies](../professional/graduate-competencies.md): Observable professional behaviours.
-- [Technical Specialisations](../specialisations/README.md): Technical domains supporting advanced engineering capabilities.
+- [Technical Specialisations](../specialisations/README.md): Engineering domains supporting advanced capabilities.
 - [Foundation Pathway](../../module-00/index.md): Foundation competencies and progression.
 - [Foundation Assessment](../../module-00/assessment.md): Foundation assessment criteria.
 - [Core Curriculum](../../COURSE.md): Technical programme requirements.
 - [Laboratory Specification](../../LABORATORY.md): Technical environments and verification.
 
-### 10. Scope limitations
+### 9. Scope limitations
 
 This document does not:
 
-- Establish minimum thresholds or scoring criteria for commercial readiness.
+- Establish minimum readiness thresholds or scoring criteria.
 - Certify commercial competence or authorise commercial activity.
-- Guarantee that readiness leads to income, employment or commercial success.
+- Guarantee employment, income or business success.
 - Establish regulated professional status or statutory accreditation.
 - Provide legal, tax, accounting or regulatory advice.
-- Replace the technical, professional or pathway-specific commercial frameworks.
+- Replace technical, professional or pathway-specific requirements.
 
-Any formal commercial readiness assessment rubric must be separately developed, reviewed and approved.
+Any formal commercial readiness assessment or certification framework must be separately developed and approved.
 
-### 11. Guiding principle
+### 10. Guiding principle
 
-Commercial readiness is demonstrated through the ability to create value responsibly, make realistic commitments and sustain the outcomes delivered.
+Commercial readiness is demonstrated through the ability to recognise genuine opportunities, communicate value, make realistic commitments and take responsibility for the outcomes delivered.
 
-Completing Wireframe’s technical curriculum provides an engineering foundation. It does not automatically establish readiness for every employment or commercial opportunity.
+Wireframe’s technical curriculum provides an engineering foundation. Professional and commercial readiness require additional evidence of the ability to apply that foundation responsibly in the intended economic pathway.
