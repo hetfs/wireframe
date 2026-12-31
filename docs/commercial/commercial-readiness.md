@@ -124,11 +124,12 @@ These examples are indicative. Evidence should be appropriate to the specific ro
 
 ### 5. Relationship to technical and professional readiness
 
-Commercial readiness complements two other areas of development:
+Commercial readiness is evaluated alongside two complementary areas:
 
 - **Technical development:** Engineering capabilities established through the approved curriculum.
 - **Professional development:** Professional outcomes and behaviours defined by [Graduate Outcomes](../professional/graduate-outcomes.md) and [Graduate Competencies](../professional/graduate-competencies.md).
-- **Commercial development:** The ability to apply those capabilities to economic opportunities, as defined by this framework.
+
+Commercial development applies these capabilities to economic opportunities, as defined by this framework.
 
 These areas are related but independent.
 
@@ -164,7 +165,7 @@ Evidence should be:
 
 A readiness record may document the evidence considered, the pathway under consideration, demonstrated capabilities, outstanding gaps and further development required.
 
-The record supports informed decisions and professional discussions. It is not a certification or a substitute for an employer’s, client’s or other decision-maker’s own evaluation.
+The record supports informed decisions and professional discussions. It is not a certification or a substitute for an employer's, client's or other decision-maker's own evaluation.
 
 ### 7. Common readiness gaps
 
@@ -215,4 +216,4 @@ Any formal commercial readiness assessment or certification framework must be se
 
 Commercial readiness is demonstrated through the ability to recognise genuine opportunities, communicate value, make realistic commitments and take responsibility for the outcomes delivered.
 
-Wireframe’s technical curriculum provides an engineering foundation. Professional and commercial readiness require additional evidence of the ability to apply that foundation responsibly in the intended economic pathway.
+Wireframe's technical curriculum provides an engineering foundation. Professional and commercial readiness require additional evidence of the ability to apply that foundation responsibly in the intended economic pathway.
