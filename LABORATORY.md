@@ -191,7 +191,7 @@ Codes `1` and `2` take precedence over `3`.
 
 ## Module environments and constraints
 
-C++ work uses C++20, with Clang primary and GCC for compatibility.
+C++ work uses C++23, with Clang primary and GCC for compatibility.
 
 | Module | Environment | Constraints |
 | --- | --- | --- |
