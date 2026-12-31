@@ -14,52 +14,57 @@ Decide each competency separately.
 
 Permitted documentation lookup is not a failure. The learner may correct mistakes within the allotted time.
 
+## Assessment controls
+
+- Unfamiliar tasks stay at foundation level and test only the stated competency.
+- PRG-07 and LNX-10 use controlled, assessor-provided defects with observable expected behaviour.
+
 ## Programming
 
-| ID | Pass when learner | Evidence | Fails if |
+| ID | Pass when the learner | Evidence | Fails if |
 | --- | --- | --- | --- |
-| PRG-01 | Lists inputs, outputs, constraints and steps for an unseen problem | Written breakdown | A required input, output or constraint is missed |
-| PRG-02 | Writes finite, ordered steps and traces them on given cases | Pseudocode and trace | Any case gives a wrong result or never ends |
-| PRG-03 | Chooses types that hold the required values and explains them | Code and explanation | Required data is lost or truncated |
-| PRG-04 | Uses conditions and loops that cover all required cases | Code and test run | A required branch or loop boundary is wrong |
-| PRG-05 | Splits work into suitable functions with clear parameters and results | Code and explanation | Distinct tasks are not separated, or results are wrong |
-| PRG-06 | Reads, validates and prints data as required | Test run | Invalid input is accepted, crashes or loops |
-| PRG-07 | Reproduces, locates, explains and fixes a seeded defect | Debugging record | Cause is unexplained or defect remains |
-| PRG-08 | Executes normal, boundary and invalid test cases, compares actual results with expected results, and records discrepancies | Test table | A category is missing or results are not checked |
+| PRG-01 | Identifies the required inputs, outputs, constraints and principal steps for an unfamiliar task | Written breakdown and explanation | A required input, output or constraint is omitted or misunderstood |
+| PRG-02 | Produces finite, ordered algorithm steps for an unfamiliar basic problem and correctly traces them against supplied normal, boundary and relevant invalid cases | Pseudocode and completed traces | A required case gives a wrong result, or the algorithm cannot reach a valid termination |
+| PRG-03 | Selects data types that represent the required values and range without unintended loss, and explains the selection | C++ source and explanation | A type cannot represent a required value, or the selection cannot be explained |
+| PRG-04 | Implements the required decisions and repetition, including boundary and termination conditions | C++ source and test results | A required condition, branch, loop boundary or termination behaves incorrectly |
+| PRG-05 | Separates distinct responsibilities into functions with clear parameters and return values where appropriate | C++ source and explanation | Responsibilities are not separated, a function gives a wrong result, or its interface cannot be explained |
+| PRG-06 | Reads the required input, rejects invalid values without corrupting accepted data, and displays the required output | Observed execution and test results | Output is missing or wrong, invalid input is accepted, or the program crashes or cannot continue |
+| PRG-07 | Reproduces an assessor-provided defect, identifies its cause, explains the correction and verifies it | Observed session, defect description and corrected test result | The cause is unexplained, the defect remains or verification is missing |
+| PRG-08 | Runs normal, boundary and invalid-input tests, compares actual with expected results and records discrepancies | Test cases, expected and actual results | A category is omitted, results are not compared or discrepancies are missed |
 
 ## C++
 
-| ID | Pass when learner | Evidence | Fails if |
+| ID | Pass when the learner | Evidence | Fails if |
 | --- | --- | --- | --- |
-| CPP-01 | Writes code that builds as C++23 with Clang | Source and build output | Code does not build |
-| CPP-02 | Organises headers, sources and entry point, and explains each | Project tree | Learner cannot say where a change belongs |
-| CPP-03 | Defines and calls functions with parameters and return values | Code and test run | A signature or return is wrong |
-| CPP-04 | Modifies a caller's object by reference and uses `const&` for reading | Code and explanation | Cannot explain reference versus copy |
-| CPP-05 | Stores and processes data with `std::string` and `std::vector` | Code and test run | Out-of-range access or wrong contents |
-| CPP-06 | Defines a class with data, constructor and member functions | Code and demonstration | Class is unused or does not work |
-| CPP-07 | Predicts when a local object is constructed and destroyed | Demonstration | Prediction is wrong or unexplained |
-| CPP-08 | Uses `std::ofstream` in a limited scope and explains open and close | Code and explanation | Open failure is unchecked or release is misexplained |
-| CPP-09 | Builds a multi-file program and explains compiling versus linking | Commands and output | Build fails or stages are confused |
+| CPP-01 | Writes and builds valid C++23 with the configured Clang | Source and build output | The source does not compile |
+| CPP-02 | Organises a multi-file project with appropriate declarations, definitions and entry point, and explains where changes belong | Project tree, source and explanation | The structure prevents a build, or the role of the main files cannot be explained |
+| CPP-03 | Defines, calls and uses functions with appropriate parameters and return values | Source and observed execution | A function has a wrong interface, call or result |
+| CPP-04 | Uses a non-`const` reference to modify a caller-owned object and a `const` reference to read one, and explains the difference | Source, execution and explanation | Either use is incorrect, or reference and copy behaviour cannot be distinguished |
+| CPP-05 | Uses `std::string` for text and `std::vector` for a collection, storing, accessing and processing contents correctly | Source and test results | Values are wrong, or access is out of range |
+| CPP-06 | Defines and uses a class with data members, a constructor and member functions for a required part of the application | Source and demonstration | The class is unused, does not represent the required data or behaviour, or does not work |
+| CPP-07 | Predicts and explains when a local object is constructed and destroyed in a demonstrated scope | Demonstration and explanation | The prediction or explanation is wrong |
+| CPP-08 | Uses `std::ofstream` in a limited scope, checks that the file opened and explains how destruction at scope exit releases it | Source, execution and explanation | Open failure is unhandled, or acquisition and release are misexplained |
+| CPP-09 | Builds and links a working multi-file program and explains compilation versus linking | Source, commands and build output | The build fails, or the two stages are confused |
 
 ## Linux
 
-| ID | Pass when learner | Evidence | Fails if |
+| ID | Pass when the learner | Evidence | Fails if |
 | --- | --- | --- | --- |
-| LNX-01 | Navigates, finds, creates and copies to a given structure | Observed session | Result differs from the required structure |
-| LNX-02 | Runs commands with options and quoted arguments | Observed session | Arguments are passed incorrectly |
-| LNX-03 | Inspects, sets and verifies requested permissions | Before and after listing | Permissions are wrong or broader than requested |
-| LNX-04 | Finds a named process, gives its PID and explains its state | Observed session | Wrong process or cannot explain output |
-| LNX-05 | Clones, changes, commits and inspects history | Repository log | Change is uncommitted or history unexplained |
-| LNX-06 | Compiles and runs a C++23 program with Clang | Commands and output | No working executable |
-| LNX-07 | Explains a diagnostic, fixes its cause and rebuilds cleanly | Diagnostic, fix, rebuild | Cause is unexplained, or the diagnostic is only hidden or suppressed |
-| LNX-08 | Writes a CMake configuration and builds with Ninja | `CMakeLists.txt` and output | A clean build fails |
-| LNX-09 | Runs tests and explains a failure | Test output | Failure is missed or misread |
-| LNX-10 | Uses LLDB as the standard debugger, or GDB as the accepted alternative, to pause execution, inspect relevant state and confirm a fix | Observed debugging session | Cannot inspect the state or verify the fix |
-| LNX-11 | Finds authoritative documentation and applies it | Reference and result | Source is missing or misapplied |
+| LNX-01 | Navigates a supplied workspace, locates files, creates a directory and copies files into the required structure | Terminal session and verified structure | An operation fails, the structure is wrong or unrelated files change |
+| LNX-02 | Runs shell commands with the required options, arguments and quoting | Terminal session and results | Arguments are misinterpreted or the result is wrong |
+| LNX-03 | Inspects permissions, applies the requested state and verifies owner, group and other bits | Before and after output, explanation | Permissions differ from the request or are broader |
+| LNX-04 | Finds a specified process, identifies its PID and explains the relevant information | Terminal session and explanation | Wrong process or PID, or the output cannot be explained |
+| LNX-05 | Clones the supplied repository, makes the change, commits it and inspects history | Repository state and history | The change is not committed or the history cannot be explained |
+| LNX-06 | Compiles and runs a C++23 program with Clang in the supplied environment | Commands and output | Compilation fails or the program does not run as required |
+| LNX-07 | Explains a supplied diagnostic, corrects its cause and rebuilds without hiding or suppressing it | Diagnostic, correction and rebuild output | The cause is unexplained, the fix fails or the diagnostic is only suppressed |
+| LNX-08 | Configures with CMake and builds with Ninja from a clean build directory | `CMakeLists.txt`, commands and output | Configuration or build fails |
+| LNX-09 | Runs supplied tests, identifies a failure and explains what it indicates | Test output and explanation | Tests are not run, a failure is missed or the result is misread |
+| LNX-10 | Uses LLDB, or GDB as the accepted alternative, to pause execution, inspect relevant state and verify a correction | Debugging session and explanation | State cannot be inspected or the correction is not demonstrated |
+| LNX-11 | Locates authoritative documentation for a supplied task and applies the guidance correctly | Reference, action and verified result | The source is not authoritative or relevant, or is misapplied |
 
 ## Project acceptance tests
 
-Each program must build cleanly with CMake, Ninja and Clang. Invalid input must produce a message and let the user continue.
+Each program must build cleanly as C++23 with the configured Clang, CMake and Ninja toolchain. Invalid input must produce a message and let the user continue. Passing these tests does not by itself establish any competency.
 
 ### Simple Calculator
 
@@ -84,7 +89,7 @@ Division is numeric and supports fractional results.
 | Empty or whitespace-only description | Rejected |
 | 20th entry | Accepted |
 | 21st entry | Rejected; existing entries kept |
-| No entries | Shows "no entries"; no statistics |
+| No entries | Shows “no entries”; no statistics |
 
 ### Basic Inventory Counter
 
@@ -97,7 +102,7 @@ Division is numeric and supports fractional results.
 | Empty or whitespace-only name | Rejected |
 | 20th record | Accepted |
 | 21st record | Rejected; existing records kept |
-| No records | Shows "no entries" |
+| No records | Shows “no entries” |
 
 Duplicates are never merged or discarded. Each counts toward the total and the 20-record limit.
 
@@ -119,6 +124,4 @@ Duplicates are never merged or discarded. Each counts toward the total and the 2
 
 **Planned:** private, equivalent modification and reassessment variants, held outside this repository.
 
-**Unresolved**
-
-- Pilot the pass conditions and Week 6 timing.
+**Unresolved:** pilot the pass conditions and Week 6 timing.
