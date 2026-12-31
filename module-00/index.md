@@ -182,4 +182,3 @@ Entry to the core programme requires all three projects and **Competent** for al
 **Unresolved**
 
 - Pilot the [pass criteria](assessment.md) and Week 6 time split.
-- Confirm the linked C Programming lessons open and cover the mapped gaps.
