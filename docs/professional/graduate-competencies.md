@@ -13,9 +13,9 @@ These competencies provide a reference for developing and evaluating professiona
 A learner demonstrates this competency by:
 
 - Representing skills, experience and contributions honestly.
-- Respecting confidentiality, privacy and intellectual property.
+- Respecting confidentiality, privacy, security and intellectual property obligations.
 - Handling information responsibly.
-- Identifying and communicating relevant security, ethical and professional risks.
+- Identifying and communicating relevant ethical, security and professional risks.
 - Acknowledging mistakes and disclosing limitations.
 - Seeking guidance when responsibilities exceed demonstrated competence.
 
@@ -23,10 +23,10 @@ A learner demonstrates this competency by:
 
 A learner demonstrates this competency by:
 
-- Explaining technical information clearly.
+- Explaining technical information clearly and accurately.
 - Recording relevant decisions and their reasoning.
 - Communicating progress, blockers and risks.
-- Presenting findings accurately and distinguishing evidence from assumptions.
+- Presenting findings and distinguishing evidence from assumptions.
 - Responding constructively to questions and feedback.
 - Adapting communication to the audience and context.
 
@@ -50,7 +50,7 @@ A learner demonstrates this competency by:
 - Identifying relevant requirements, constraints and assumptions.
 - Asking questions when information is incomplete.
 - Comparing possible approaches and explaining trade-offs.
-- Recognising uncertainty and potential risks.
+- Recognising uncertainty, risks and potential consequences.
 - Revising decisions when new evidence becomes available.
 - Seeking additional expertise when necessary.
 
@@ -85,7 +85,7 @@ Professional competencies develop through practice, feedback and experience. Lea
 
 Evaluation should consider observable behaviour, individual contribution and the context in which the competency is demonstrated.
 
-The [Assessment Framework](assessment-framework.md) defines how professional competencies are evaluated and how evidence is recorded.
+The [Assessment Framework](assessment-framework.md) defines how professional capabilities are evaluated and how evidence is recorded.
 
 ## Scope and Authority
 
