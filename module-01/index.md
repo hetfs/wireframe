@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Module | M01 |
-| Stage | 1 — Meet the Machine |
+| Stage | 1 Meet the Machine |
 | Duration | 3 weeks |
 | Estimated workload | 45 hours |
 | Planned study time | 15 hours per week |
@@ -21,7 +21,7 @@
 
 This module establishes the toolchain and build-system foundations required to develop native Linux software.
 
-Learners investigate how C++ source files become executable programs, how compilers and linkers participate in that process, and how build tools manage dependencies and generated artifacts.
+Learners investigate how C++ source files become executable programs, how compilers and linkers participate in that process, and how build systems manage dependencies and generated artifacts.
 
 The module introduces three complementary build workflows:
 
@@ -29,7 +29,7 @@ The module introduces three complementary build workflows:
 - CMake generating Ninja build files.
 - Meson generating Ninja build files.
 
-CMake is the primary build-system workflow. Meson provides an alternative model for comparison. GNU Make introduces direct build automation and dependency management.
+CMake is the primary build-system generator. Meson provides an alternative approach for comparison. GNU Make introduces direct build automation and dependency management.
 
 Learners use Clang as the primary compiler and GCC to verify compiler compatibility.
 
@@ -71,7 +71,7 @@ No previous experience with CMake, Meson, Ninja or GNU Make is required.
 - C++23 compilation on Linux x86-64.
 - Clang as the primary compiler.
 - GCC as a compatibility compiler.
-- The preprocessing, compilation, assembly and linking stages.
+- Preprocessing, compilation, assembly and linking.
 - Translation units, headers and object files.
 - Static and shared libraries.
 - ELF executable and object-file inspection.
@@ -135,7 +135,7 @@ GNU Make is also required. Learners write a Makefile directly to understand targ
 
 These tools have different responsibilities:
 
-- CMake and Meson describe projects and generate build instructions.
+- CMake and Meson describe projects and generate backend build instructions.
 - Ninja executes generated `build.ninja` instructions.
 - GNU Make reads Makefiles and executes their declared rules.
 
@@ -143,7 +143,9 @@ Meson uses Ninja as its default backend in this programme.
 
 ### 5.3 Language standard
 
-All hosted C++ project builds must use C++23.
+All C++ project builds in M01 must use C++23.
+
+The language standard must be explicitly selected and enforced. A build must not silently fall back to an earlier C++ standard.
 
 CMake configuration must enforce:
 
