@@ -28,7 +28,6 @@ The [Economic Outcomes](economic-outcomes.md) document defines these pathways an
 | [Product Development](product-development.md) | Covers the development and delivery of software products. |
 | [Customer Validation](customer-validation.md) | Covers identifying customer problems and validating demand. |
 | [Business Development](business-development.md) | Addresses the formation and development of sustainable engineering businesses. |
-| [Commercial Readiness](commercial-readiness.md) | Defines the capabilities required to pursue and sustain commercial opportunities. |
 
 Each document has a distinct responsibility. Together, they provide guidance for exploring and developing economic opportunities through engineering.
 
@@ -55,8 +54,6 @@ This framework does not:
 - Establish mandatory commercial activities or business formation requirements.
 - Guarantee employment, income or business success.
 - Replace customer validation, professional evaluation or independent business decisions.
-
-Completing the technical curriculum does not automatically establish commercial readiness.
 
 ## Guiding Principle
 
