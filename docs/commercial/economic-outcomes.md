@@ -66,7 +66,7 @@ InterviewStack analysed 153,215 active job postings over the 90 days ending 28 N
 
 These figures measure PostgreSQL mentions in the sampled postings, not the total number of database vacancies or the number of organisations using PostgreSQL.
 
-PointClickCare's [Int Database Reliability Engineer vacancy](https://jobs.lever.co/pointclickcare/44f485fb-6d6f-44ed-a034-bb823a5caf1e) describes work involving SQL Server and PostgreSQL administration, performance tuning, replication, high availability, disaster recovery and database automation.
+- ServiceTitan [Staff Site Reliability Engineer](https://servicetitan.wd1.myworkdayjobs.com/en-US/ServiceTitan/job/Staff-Site-Reliability-Engineer_JR115388): SQL Server and PostgreSQL across cloud and on-premises environments, performance tuning, replication, high availability, disaster recovery and automation with scripting and Infrastructure as Code. This is a senior (Staff) role, not an entry point.
 
 The listing identifies remote or Mississauga work arrangements. It asks for at least three years of relational database experience and at least one year in a database, SRE or engineering-related role. Some on-call or after-hours work is required.
 
