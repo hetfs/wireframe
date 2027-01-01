@@ -15,7 +15,7 @@
 
 M02 develops the ability to reason about object lifetime, resource ownership and memory safety in modern C++.
 
-Learners study how objects are created, used and destroyed, how ownership is represented in interfaces, and how resource management can be expressed through RAII and standard-library facilities.
+Learners study how objects are created, used and destroyed, how ownership is represented in interfaces, and how resource management can be expressed through Resource Acquisition Is Initialization (RAII) and standard-library facilities.
 
 The module establishes practical understanding of:
 
@@ -46,6 +46,18 @@ By the end of this module, learners should be able to:
 10. Design move-aware types with appropriate special member functions and documented invariants.
 11. Explain container invalidation rules and their effect on pointers, references and iterators.
 12. Apply exception-safe resource management and verify that object invariants and resource ownership are preserved when operations fail.
+
+## Programme Outcome Mapping
+
+This table maps M02 learning outcomes to the programme outcomes defined in `COURSE.md`.
+
+| Programme outcome | Learning outcomes | Contribution |
+| --- | --- | --- |
+| PO1: Design and implement Linux software using modern C++ | 1–12 | Develops object-lifetime reasoning, ownership design, resource management and modern C++ implementation practices. |
+| PO3: Manage memory, concurrency and resource lifecycles | 1–12 | Establishes the memory and resource-lifecycle foundations of this outcome through object lifetime, ownership, borrowing, move semantics and deterministic resource management. Concurrency is addressed in later modules. |
+| PO7: Test, harden, measure and document production-oriented software | 4, 11, 12 | Develops the ability to identify lifetime risks, reason about container invalidation and verify exception-safe resource management. |
+
+M02 contributes to these programme outcomes through its learning outcomes and practical deliverables. This mapping does not introduce additional assessment requirements. Module completion remains governed by the exit criteria and applicable programme assessment requirements.
 
 ## 3. Prerequisites
 
@@ -246,9 +258,9 @@ The experiment should:
 
 1. Create a vector and record its capacity.
 2. Arrange for its size to equal its capacity.
-3. Record the fact that pointers, references and iterators refer to its elements.
+3. Record that pointers, references and iterators refer to its elements.
 4. Perform an insertion that causes reallocation.
-5. Explain why references, pointers and iterators to the old elements are invalidated.
+5. Explain why pointers, references and iterators to the old elements are invalidated.
 
 Learners must not dereference invalidated pointers, references or iterators.
 
@@ -418,7 +430,7 @@ All deliverables must:
 
 ## 8. Exit Criteria
 
-M02 is complete when the learner can demonstrate the following competencies:
+M02 is complete when the learner can demonstrate the following competencies.
 
 ### Object Lifetime
 
@@ -500,7 +512,7 @@ N4950 is the C++23 working draft, not the published ISO standard.
 - [`std::string_view`](https://en.cppreference.com/w/cpp/string/basic_string_view)
 - [`std::vector`](https://en.cppreference.com/w/cpp/container/vector)
 
-### Review Notes
+## Review Notes
 
 The following items remain subject to review before M02 approval:
 
