@@ -43,25 +43,6 @@ Durations are estimates, not deadlines or completion caps.
 
 **Unresolved:** the relationship with the separate Systems Engineering Programme.
 
-## Repository
-
-```text
-wireframe/
-├── .clang-format
-├── .editorconfig
-├── module-00/
-│   ├── index.md           # Foundation Pathway
-│   └── assessment.md      # Foundation assessment
-├── tooling/
-│   └── versions.env       # Tool version manifest
-├── COURSE.md              # Core curriculum
-├── LABORATORY.md          # Laboratory specification
-├── README.md
-├── CONTRIBUTING.md
-├── LICENSE
-└── LICENSE-docs
-```
-
 ## Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. Changes to curriculum structure, dependencies or assessment require review.
