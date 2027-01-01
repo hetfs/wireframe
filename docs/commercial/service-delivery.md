@@ -4,9 +4,9 @@
 
 This document defines the minimum practices for delivering engineering services to clients and organisations.
 
-It covers the responsibilities involved in agreeing work, managing delivery, verifying outcomes and handing over completed services.
+It covers agreeing work, managing delivery, verifying outcomes and handing over completed services.
 
-Service delivery applies the technical and professional capabilities developed through Wireframe to client-facing engagements. It does not introduce additional curriculum or assessment requirements.
+Service delivery applies the technical and professional capabilities developed through Wireframe to client engagements. It does not introduce additional curriculum or assessment requirements.
 
 ## Scope
 
@@ -17,26 +17,26 @@ This document applies to paid or otherwise formally agreed engineering engagemen
 - Retainer arrangements.
 - Managed engineering services.
 
-Customer problem discovery and demand validation are covered by [Customer Validation](customer-validation.md). This document applies once an engagement is being considered or has been agreed.
+Customer problem discovery and demand validation are covered by [Customer Validation](customer-validation.md). This document governs the engagement once work is being considered or agreed.
 
 ## Delivery Requirements
 
-### 1. Establish the engagement
+### 1. Establish the Engagement
 
 Before accepting work, establish:
 
 - The client's problem and intended outcome.
-- The proposed deliverables.
+- Proposed deliverables.
 - Existing systems, constraints and dependencies.
 - Required capabilities, resources and access.
 - Delivery risks and operational responsibilities.
 - Whether the work is within the provider's competence.
 
-Do not accept commitments that cannot be delivered competently with available resources. Where additional expertise or supervision is required, establish this before making commitments.
+Do not accept commitments that cannot be delivered competently with available resources. Establish any additional expertise or supervision required before making commitments.
 
-### 2. Agree scope and expectations
+### 2. Agree Scope and Expectations
 
-Document the proposed engagement before implementation begins.
+Document the engagement before implementation begins.
 
 The agreement should define:
 
@@ -62,7 +62,7 @@ The commercial arrangement should reflect the nature and uncertainty of the work
 
 Do not use a fixed-price commitment to conceal uncertainty in work that has not been adequately assessed.
 
-### 3. Execute the work
+### 3. Execute the Work
 
 Deliver against the agreed scope and acceptance criteria.
 
@@ -75,11 +75,11 @@ The provider should:
 - Maintain relevant implementation and decision records.
 - Raise changes or unexpected constraints before altering the agreed work.
 
-The technical approach remains governed by the applicable engineering requirements and the provider's demonstrated competence.
+The technical approach remains governed by applicable engineering requirements and the provider's demonstrated competence.
 
-### 4. Manage changes
+### 4. Manage Changes
 
-Changes to deliverables, scope, acceptance criteria, cost or schedule must be reviewed before the affected work proceeds.
+Review changes to deliverables, scope, acceptance criteria, cost or schedule before the affected work proceeds.
 
 A change record should identify:
 
@@ -89,9 +89,9 @@ A change record should identify:
 - New or changed risks and dependencies.
 - The agreed decision.
 
-Record approval before implementing the change. Do not treat informal requests as automatic changes to the engagement.
+Record approval before implementing the change. Informal requests do not automatically change the engagement.
 
-### 5. Verify and obtain acceptance
+### 5. Verify and Obtain Acceptance
 
 Present completed deliverables for review against the agreed acceptance criteria.
 
@@ -104,9 +104,9 @@ Provide appropriate evidence, such as:
 
 Record acceptance, rejected items and remaining obligations.
 
-A deliverable should not be represented as accepted merely because implementation is complete. Acceptance must follow the agreement's defined process.
+Implementation completion does not automatically constitute client acceptance. Acceptance must follow the agreement's defined process.
 
-### 6. Complete handover and support arrangements
+### 6. Complete Handover and Support Arrangements
 
 Provide the information and access required for the client to operate, maintain or take ownership of the deliverables.
 
@@ -136,13 +136,13 @@ At minimum, retain:
 - The acceptance record.
 - Handover and support arrangements.
 
-These records support client accountability and provide evidence of commercial practice. They may also contribute to the portfolio described in the [Portfolio Standard](../professional/portfolio-standard.md), where the work and individual contributions can be disclosed appropriately.
+These records support client accountability and demonstrate commercial practice. Appropriate work may also contribute to the [Portfolio Standard](../professional/portfolio-standard.md), subject to confidentiality, disclosure permissions and accurate attribution of individual contributions.
 
 ## Guiding Principle
 
 Deliver what was agreed, verify what was built and make ownership clear.
 
-A completed engineering engagement should leave the client with the agreed outcome, evidence of its acceptance and a clear understanding of any remaining responsibilities.
+A completed engineering engagement should leave the client with the agreed outcome, evidence of acceptance and a clear understanding of any remaining responsibilities.
 
 ## Scope Limitations
 
