@@ -4,7 +4,7 @@
 |---|---|
 | Last updated | 1 January 2027 |
 | Review scope | Economic pathways, employment-market evidence and source links |
-| Vacancy review | 1 January 2027 |
+| Vacancy reference review | 1 January 2027 |
 
 ## Purpose
 
@@ -66,9 +66,9 @@ InterviewStack analysed 153,215 active job postings over the 90 days ending 28 N
 
 These figures measure PostgreSQL mentions in the sampled postings, not the total number of database vacancies or the number of organisations using PostgreSQL.
 
-- ServiceTitan [Staff Site Reliability Engineer](https://servicetitan.wd1.myworkdayjobs.com/en-US/ServiceTitan/job/Staff-Site-Reliability-Engineer_JR115388): SQL Server and PostgreSQL across cloud and on-premises environments, performance tuning, replication, high availability, disaster recovery and automation with scripting and Infrastructure as Code. This is a senior (Staff) role, not an entry point.
+ServiceTitan's [Staff Site Reliability Engineer vacancy](https://servicetitan.wd1.myworkdayjobs.com/ServiceTitan/job/India-Bengaluru-Karnataka/Staff-Site-Reliability-Engineer_JR115388) describes responsibility for SQL Server and PostgreSQL databases across cloud and on-premises environments. The listed work includes database architecture and lifecycle management, performance optimisation, schema governance, indexing, backup and recovery, and automation.
 
-The listing identifies remote or Mississauga work arrangements. It asks for at least three years of relational database experience and at least one year in a database, SRE or engineering-related role. Some on-call or after-hours work is required.
+The position is based in Bengaluru, India. It is a senior Staff-level role, not an entry-level opportunity.
 
 **Interpretation:**
 
@@ -176,7 +176,7 @@ The role also covers:
 - Monitoring, metrics, dashboards and alerting.
 - Self-service tooling and developer experience.
 
-The position is based in Limerick, Ireland, with a hybrid work arrangement. The employer requires applicants to already be authorised to work full-time in Ireland and states that employment visa or work-permit sponsorship is not available.
+The position is based in Limerick, Ireland, with a hybrid work arrangement. Applicants should check the employer's current work-authorisation requirements before applying.
 
 **Interpretation:**
 
@@ -314,10 +314,10 @@ The market assessment was reviewed on 1 January 2027. Source publication dates, 
 
 ### Representative Vacancies
 
-The following employer pages were reachable or displayed an application action during the 1 January 2027 review. This does not guarantee that applications will remain open.
+The following employer pages were reachable or returned matching official listing content during the 1 January 2027 review. This does not guarantee that applications will remain open.
 
-- [PointClickCare - Int Database Reliability Engineer](https://jobs.lever.co/pointclickcare/44f485fb-6d6f-44ed-a034-bb823a5caf1e). Database administration, performance, replication, availability and recovery. Remote or Mississauga.
+- [ServiceTitan - Staff Site Reliability Engineer](https://servicetitan.wd1.myworkdayjobs.com/ServiceTitan/job/India-Bengaluru-Karnataka/Staff-Site-Reliability-Engineer_JR115388). SQL Server and PostgreSQL reliability, performance and database operations. Bengaluru, India. Staff-level role.
 - [Cloudflare - Systems Engineer, Network Data Plane Software](https://job-boards.greenhouse.io/cloudflare/jobs/8401119). Network software, packet processing, Linux networking and performance. Hybrid.
 - [OpenAI - System Performance Engineer, Consumer Devices](https://openai.com/careers/system-performance-engineer-consumer-devices-san-francisco/). Native software, operating systems, profiling and performance engineering. San Francisco, hybrid.
-- [ACI Worldwide - Platform Engineer](https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20315). Internal developer platforms, Kubernetes/OpenShift, automation and observability. Limerick, Ireland, hybrid; existing Irish work authorisation required.
+- [ACI Worldwide - Platform Engineer](https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20315). Internal developer platforms, Kubernetes/OpenShift, automation and observability. Limerick, Ireland, hybrid.
 - [OpenAI - Software Engineer, Inference Services, Multicloud](https://openai.com/careers/software-engineer-inference-services-multicloud-san-francisco/). Distributed inference infrastructure, cloud systems and performance engineering. San Francisco.
