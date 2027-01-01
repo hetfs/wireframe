@@ -1,8 +1,12 @@
+<div align="center">
+  
 # Wireframe
 
-**Bare metal to the wire.**
+**Bare metal to the wire**
 
-A HETFS Linux systems development programme covering C++, Linux internals, Rust and Zig. It culminates in a measured, persistent network key-value server.
+</div>
+
+A Linux systems development programme covering C++, Linux internals, Rust and Zig. It culminates in a measured, persistent network key-value server.
 
 ## Start here
 
