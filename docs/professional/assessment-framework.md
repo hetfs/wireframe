@@ -1,40 +1,40 @@
 # Assessment Framework
 
-## 1. Purpose
+## Purpose
 
 This document defines how Wireframe evaluates professional development outcomes and records evidence of demonstrated professional capabilities.
 
-It provides a consistent approach to evaluating the outcomes and behaviours established in:
+It establishes a consistent approach to evaluating the outcomes and observable behaviours defined in:
 
-- Graduate Outcomes
-- Graduate Competencies
+- [Graduate Outcomes](graduate-outcomes.md)
+- [Graduate Competencies](graduate-competencies.md)
 
-It supports professional development and readiness decisions without replacing technical programme assessment.
+Professional assessment supports learner development without replacing technical programme assessment.
 
-## 2. Assessment Principles
+## Assessment Principles
 
 Professional assessment should be:
 
-- **Evidence-based:** Decisions must reflect demonstrated work and observable behaviour.
-- **Relevant:** Assessment must relate to the professional outcomes being evaluated.
-- **Consistent:** Comparable evidence should be evaluated using consistent expectations.
-- **Transparent:** Learners should understand what is being evaluated and why.
-- **Developmental:** Feedback should identify strengths and areas requiring improvement.
-- **Contextual:** Decisions should consider the complexity, responsibility, and circumstances of the demonstrated work.
+- **Evidence-based:** Decisions reflect demonstrated work and observable behaviour.
+- **Relevant:** Evaluation relates to the professional outcomes being assessed.
+- **Consistent:** Comparable evidence is evaluated against consistent expectations.
+- **Transparent:** Learners understand what is being evaluated and why.
+- **Developmental:** Feedback identifies demonstrated strengths and areas for improvement.
+- **Contextual:** Evaluation considers the complexity, responsibility and circumstances of the demonstrated work.
 
-Assessment should evaluate actual professional capability rather than participation, confidence, or self-reported achievement alone.
+Assessment should evaluate demonstrated professional capabilities rather than participation, confidence or self-reported achievement alone.
 
-## 3. Assessment Scope
+## Assessment Scope
 
-Assessment covers the professional outcomes and competencies defined by the existing framework.
+Assessment covers the professional outcomes and competencies defined by the framework.
 
-It considers whether learners can demonstrate responsible engineering practice, effective communication, collaboration, sound judgement, and continued professional development.
+It considers how learners demonstrate professional responsibility, effective communication, collaboration, sound judgement, reliable practice and continuous development.
 
 It does not introduce additional technical competencies or redefine curriculum assessment requirements.
 
-The approved curriculum remains the authority for technical programme assessment and completion.
+The approved curriculum and its assessment documents remain authoritative for technical programme assessment and completion.
 
-## 4. Assessment Methods
+## Assessment Methods
 
 Professional capabilities may be evaluated through appropriate combinations of:
 
@@ -42,33 +42,33 @@ Professional capabilities may be evaluated through appropriate combinations of:
 |---|---|
 | Portfolio review | Examine documented engineering work and individual contributions. |
 | Project observation | Evaluate professional behaviours during practical engineering activities. |
-| Technical presentation | Assess the ability to explain decisions, work, and outcomes. |
-| Collaborative activities | Observe communication, teamwork, and shared responsibility. |
-| Reflective review | Examine professional judgement, feedback responses, and development awareness. |
-| Structured discussion | Clarify individual contributions, decisions, and demonstrated understanding. |
+| Technical presentation | Assess the ability to explain decisions, work and outcomes. |
+| Collaborative activities | Observe communication, teamwork and shared responsibility. |
+| Reflective review | Examine professional judgement, responses to feedback and development awareness. |
+| Structured discussion | Clarify individual contributions, decisions and demonstrated understanding. |
 
-Assessment methods should be selected according to the outcome being evaluated.
+Methods should be selected according to the outcomes being evaluated.
 
 No single method should be treated as sufficient evidence of every professional capability.
 
-## 5. Evidence Evaluation
+## Evidence Evaluation
 
 Evidence should be evaluated against the relevant Graduate Competencies.
 
-The review should consider:
+Evaluation should consider:
 
 - Relevance to the outcome being assessed.
 - Individual attribution and responsibility.
 - Quality and credibility of the evidence.
 - Context and complexity of the demonstrated work.
 - Consistency of behaviour across relevant activities.
-- Limitations, assistance, and supervision involved.
+- Limitations, assistance and supervision involved.
 
-Evidence may come from multiple activities over time. A single successful demonstration should not automatically establish consistent professional capability.
+Evidence may come from multiple activities over time. A single successful demonstration does not automatically establish consistent professional capability.
 
-Portfolio presentation requirements are defined separately in the *Portfolio Standard*.
+The [Portfolio Standard](portfolio-standard.md) defines how engineering work and individual contributions should be presented as evidence.
 
-## 6. Assessment Feedback and Development
+## Assessment Feedback and Development
 
 Assessment should produce actionable feedback that helps learners improve their professional capabilities.
 
@@ -76,7 +76,7 @@ Feedback should identify:
 
 - Demonstrated strengths.
 - Outcomes or behaviours requiring further development.
-- Evidence supporting the assessment.
+- Evidence supporting the evaluation.
 - Recommended development activities.
 - Opportunities to demonstrate improvement.
 
@@ -84,9 +84,9 @@ Where evidence is insufficient, learners should have appropriate opportunities t
 
 Assessment should support continuous development rather than treat professional capability as permanently fixed.
 
-## 7. Assessment Records
+## Assessment Records
 
-Professional assessment records should provide sufficient information to understand and review the decision.
+Professional assessment records should provide sufficient information to understand and review an evaluation.
 
 Records should identify:
 
@@ -97,36 +97,23 @@ Records should identify:
 - Feedback and identified development needs.
 - Any follow-up assessment requirements.
 
-Records should be accurate, appropriately accessible, and handled in accordance with relevant privacy and confidentiality obligations.
+Records should be accurate, appropriately accessible and handled in accordance with relevant privacy and confidentiality obligations.
 
-## 8. Relationship to Professional Readiness
-
-Professional assessment provides evidence that may inform professional readiness decisions.
-
-The *Professional Readiness* framework defines how evidence is considered in relation to a specific professional role and its responsibilities.
-
-Professional assessment and professional readiness are related but distinct:
-
-- **Assessment** evaluates demonstrated professional outcomes and behaviours.
-- **Readiness** considers whether available evidence supports responsible contribution within a defined role.
-
-Neither establishes guaranteed employment, statutory accreditation, or universal professional competence.
-
-## 9. Scope and Limitations
+## Scope and Limitations
 
 This document does not:
 
 - Change technical curriculum assessment or graduation requirements.
 - Introduce numerical professional assessment scores or universal proficiency thresholds.
 - Establish additional mandatory technical projects.
-- Guarantee professional readiness or employment.
+- Guarantee employment or professional suitability for a particular role.
 - Certify professional competence or establish statutory accreditation.
-- Replace employer recruitment, performance evaluation, or supervision processes.
+- Replace employer recruitment, performance evaluation or supervision processes.
 
 Technical assessment remains governed by the approved curriculum and its assessment requirements.
 
-## 10. Guiding Principle
+## Guiding Principle
 
-Professional assessment should establish what learners can demonstrate, provide credible evidence of their development, and identify what they need to improve.
+Professional assessment should establish what learners can demonstrate, provide credible evidence of their development and identify areas requiring improvement.
 
-The objective is to support graduates who can apply engineering capabilities responsibly and continue developing within professional environments.
+Its purpose is to support graduates who can apply their engineering capabilities responsibly and continue developing within professional environments.
