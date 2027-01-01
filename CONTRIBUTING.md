@@ -1,128 +1,144 @@
-# Contributing
+# Wireframe Laboratory Specification
 
-Wireframe is a single-author curriculum under active development. Corrections, technical reviews and verifiable improvements are welcome.
+Defines the tools, environments, safety rules and validation requirements for Wireframe laboratories.
 
-## Before You Start
+**Status:** Design specification; scripts and environments are not implemented.
 
-Read the documents relevant to your proposed contribution.
+**Platform:** Linux, x86-64 primary.
 
-| Document | Governs |
-|---|---|
-| [Foundation Pathway](module-00/index.md) | Entry competencies, learning requirements and progression |
-| [Foundation Assessment](module-00/assessment.md) | Assessment criteria, project acceptance tests and evidence requirements |
-| [Curriculum](COURSE.md) | Core modules, dependencies, stage gates and assessment |
-| [Laboratory Specification](LABORATORY.md) | Tools, versions, environments, safety and technical validation |
+## Authority
 
-`README.md` provides an overview. It does not override the requirements defined in the documents above.
+The following documents govern curriculum and assessment requirements:
 
-The Foundation Pathway and its assessment specification govern foundation learning and entry requirements. The curriculum governs the core programme. The laboratory specification defines technical implementation and validation requirements but cannot override curriculum or assessment requirements.
+- [`COURSE.md`](COURSE.md) controls programme objectives, module order, dependencies, deliverables and progression.
+- [`module-00/index.md`](module-00/index.md) controls foundation requirements.
+- [`module-00/assessment.md`](module-00/assessment.md) controls foundation assessment criteria and project acceptance tests.
+- Individual module specifications control their respective learning outcomes, practical work, deliverables and exit criteria.
 
-## Accepted Contributions
+This specification governs laboratory tooling, execution environments, safety and technical validation. It cannot introduce curriculum requirements, override module specifications or expand the approved programme scope.
 
-- Factual corrections, updated references and broken-link corrections.
-- Fixes for incorrect or failing instructions, commands or exercises.
-- Dependency and assessment-clarity corrections.
-- Tests that expose defects or verify documented behaviour.
-- Security, reliability and reproducibility improvements.
+A documented tool, script or capability is not considered implemented or validated until it exists and its applicable tests pass.
 
-Documentation changes are preferred while laboratory tooling remains unimplemented.
+## Version policy
 
-## Not Accepted
+Exact tool versions are defined in [`tooling/versions.env`](tooling/versions.env).
 
-- Changes to modules, stages, dependencies or stage gates without a demonstrated error.
-- Weakened deliverables or assessment requirements.
-- Duplicate or competing sources of truth.
-- Unrelated tools, languages, services, dependencies or automation.
-- Windows or macOS instructions.
-- Nightly, preview, release-candidate or unstable tooling.
-- Changes to the author's dashboard status, dates or hours.
-- Unseen assessment variants or their solutions.
-- Cosmetic changes that do not correct a real problem.
+- Use stable upstream releases pinned to exact versions.
+- Do not use nightly, development, preview or release-candidate builds, unstable features or `RUSTC_BOOTSTRAP`.
+- Do not use floating versions, version ranges or unpinned branches.
+- Verify downloads with upstream checksums or signatures.
+- Laboratory startup must never install or upgrade tools.
+- A newer upstream release makes the corresponding pin subject to review. Update and retest affected exercises before adopting it.
+- If a release fails an exercise, record the incompatibility and mark the affected capability unsupported. Do not silently downgrade.
+- Record the exact versions used for every validated build and test.
+- Distinguish a version check from a successful build or capability test.
 
-## Issues
+### Toolchain and build-system requirements
 
-Open an issue before proposing a larger change.
+The following tools have distinct responsibilities. Their roles must remain clear in module specifications and laboratory instructions.
 
-Use these title prefixes:
+| Tool | Manifest variable | Role |
+| --- | --- | --- |
+| Clang | `CLANG_VERSION` | Primary C++ compiler |
+| GCC | `GCC_VERSION` | C++ compatibility compiler |
+| GNU Binutils | `BINUTILS_VERSION` | Object, archive, symbol, ELF and linker inspection |
+| GNU Make | `MAKE_VERSION` | Executes handwritten Makefiles |
+| CMake | `CMAKE_VERSION` | Primary build-system generator |
+| Meson | `MESON_VERSION` | Alternative build-system generator |
+| Ninja | `NINJA_VERSION` | Primary executor for generated CMake and Meson build files |
+| Python | Not yet pinned | Runtime dependency for Meson |
+| LLDB | `LLDB_VERSION` | Standard debugger |
+| GDB | `GDB_VERSION` | Accepted debugger alternative |
 
-| Prefix | Use for |
-|---|---|
-| `M00:` | Foundation Pathway |
-| `M01:` to `M17:` | Core modules |
-| `general:` | Cross-cutting concerns |
+CMake and Meson describe and generate build instructions. Ninja executes generated `build.ninja` files. GNU Make executes Makefiles and is used separately for handwritten Makefile exercises.
 
-Example: `M05: outdated TLPI reference`
+Do not describe CMake or Meson as build executors, or Ninja as a build-system generator.
 
-For environment problems, include:
+#### Meson and Python runtime
 
-- Distribution, kernel version (`uname -r`) and CPU architecture.
-- Environment: native, container, QEMU TCG or QEMU KVM.
-- Tool versions, exact commands and reproduction steps.
-- Expected and actual behaviour.
-- Complete relevant error output.
+Meson 1.12.1 requires Python 3.10 or newer.
 
-Remove passwords, tokens, private keys and other sensitive data before submitting reports.
+- The Python runtime is a laboratory tooling dependency, not a Wireframe curriculum programming language.
+- Python is not an additional learner programming requirement.
+- The runtime must be available before Meson is invoked.
+- The Meson version and Python runtime must be checked independently.
+- The selected Python runtime must be recorded in the laboratory baseline.
+- Pin the Python runtime to an exact version when the supported laboratory image is established.
+- Do not silently substitute an incompatible Python runtime.
+- Ninja 1.13.2 is the selected Meson backend executor.
 
-## Pull Requests
+Meson installation and runtime requirements: [Meson 1.12.1 documentation](https://github.com/mesonbuild/meson/blob/1.12.1/docs/markdown/Getting-meson.md).
 
-Address one concern per pull request.
+### Other dependencies
 
-Include:
+| Dependency | Pin or control |
+| --- | --- |
+| Rust crates | `Cargo.toml` and `Cargo.lock` |
+| Zig dependencies | Exact versions and recorded dependency state |
+| Container base image | Immutable image digest |
+| CI actions | Full commit SHA |
+| `perf` | Version compatible with the running kernel |
 
-- The problem and proposed correction.
-- Affected documents, modules or tools.
-- Validation performed and its results.
-- Known limitations or unsupported behaviour.
+Only introduce additional dependencies when a module specification requires them.
 
-Preserve unrelated content. Follow the repository's established terminology, structure and formatting.
+### Licensing
 
-Do not introduce implementation files or claim that planned tooling, tests or capabilities exist when they have not been implemented and verified.
+libFuzzer ships with Clang under Apache-2.0 with LLVM exceptions.
 
-## Validation
+AFL++ is optional and licensed under AGPL-3.0-or-later. Its binaries are not redistributed.
 
-Validation requirements depend on the type and scope of the contribution.
+Review applicable licences before distributing binaries, container images or other laboratory artifacts.
 
-### Documentation Changes
+## Acceptance
 
-For documentation changes:
+Set `BASELINE_STATUS=TESTED` only when all applicable baseline checks have been completed successfully.
 
-- Review the complete affected document for consistency and accuracy.
-- Check that internal references and relative links point to the intended files.
-- Confirm that changes preserve approved curriculum and assessment decisions.
-- Report any checks that could not be completed.
+- [ ] Tool downloads and integrity checks are verified.
+- [ ] Manifest entries parse and match the installed tool versions.
+- [ ] The Python runtime satisfies the Meson minimum version.
+- [ ] Meson runs successfully with the selected Python runtime.
+- [ ] Ninja executes generated Meson build files.
+- [ ] C++23 builds pass with Clang.
+- [ ] GCC compatibility builds pass.
+- [ ] GNU Make executes the required handwritten Makefile exercises.
+- [ ] CMake configures and builds the applicable projects with Ninja.
+- [ ] Meson configures and builds the applicable projects with Ninja.
+- [ ] Foundation projects build and pass their acceptance tests.
+- [ ] Rust and Zig builds pass for the applicable completed module exercises.
+- [ ] Sanitizers and memory-analysis tools run where required.
+- [ ] `io_uring`, eBPF and `perf` capabilities are checked against the running kernel where required.
+- [ ] Container builds reproduce their documented results.
 
-### Code and Tooling Changes
+Do not make QEMU, a bootloader, a guest kernel or a kernel boot test a Wireframe baseline requirement.
 
-For code or tooling changes, follow the applicable requirements in the [laboratory specification](LABORATORY.md).
+Record failures, limitations, skipped checks and the test environment. A version check alone does not establish acceptance.
 
-Include relevant shell syntax checks, manifest checks, builds, success and failure tests, and capability checks when the corresponding facilities are implemented.
+## Repository layout
 
-### Automated Validation
+Target layout; not all paths exist yet.
 
-Automated documentation and repository validation is planned but deferred. Markdown lint, Vale, automated link validation and GitHub Actions are not current contribution acceptance requirements.
-
-Do not report planned checks as completed. Report each performed or attempted check using one of these statuses:
-
-| Status | Meaning |
-|---|---|
-| **Passed** | The check ran and succeeded |
-| **Failed** | The check ran and identified a failure |
-| **Skipped** | The check was not run; give the reason |
-| **Unsupported** | The environment or tooling cannot perform it; explain the limitation |
-
-Only claim checks that were actually performed.
-
-## Review
-
-Reviews are best-effort and may take several weeks.
-
-A contribution may be accepted, returned for changes, deferred or declined. A response or acceptance is not guaranteed.
-
-## Licensing
-
-- Code, including documentation samples: [MIT](LICENSE).
-- Documentation and educational content: [CC BY 4.0](LICENSE-docs).
-
-By contributing, you confirm that you have the right to submit the material and agree to the applicable licences.
-
-Identify third-party material and its licence terms. See [README licensing](README.md#licensing).
+```text
+wireframe/
+├── .github/workflows/        # Deferred
+├── module-00/
+│   ├── index.md
+│   └── assessment.md
+├── labs/module-NN/
+│   ├── README.md
+│   └── exercise-NN/
+├── tooling/
+│   ├── versions.env
+│   ├── doctor.sh
+│   ├── bootstrap.sh
+│   ├── check.sh
+│   └── container/
+│       └── Containerfile
+├── tests/
+│   ├── tooling/
+│   └── infrastructure/
+├── README.md
+├── COURSE.md
+├── LABORATORY.md
+├── CONTRIBUTING.md
+├── LICENSE
+└── LICENSE-docs
