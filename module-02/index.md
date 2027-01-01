@@ -5,492 +5,508 @@
 | Status | Proposed |
 | Stage | 1: Meet the Machine |
 | Duration | 5 weeks (pending pilot) |
-| Workload | 75 hours, 15 per week (estimate) |
+| Workload | 75 hours, 15 hours per week (estimate) |
 | Platform | Linux x86-64 |
 | Language | C++23 |
 | Prerequisites | Foundation Pathway and M01 |
 | Last reviewed | 1 January 2027 |
 
-## Purpose
+## 1. Purpose
 
-Develop a rigorous understanding of object lifetime, memory ownership and resource management in modern C++.
+M02 develops the ability to reason about object lifetime, resource ownership and memory safety in modern C++.
 
-Learners progress from basic object lifetime and RAII to explicit ownership models, move semantics, smart pointers and safe interfaces between owning and non-owning objects.
+Learners study how objects are created, used and destroyed, how ownership is represented in interfaces, and how resource management can be expressed through RAII and standard-library facilities.
 
-The module establishes the memory-management practices used throughout Wireframe. It emphasises value semantics, deterministic resource release and ownership that can be understood from program interfaces.
+The module establishes practical understanding of:
 
-## Learning Outcomes
+- Storage duration and object lifetime.
+- Values, pointers and references.
+- Ownership and borrowing.
+- Resource Acquisition Is Initialization (RAII).
+- Copy and move semantics.
+- Exclusive and shared ownership.
+- Non-owning views.
+- Exception-safe resource management.
 
-Learners can:
+The emphasis is on designing predictable resource lifecycles rather than manually managing memory wherever possible.
+
+## 2. Learning Outcomes
+
+By the end of this module, learners should be able to:
 
 1. Explain the relationship between storage duration, object lifetime, initialization and destruction.
 2. Distinguish automatic, static, thread and dynamic storage duration.
-3. Explain pointer, reference and value semantics.
-4. Identify dangling pointers, dangling references, use-after-lifetime errors and invalidated views.
+3. Distinguish value, pointer and reference semantics.
+4. Identify dangling pointers, dangling references, use-after-lifetime risks and invalidated views through code inspection and controlled experiments.
 5. Design interfaces that communicate ownership and borrowing responsibilities.
 6. Apply RAII and the Rule of Zero to manage resources.
-7. Use `std::unique_ptr` to express exclusive ownership and transfer ownership safely.
-8. Use `std::shared_ptr` and `std::weak_ptr` when shared lifetime is required.
-9. Explain copy and move operations, value categories and ownership transfer.
-10. Design move-aware types with correct special-member functions.
-11. Identify container invalidation rules and avoid accessing invalidated elements.
-12. Apply exception-safe resource management and verify resource lifecycle behaviour.
+7. Use `std::unique_ptr` for exclusive ownership.
+8. Use `std::shared_ptr` and `std::weak_ptr` when shared ownership is justified.
+9. Explain copy operations, move operations, value categories and ownership transfer.
+10. Design move-aware types with appropriate special member functions and documented invariants.
+11. Explain container invalidation rules and their effect on pointers, references and iterators.
+12. Apply exception-safe resource management and verify that object invariants and resource ownership are preserved when operations fail.
 
-| Programme outcome | Learning outcomes |
-| --- | --- |
-| PO1: Linux software in modern C++ | 1–12 |
-| PO3: Memory, concurrency and resource lifecycles | 1–12 |
-| PO7: Testing, measurement and documentation | 4–12 |
+## 3. Prerequisites
 
-## Prerequisites
+Learners must complete the Foundation Pathway and M01 before progressing through M02.
 
-- Completion of the Foundation Pathway (`module-00`).
-- A **Competent** decision for all 28 foundation competencies.
-- Completion of M01: Toolchain and Build Pipeline.
+Required competencies include:
 
-Learners must already understand:
+- Basic C++ syntax and program structure.
+- Variables, expressions and fundamental types.
+- Functions and parameter passing.
+- Classes, objects and member functions.
+- Constructors and destructors at an introductory level.
+- Basic standard-library usage.
+- Compiling and running C++23 programs.
+- Reading compiler diagnostics and resolving ordinary build errors.
+- Basic Git operations and source-code organisation.
 
-- C++23 compilation and linking.
-- Multi-file C++ projects.
-- Functions, classes and constructors.
-- References and basic pointer syntax.
-- `std::string` and `std::vector`.
-- Basic object lifetime and RAII.
-- CMake and Ninja build workflows.
+M02 assumes that learners can write, compile and execute small C++ programs without requiring instruction on the initial toolchain setup.
 
-Advanced templates, custom allocators, concurrency and operating-system memory management are not prerequisites.
+## 4. Scope
 
-## Scope
+### Included
 
-**Included:**
+M02 covers:
 
 - Storage duration and object lifetime.
-- Initialization, construction and destruction.
+- Object initialization, construction and destruction.
+- Automatic, static, thread and dynamic storage duration.
 - Values, pointers and references.
 - Ownership and borrowing.
 - Dynamic allocation and deallocation concepts.
-- RAII and deterministic resource management.
+- RAII and deterministic resource release.
 - Copy and move semantics.
-- Move constructors and move assignment.
+- Value categories and `std::move`.
 - Rule of Zero, Rule of Three and Rule of Five.
-- `std::unique_ptr`, `std::shared_ptr` and `std::weak_ptr`.
-- Non-owning interfaces using pointers, references, `std::span` and `std::string_view`.
-- Container element lifetime and invalidation.
-- Exception-safe resource management.
-- Memory ownership design and lifecycle testing.
+- Exclusive ownership with `std::unique_ptr`.
+- Shared ownership with `std::shared_ptr`.
+- Non-owning observation with `std::weak_ptr`.
+- Non-owning views with `std::span` and `std::string_view`.
+- Standard-container invalidation.
+- Basic exception-safety guarantees.
+- Resource lifecycle verification.
 
-**Excluded:**
+### Excluded
 
-- Debugger and sanitizer workflows, covered by M03.
-- Advanced template metaprogramming.
-- Custom allocators and memory-resource implementations.
+The following subjects belong to later modules or separate learning pathways:
+
+- Systematic debugging and sanitizer workflows: M03.
+- Advanced templates and generic library design.
+- Custom allocators and memory-resource frameworks.
 - Placement construction and manual storage management.
 - Lock-free memory reclamation.
-- Thread safety and concurrent ownership, covered by M07.
-- Kernel memory management and physical memory management.
-- Virtual memory, page tables and page faults, covered by M06.
-- Performance profiling and memory benchmarking.
-- Operating-system memory allocation internals.
+- Thread synchronisation and concurrent ownership: M07.
+- Virtual memory, paging and page faults: M06.
+- Memory profiling and performance optimisation.
+- Kernel memory management.
+- Operating-system kernel development.
 
-## Technical Content
+M02 introduces the reasoning needed to recognise lifetime and ownership defects. It does not require learners to execute undefined behaviour to demonstrate them.
 
-### Storage Duration and Object Lifetime
+## 5. Technical Content
 
-Distinguish storage duration from object lifetime.
+### 5.1 Storage Duration and Object Lifetime
 
-Cover:
+Learners study:
 
-- Storage allocation and object initialization.
-- Object lifetime beginning and ending.
+- The distinction between storage duration and object lifetime.
 - Automatic storage duration.
 - Static storage duration.
 - Thread storage duration.
 - Dynamic storage duration.
-- Scope and lifetime differences.
+- Object initialization and destruction.
+- Scope and lifetime relationships.
 - Construction and destruction order.
-- Temporary objects and lifetime extension.
-- Subobjects and member lifetimes.
-- Object lifetime versus the lifetime of the storage containing it.
+- Lifetime-related programming errors.
 
-Use small programs to record construction and destruction events.
+A minimal `thread_local` example may be used to explain thread storage duration. The exercise does not introduce concurrent execution or thread synchronisation. Those subjects are reserved for M07.
 
-Explain why the terms stack and heap are common implementation descriptions rather than complete definitions of C++ storage duration.
+Learners must understand that an object's lifetime is not necessarily identical to the lifetime of the storage occupied by that object.
 
-### Values, Pointers and References
+### 5.2 Values, Pointers and References
 
-Cover:
+Learners study:
 
 - Objects and values.
-- Lvalues, xvalues and prvalues.
-- Pointer declaration and initialization.
-- Null pointers and `nullptr`.
-- Pointer dereferencing.
-- Address-of and indirection operators.
-- References and reference binding.
+- Pointer declarations and initialization.
+- Reference declarations and binding.
+- Pointer and reference semantics.
+- Null pointers.
 - Const-qualified pointers and references.
-- Pointer and reference parameters.
-- Pointer arithmetic and its restrictions.
-- Array-to-pointer conversion.
-- Pointer validity and object lifetime.
-- Dangling pointers and references.
+- Address-of and dereference operations.
+- Pointer and reference lifetime requirements.
+- Borrowing and non-owning access.
 
-Compare interfaces that accept values, references, pointers and owning handles.
+Learners must recognise that pointers and references do not automatically own the objects they refer to.
 
-Use raw pointers and references as non-owning access mechanisms unless an interface explicitly establishes another contract.
+Examples should demonstrate lifetime violations through code inspection, compiler-supported diagnostics where appropriate, or safe experiments that do not access invalid objects.
 
-### Ownership and Borrowing
+### 5.3 Ownership and Borrowing
 
-Ownership identifies responsibility for an object's lifetime.
+Learners study:
 
-Cover:
-
+- Ownership as responsibility for resource lifetime.
 - Exclusive ownership.
 - Shared ownership.
-- Non-owning access.
+- Borrowed references and pointers.
 - Ownership transfer.
-- Borrowed references.
-- Lifetime dependencies.
-- Ownership contracts at function boundaries.
-- Returning owned values.
-- Returning references and pointers safely.
-- Avoiding ambiguous ownership.
-- Avoiding ownership cycles.
+- Interface design and ownership contracts.
+- Resource lifetime boundaries.
+- The relationship between ownership and object destruction.
 
-Use interface declarations to communicate whether a function:
+Learners must be able to identify which component owns a resource, which components borrow it, and what guarantees prevent access after its lifetime ends.
 
-- Receives a value.
-- Borrows an object.
-- Takes exclusive ownership.
-- Shares ownership.
-- Returns a new owned object.
-- Returns a non-owning view.
+### 5.4 RAII and Resource Management
 
-A raw pointer or reference does not automatically establish ownership.
+Learners study:
 
-### Dynamic Allocation
-
-Cover:
-
-- Dynamic storage duration.
-- Allocation and object construction.
-- Object destruction and storage release.
-- `new` and `delete` as low-level language facilities.
-- `new[]` and `delete[]` distinctions.
-- Allocation failure.
-- Memory leaks.
-- Double deletion.
-- Invalid deletion.
-- Ownership loss.
-- Why manual allocation creates additional lifecycle responsibilities.
-
-Compare manual allocation with standard-library ownership facilities.
-
-Use direct `new` and `delete` only in controlled comparison exercises. Production practicals must use appropriate standard-library resource-management facilities.
-
-### RAII and the Rule of Zero
-
-Resource Acquisition Is Initialization (RAII) connects resource ownership to object lifetime.
-
-Cover:
-
-- Resource acquisition during construction.
-- Resource release during destruction.
-- Deterministic cleanup.
-- Constructor failure and cleanup.
-- Scope-based resource management.
-- Standard-library resource-owning types.
-- Composition of resource-owning members.
+- Resource Acquisition Is Initialization.
+- Constructors and destructors.
+- Deterministic resource release.
+- Scope-bound resource management.
+- The relationship between object lifetime and resource lifetime.
+- Standard-library resource-management facilities.
 - Rule of Zero.
-- Resource ownership versus resource access.
+- Basic exception safety.
 
-Prefer standard-library types that already manage their resources.
+The emphasis is on using existing standard-library abstractions and designing types that manage their resources correctly.
 
-Use `std::string`, `std::vector` and smart pointers rather than introducing manual memory management where an existing type provides the required behaviour.
+Manual resource management is introduced only to explain the problems that RAII addresses. It is not the preferred implementation approach.
 
-### Exclusive Ownership: std::unique_ptr
+### 5.5 Copy and Move Semantics
 
-Cover:
+Learners study:
 
-- `std::unique_ptr<T>`.
-- `std::make_unique`.
-- Empty and non-empty ownership.
-- Exclusive ownership.
-- Move construction and move assignment.
-- Ownership transfer using `std::move`.
-- Returning `std::unique_ptr` from functions.
-- Passing exclusive ownership into functions.
-- `reset`, `release` and `get`.
-- Custom deleter concepts.
-- Ownership of dynamically allocated objects.
-- `std::unique_ptr` with standard containers.
-
-Explain the differences between:
-
-- `get()`: access to the managed pointer without transferring ownership.
-- `release()`: relinquishes ownership and returns the pointer.
-- `reset()`: replaces or releases the managed object.
-
-Do not use `release()` as a routine ownership-management technique. Any released resource must have an explicit and correct receiving owner.
-
-Prefer `std::make_unique` over direct allocation.
-
-### Shared Ownership: std::shared_ptr and std::weak_ptr
-
-Shared ownership is appropriate only when multiple independent owners genuinely need to extend an object's lifetime.
-
-Cover:
-
-- `std::shared_ptr`.
-- `std::make_shared`.
-- Shared ownership.
-- Reference-counted lifetime.
-- Copying and moving shared pointers.
-- Ownership count and lifetime.
-- `std::weak_ptr`.
-- `lock()` and expired references.
-- Ownership cycles.
-- Breaking cycles with `std::weak_ptr`.
-- Cost and design implications of shared ownership.
-
-Compare exclusive and shared ownership.
-
-Prefer `std::unique_ptr` unless the design requires multiple owners.
-
-Do not use reference counts as a substitute for a clear ownership model.
-
-Do not introduce concurrent access or thread-safety guarantees in this module.
-
-### Copy Semantics and Move Semantics
-
-Cover:
-
-- Copy construction.
-- Copy assignment.
-- Move construction.
-- Move assignment.
-- Destruction.
+- Copy constructors.
+- Copy assignment operators.
+- Move constructors.
+- Move assignment operators.
 - Value categories.
-- Lvalue and rvalue references.
+- Lvalues and rvalues.
 - `std::move`.
-- Moved-from object states.
 - Ownership transfer.
-- Copying versus moving standard-library types.
-- Move-aware containers.
-- Return-value optimisation and copy elision.
-
-Explain that `std::move` is a cast that enables move operations when the relevant operation is available. It does not move an object by itself.
-
-Use practical examples to compare copying and moving `std::string`, `std::vector` and `std::unique_ptr`.
-
-A moved-from object must remain valid for the operations guaranteed by its type. Do not assume that it retains its previous value.
-
-### Special Member Functions
-
-Cover:
-
-- Default constructor.
-- Destructor.
-- Copy constructor.
-- Copy assignment operator.
-- Move constructor.
-- Move assignment operator.
-- Compiler-generated special members.
-- Deleted special members.
-- Defaulted special members.
-- Rule of Zero.
 - Rule of Three.
 - Rule of Five.
+- Rule of Zero.
+- Moved-from object states.
 
-Apply the following design preference:
+Learners must understand that `std::move` is a cast that enables move operations where applicable. It does not itself move an object.
 
-1. Use the Rule of Zero whenever standard-library members can manage the resources.
-2. Implement special-member functions only when the type has a genuine resource-management responsibility.
-3. If implementing resource ownership manually, define and test the required copy and move behaviour explicitly.
+For standard-library types, moved-from objects are generally valid but have unspecified values unless the type documents stronger guarantees.
 
-Do not implement all five special-member functions merely to demonstrate syntax.
+For user-defined types, move operations must preserve the type's documented invariants and leave the source in a valid state consistent with its interface contract.
 
-### Non-Owning Views and Lifetime Safety
+### 5.6 Smart Pointers
 
-Non-owning types provide access to existing objects without extending their lifetime.
+Learners study:
 
-Cover:
+- `std::unique_ptr`.
+- Exclusive ownership and transfer.
+- `std::make_unique`.
+- `std::shared_ptr`.
+- Reference-counted shared ownership.
+- `std::make_shared`.
+- `std::weak_ptr`.
+- Ownership cycles.
+- Temporary shared ownership through `weak_ptr::lock()`.
 
-- References as non-owning access.
-- Raw pointers as non-owning access.
+Exclusive ownership is the default design preference.
+
+Shared ownership must be justified by an explicit ownership model. Learners must provide an ownership graph and explain why exclusive ownership is insufficient for the design being considered.
+
+Learners must understand that:
+
+- `std::shared_ptr` keeps an object alive while shared owners remain.
+- `std::weak_ptr` observes an object without extending its lifetime.
+- `std::weak_ptr` can break ownership cycles.
+- `weak_ptr::lock()` obtains temporary shared ownership when the observed object is still alive.
+
+Concurrency and thread-safety guarantees are outside this module.
+
+### 5.7 Non-Owning Views and Container Invalidation
+
+Learners study:
+
 - `std::span`.
 - `std::string_view`.
-- Lifetime dependencies.
-- Temporary lifetime hazards.
-- Returning views from functions.
-- Views into containers.
-- Container reallocation.
-- Iterator invalidation.
-- Reference invalidation.
-- Pointer invalidation.
+- Non-owning access to contiguous data.
+- Underlying storage lifetime requirements.
+- Pointer, reference and iterator invalidation.
+- `std::vector` capacity and reallocation.
+- The relationship between container modifications and borrowed views.
 
-Explain that a view does not own or extend the lifetime of the underlying object.
+Learners must understand that `std::span` and `std::string_view` do not extend the lifetime of the storage they reference.
 
-Identify when modifications to a container can invalidate pointers, references, iterators and views.
+A controlled `std::vector` experiment must demonstrate reallocation and its invalidation consequences.
 
-Use explicit examples to demonstrate safe and unsafe lifetime relationships.
+The experiment should:
 
-### Exception Safety and Resource Management
+1. Create a vector and record its capacity.
+2. Arrange for its size to equal its capacity.
+3. Record the fact that pointers, references and iterators refer to its elements.
+4. Perform an insertion that causes reallocation.
+5. Explain why references, pointers and iterators to the old elements are invalidated.
 
-Cover:
+Learners must not dereference invalidated pointers, references or iterators.
 
-- Resource cleanup during normal scope exit.
-- Cleanup during exception propagation.
-- Constructor failure.
-- Destructors and non-throwing cleanup.
-- RAII and exception safety.
-- Resource ownership during assignment.
+They should also study the relevant invalidation rules for the container operations used in their practical work rather than assuming every modification invalidates every reference.
+
+### 5.8 Exception Safety
+
+Learners study:
+
 - Basic exception-safety guarantee.
 - Strong exception-safety guarantee.
 - No-throw guarantee.
-- Avoiding partially updated ownership state.
+- Resource cleanup during exception propagation.
+- RAII and exception safety.
+- Object invariants after failed operations.
 
-Use standard-library resource managers to maintain valid ownership when operations fail.
+Practical exercises must include a controlled failure and verify that resource ownership and object invariants remain valid.
 
-Do not introduce advanced exception-handling frameworks or custom allocation systems.
+The purpose is to establish reliable resource management, not to build a general-purpose exception-handling framework.
 
-## Practical Work
+## 6. Practical Work
 
-All practicals are mandatory.
+The practical work develops progressively from object lifetime to complete resource-lifecycle design.
 
-Use one evolving C++23 project to apply the concepts. The project should model a small resource catalogue with records, owned objects, non-owning views and explicit lifecycle rules.
+| Practical | Description | Hours |
+| --- | --- | ---: |
+| P01 | Object Lifetime and Storage Duration | 10 |
+| P02 | Pointers, References and Borrowing | 12 |
+| P03 | RAII and Exclusive Ownership | 18 |
+| P04 | Copy, Move and Special Member Functions | 18 |
+| P05 | Shared Ownership, Views and Lifecycle Design | 17 |
+| **Total** | | **75** |
 
-### P01: Object Lifetime and Storage Duration (10 hours)
+### P01: Object Lifetime and Storage Duration
 
-Create small programs that expose object construction, destruction and lifetime boundaries.
+**Objective:** Understand how objects are created, used and destroyed.
 
-Investigate automatic, static, thread and dynamic storage duration.
+Tasks:
 
-- [ ] Record construction and destruction order for local objects.
-- [ ] Demonstrate object lifetime across nested scopes.
-- [ ] Compare object lifetime with storage duration.
-- [ ] Demonstrate temporary object lifetime and reference binding.
-- [ ] Identify dangling references in controlled examples.
-- [ ] Explain the observed behaviour using C++ object lifetime rules.
+- Create examples of automatic and static storage duration.
+- Introduce a minimal `thread_local` example.
+- Demonstrate dynamic storage duration through standard-library ownership facilities.
+- Trace construction and destruction order.
+- Explain the distinction between storage duration and object lifetime.
+- Identify lifetime errors through code inspection.
 
-### P02: Pointers, References and Borrowing (12 hours)
+Evidence:
 
-Implement functions that accept values, references, pointers and non-owning views.
+- Source files.
+- Execution output showing construction and destruction order.
+- A short explanation of the storage duration and lifetime of each object.
+- Identification of unsafe lifetime relationships without executing undefined behaviour.
 
-- [ ] Demonstrate pointer initialization, dereferencing and null handling.
-- [ ] Compare value, pointer and reference interfaces.
-- [ ] Identify ownership and borrowing responsibilities in function signatures.
-- [ ] Implement safe functions that return values and non-owning references.
-- [ ] Demonstrate a dangling pointer or reference in a controlled example.
-- [ ] Use `std::span` and `std::string_view` for non-owning access.
-- [ ] Identify lifetime hazards when returning or retaining views.
-- [ ] Explain the ownership contract of each implemented interface.
+### P02: Pointers, References and Borrowing
 
-### P03: RAII and Exclusive Ownership (18 hours)
+**Objective:** Understand non-owning access and its relationship to object lifetime.
 
-Build resource-owning components using standard-library types and `std::unique_ptr`.
+Tasks:
 
-- [ ] Implement a resource catalogue using `std::vector` and `std::string`.
-- [ ] Replace manual dynamic ownership with `std::unique_ptr` where exclusive ownership is required.
-- [ ] Construct objects with `std::make_unique`.
-- [ ] Transfer ownership into and out of functions.
-- [ ] Demonstrate move construction and move assignment of unique pointers.
-- [ ] Compare `get`, `release` and `reset`.
-- [ ] Demonstrate deterministic resource release.
-- [ ] Introduce a controlled failure path and verify that resources are still released.
-- [ ] Explain why the resulting design follows RAII.
+- Implement functions using references and pointers.
+- Compare value, pointer and reference parameter passing.
+- Identify nullability and const-correctness requirements.
+- Design a small interface that distinguishes ownership from borrowing.
+- Review examples containing dangling pointers and references.
+- Explain why an object must outlive every non-owning reference to it.
 
-### P04: Copy, Move and Special Member Functions (18 hours)
+Evidence:
 
-Design types that support appropriate value and ownership semantics.
+- Source files.
+- Interface design notes.
+- Ownership and borrowing annotations.
+- Code-review notes identifying lifetime risks.
 
-- [ ] Demonstrate copy construction and copy assignment.
-- [ ] Demonstrate move construction and move assignment.
-- [ ] Explain the role of `std::move`.
-- [ ] Compare copying and moving standard-library types.
-- [ ] Implement a type that follows the Rule of Zero.
-- [ ] Implement a move-only type using an appropriate owning member.
-- [ ] Demonstrate deleted copy operations where copying is invalid.
-- [ ] Explain the Rule of Three and Rule of Five.
-- [ ] Verify that moved-from objects remain valid for permitted operations.
-- [ ] Test ownership transfer and destruction order.
+### P03: RAII and Exclusive Ownership
 
-### P05: Shared Ownership, Views and Lifecycle Design (17 hours)
+**Objective:** Apply deterministic resource management.
 
-Extend the resource catalogue to demonstrate shared ownership and safe non-owning access.
+Tasks:
 
-- [ ] Implement a genuine shared-ownership use case with `std::shared_ptr`.
-- [ ] Explain why exclusive ownership is insufficient for that use case.
-- [ ] Introduce `std::weak_ptr` where an ownership cycle would otherwise occur.
-- [ ] Demonstrate checking and locking a weak reference.
-- [ ] Identify and correct an ownership cycle.
-- [ ] Use `std::span` and `std::string_view` without extending the underlying object's lifetime.
-- [ ] Demonstrate container reallocation and its effect on references, pointers and iterators.
-- [ ] Document ownership and borrowing contracts.
-- [ ] Test object destruction and resource lifecycle across normal and failure paths.
-- [ ] Review the complete project for unnecessary shared ownership and ambiguous lifetime dependencies.
+- Implement a small resource-owning type.
+- Use constructors and destructors to manage resource acquisition and release.
+- Apply RAII to a resource with a clearly observable lifecycle.
+- Replace manual ownership with `std::unique_ptr` where appropriate.
+- Demonstrate ownership transfer.
+- Apply the Rule of Zero where standard-library facilities can manage resources.
+- Introduce a controlled failure and verify cleanup.
 
-## Deliverables
+Evidence:
 
-| ID | Deliverable (source) | Acceptance criteria |
+- Source files.
+- Resource lifecycle output.
+- Ownership explanation.
+- Evidence that resources are released when objects leave scope.
+- Evidence that object invariants remain valid after the controlled failure.
+
+### P04: Copy, Move and Special Member Functions
+
+**Objective:** Understand and implement appropriate copy and move behaviour.
+
+Tasks:
+
+- Implement a small value type with observable copy operations.
+- Demonstrate move construction and move assignment.
+- Compare copying with ownership transfer.
+- Explain the purpose and effect of `std::move`.
+- Apply the Rule of Zero where possible.
+- Identify when the Rule of Three or Rule of Five is relevant.
+- Document the valid state of moved-from user-defined objects.
+
+Evidence:
+
+- Source files.
+- Copy and move operation output.
+- Explanation of the relevant special member functions.
+- Documentation of object invariants before and after move operations.
+
+### P05: Shared Ownership, Views and Lifecycle Design
+
+**Objective:** Design a small system with explicit ownership and safe non-owning access.
+
+Tasks:
+
+- Design a small resource catalogue using standard-library containers.
+- Use `std::unique_ptr` as the default ownership mechanism.
+- Introduce `std::shared_ptr` only where shared ownership is justified.
+- Draw an ownership graph for the shared-ownership design.
+- Explain why exclusive ownership is insufficient for that design.
+- Use `std::weak_ptr` to observe shared objects without extending their lifetime.
+- Demonstrate how `weak_ptr::lock()` behaves when the object is alive and after its lifetime ends.
+- Use `std::span` or `std::string_view` for non-owning access.
+- Demonstrate controlled `std::vector` reallocation and explain invalidation.
+- Include a controlled failure and verify resource ownership and object invariants.
+
+Evidence:
+
+- Complete source code.
+- Ownership graph.
+- Explanation of exclusive and shared ownership decisions.
+- Non-owning view lifetime analysis.
+- Container invalidation explanation.
+- Exception-safety verification.
+- Build and execution instructions.
+
+The resource catalogue must remain a small teaching project. It must not become a general-purpose memory-management framework.
+
+## 7. Deliverables
+
+Learners must produce the following deliverables:
+
+| ID | Deliverable | Description |
 | --- | --- | --- |
-| D01 | Object lifetime exercises (P01) | Programs demonstrate storage duration, object construction, destruction and lifetime boundaries. |
-| D02 | Pointer and borrowing exercises (P02) | Interfaces distinguish values, ownership and non-owning access. Lifetime hazards are demonstrated and explained. |
-| D03 | RAII resource catalogue (P03) | The project uses standard-library resource management and `std::unique_ptr` where exclusive ownership is required. |
-| D04 | Copy and move implementation (P04) | Copy and move operations behave as documented. The project uses the Rule of Zero where appropriate. |
-| D05 | Shared ownership and view exercises (P05) | Shared ownership is justified, cycles are addressed, and non-owning views have valid lifetimes. |
-| D06 | Ownership and lifecycle report (P01–P05) | Documents ownership contracts, object lifetimes, transfer operations, failure paths and resource-release evidence. |
+| D01 | Object Lifetime Exercises | Examples and explanations covering storage duration, construction and destruction. |
+| D02 | Pointer and Borrowing Exercises | Examples demonstrating pointer, reference and borrowing semantics. |
+| D03 | RAII Resource Type | A resource-owning type with deterministic cleanup and exclusive ownership. |
+| D04 | Copy and Move Exercises | Examples demonstrating copy operations, move operations and special member functions. |
+| D05 | Resource Catalogue | A small project demonstrating ownership, smart pointers, non-owning views and container invalidation. |
+| D06 | Technical Report | A concise report explaining ownership decisions, lifetime risks, exception safety and verification evidence. |
 
-## Outcome Traceability
+All deliverables must:
 
-| Learning outcome | Practical | Evidence |
-| --- | --- | --- |
-| 1. Storage duration and object lifetime | P01 | D01 |
-| 2. Storage duration categories | P01 | D01 |
-| 3. Pointer, reference and value semantics | P02 | D02 |
-| 4. Lifetime hazards | P01, P02, P05 | D01, D02, D05 |
-| 5. Ownership and borrowing interfaces | P02, P05 | D02, D05, D06 |
-| 6. RAII and Rule of Zero | P03, P04 | D03, D04 |
-| 7. Exclusive ownership | P03 | D03 |
-| 8. Shared ownership | P05 | D05 |
-| 9. Copy and move semantics | P04 | D04 |
-| 10. Move-aware types | P04 | D04 |
-| 11. Container invalidation | P05 | D05 |
-| 12. Exception-safe resource management | P03, P05 | D03, D05, D06 |
+- Compile using the prescribed C++23 toolchain.
+- Include the source code required to reproduce the exercises.
+- Include clear build and execution instructions.
+- Avoid undefined behaviour in executable demonstrations.
+- Explain relevant ownership and lifetime assumptions.
+- Use standard-library facilities where appropriate.
 
-## Exit Criteria
+## 8. Exit Criteria
 
-- [ ] All mandatory practicals and deliverable acceptance criteria are met.
-- [ ] The learner can explain object lifetime and storage duration.
-- [ ] The learner can identify ownership and borrowing responsibilities from an interface.
-- [ ] The learner can design and implement RAII-based resource management.
-- [ ] The learner can select between exclusive and shared ownership with justification.
-- [ ] Copy and move operations behave correctly for the implemented types.
-- [ ] Non-owning references and views do not outlive their underlying objects.
-- [ ] Container invalidation hazards are identified and handled.
-- [ ] Resource release is verified during normal execution and controlled failure paths.
-- [ ] The learner can explain the complete project and its ownership decisions independently.
-- [ ] No failed or skipped check is recorded as passed.
+M02 is complete when the learner can demonstrate the following competencies:
 
-## Open Items
+### Object Lifetime
 
-- Pilot the 75-hour estimate and confirm that 15 hours per week is realistic.
-- Validate all examples using the pinned Clang and GCC toolchains.
-- Review the practical workload and progression from M01.
-- Confirm that the module does not duplicate M03 debugging and sanitizer requirements.
-- Review the ownership and lifecycle exercises before approving the specification.
+- Explain storage duration and object lifetime.
+- Trace object construction and destruction.
+- Identify invalid lifetime relationships without executing undefined behaviour.
 
-## References
+### Ownership and Borrowing
 
-Use documentation corresponding to the pinned C++23 toolchain.
+- Distinguish owning and non-owning interfaces.
+- Explain resource ownership and lifetime responsibilities.
+- Design interfaces that make ownership expectations clear.
 
-- [WG21 N4950: C++23 working draft](https://wg21.link/N4950)
-- [C++ Core Guidelines: Resource management](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
-- [cppreference: Object lifetime](https://en.cppreference.com/w/cpp/language/lifetime)
-- [cppreference: RAII](https://en.cppreference.com/w/cpp/language/raii)
-- [cppreference: std::unique_ptr](https://en.cppreference.com/w/cpp/memory/unique_ptr)
-- [cppreference: std::shared_ptr](https://en.cppreference.com/w/cpp/memory/shared_ptr)
-- [cppreference: std::weak_ptr](https://en.cppreference.com/w/cpp/memory/weak_ptr)
-- [cppreference: Move constructors](https://en.cppreference.com/w/cpp/language/move_constructor)
-- [cppreference: std::span](https://en.cppreference.com/w/cpp/container/span)
-- [cppreference: std::string_view](https://en.cppreference.com/w/cpp/string/basic_string_view)
-- [cppreference: std::vector invalidation](https://en.cppreference.com/w/cpp/container/vector)
+### Resource Management
+
+- Apply RAII to manage resources.
+- Prefer the Rule of Zero.
+- Use `std::unique_ptr` for exclusive ownership.
+- Justify shared ownership when it is genuinely required.
+- Use `std::weak_ptr` to avoid ownership cycles or observe an object without extending its lifetime.
+
+### Copy and Move Semantics
+
+- Explain copy and move operations.
+- Use `std::move` correctly.
+- Implement appropriate special member functions.
+- Preserve documented object invariants after move operations.
+
+### Non-Owning Views
+
+- Use `std::span` and `std::string_view` appropriately.
+- Explain their lifetime requirements.
+- Identify relevant container invalidation rules.
+
+### Exception Safety
+
+- Explain the basic, strong and no-throw guarantees.
+- Demonstrate resource cleanup during a controlled failure.
+- Verify that object invariants remain valid.
+
+### Submission Quality
+
+- Submit all six required deliverables.
+- Provide reproducible build and execution instructions.
+- Include sufficient evidence to support the technical explanations.
+- Meet the programme's applicable assessment requirements.
+
+Completion of M02 does not authorise progression to M03 until the required assessment and progression approval have been completed.
+
+## 9. References
+
+The following references support the technical content of this module.
+
+### C++ Language and Standard
+
+- [C++23 Working Draft N4950](https://wg21.org/mailing/2023-05/n4950/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+N4950 is the C++23 working draft, not the published ISO standard.
+
+### Object Lifetime and Resource Management
+
+- [Object lifetime](https://en.cppreference.com/w/cpp/language/lifetime)
+- [RAII](https://en.cppreference.com/w/cpp/language/raii)
+
+### Smart Pointers
+
+- [`std::unique_ptr`](https://en.cppreference.com/w/cpp/memory/unique_ptr)
+- [`std::shared_ptr`](https://en.cppreference.com/w/cpp/memory/shared_ptr)
+- [`std::weak_ptr`](https://en.cppreference.com/w/cpp/memory/weak_ptr)
+
+### Copy and Move Semantics
+
+- [Move constructors](https://en.cppreference.com/w/cpp/language/move_constructor)
+
+### Non-Owning Views and Containers
+
+- [`std::span`](https://en.cppreference.com/w/cpp/container/span)
+- [`std::string_view`](https://en.cppreference.com/w/cpp/string/basic_string_view)
+- [`std::vector`](https://en.cppreference.com/w/cpp/container/vector)
+
+### Review Notes
+
+The following items remain subject to review before M02 approval:
+
+- Confirm the practical workload through a learner pilot.
+- Review all exercises against the selected C++23 compiler versions.
+- Confirm that practical evidence is sufficient for the assessment requirements.
+- Verify that the module's scope remains consistent with `COURSE.md` and the programme's progression rules.
+
+This specification does not claim that its practical exercises have been implemented, executed or technically validated.
