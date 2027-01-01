@@ -1,29 +1,25 @@
 # Graduate Competencies
 
-## Observable professional behaviours
+## Purpose
 
-### 1. Purpose
+This document defines the observable professional behaviours associated with the outcomes in [Graduate Outcomes](graduate-outcomes.md).
 
-This document defines the observable behaviours associated with the professional outcomes in [Graduate Outcomes](graduate-outcomes.md).
+These competencies provide a reference for developing and evaluating professional capabilities. They do not introduce additional technical curriculum requirements.
 
-It provides a reference for developing and evaluating professional capabilities alongside the technical requirements of the Wireframe curriculum.
+## Professional Competencies
 
-These competencies describe professional practice. They do not introduce additional technical curriculum requirements.
-
-### 2. Professional competencies
-
-#### 2.1 Professional responsibility and ethics
+### 1. Professional Responsibility and Ethics
 
 A learner demonstrates this competency by:
 
 - Representing skills, experience and contributions honestly.
-- Respecting confidentiality and handling information responsibly.
-- Respecting intellectual property and software licensing.
-- Identifying potential security, privacy and ethical concerns.
-- Disclosing limitations, mistakes and relevant risks.
-- Seeking guidance when a responsibility exceeds their competence.
+- Respecting confidentiality, privacy and intellectual property.
+- Handling information responsibly.
+- Identifying and communicating relevant security, ethical and professional risks.
+- Acknowledging mistakes and disclosing limitations.
+- Seeking guidance when responsibilities exceed demonstrated competence.
 
-#### 2.2 Engineering communication
+### 2. Engineering Communication
 
 A learner demonstrates this competency by:
 
@@ -34,7 +30,7 @@ A learner demonstrates this competency by:
 - Responding constructively to questions and feedback.
 - Adapting communication to the audience and context.
 
-#### 2.3 Collaboration and teamwork
+### 3. Collaboration and Teamwork
 
 A learner demonstrates this competency by:
 
@@ -43,33 +39,35 @@ A learner demonstrates this competency by:
 - Providing useful and respectful feedback.
 - Considering feedback and making appropriate improvements.
 - Respecting shared working agreements.
-- Identifying individual contributions and acknowledging others' work.
+- Acknowledging others' contributions and identifying individual responsibilities.
 - Addressing disagreements professionally.
 
-#### 2.4 Problem analysis and decision-making
+### 4. Professional Judgement and Decision-Making
 
 A learner demonstrates this competency by:
 
-- Clarifying the problem before proposing a solution.
+- Clarifying objectives before proposing solutions.
 - Identifying relevant requirements, constraints and assumptions.
 - Asking questions when information is incomplete.
 - Comparing possible approaches and explaining trade-offs.
 - Recognising uncertainty and potential risks.
 - Revising decisions when new evidence becomes available.
+- Seeking additional expertise when necessary.
 
-#### 2.5 Professional practice and delivery
+### 5. Professional Practice and Delivery
 
 A learner demonstrates this competency by:
 
 - Understanding assigned responsibilities and expected outcomes.
-- Breaking assigned work into manageable activities.
+- Working within agreed scope and responsibilities.
+- Organising assigned work into manageable activities.
 - Communicating progress and changes to expectations.
 - Raising blockers before they compromise delivery.
-- Checking completed work against agreed requirements.
-- Recording outstanding issues and handover information.
+- Checking completed work against agreed expectations.
+- Recording outstanding issues and relevant handover information.
 - Following through on agreed responsibilities.
 
-#### 2.6 Continuous professional development
+### 6. Continuous Professional Development
 
 A learner demonstrates this competency by:
 
@@ -78,59 +76,25 @@ A learner demonstrates this competency by:
 - Applying new knowledge to practical situations.
 - Seeking and using feedback to improve.
 - Reflecting on mistakes and lessons learned.
-- Maintaining an ongoing record of relevant development.
+- Identifying relevant professional development opportunities.
+- Maintaining awareness of changes in engineering practices.
 
-#### 2.7 Career and industry readiness
+## Competency Development
 
-A learner demonstrates this competency by:
+Professional competencies develop through practice, feedback and experience. Learners may demonstrate different levels of capability across the competency areas.
 
-- Identifying professional roles relevant to demonstrated capabilities.
-- Comparing role requirements with their experience.
-- Presenting project contributions accurately.
-- Explaining professional interests and development goals.
-- Preparing relevant application and interview materials.
-- Recognising gaps that require further experience or training.
-- Communicating professionally with prospective employers and industry contacts.
+Evaluation should consider observable behaviour, individual contribution and the context in which the competency is demonstrated.
 
-### 3. Evidence of competency
+The [Assessment Framework](assessment-framework.md) defines how professional competencies are evaluated and how evidence is recorded.
 
-Professional competencies should be evaluated through observable behaviour and relevant evidence, rather than self-reported confidence or knowledge alone.
+## Scope and Authority
 
-Illustrative evidence may include:
-
-- Technical discussions and presentations.
-- Project documentation and decision records.
-- Peer reviews and responses to feedback.
-- Records of assigned responsibilities and contributions.
-- Problem analysis and decision explanations.
-- Reflections on completed work and lessons learned.
-- Professional applications and interview exercises.
-- Demonstrations of responsible conduct during project activities.
-
-Evidence should be relevant to the competency being evaluated and attributable to the individual.
-
-The examples above are not a mandatory checklist. Specific evidence requirements must be determined by the applicable assessment context.
-
-### 4. Development and assessment
-
-Professional competencies develop through practice and experience. Learners may demonstrate different levels of capability across the competency areas.
-
-Development and assessment should:
-
-- Use observable and relevant evidence.
-- Consider the context and complexity of the activity.
-- Distinguish demonstrated capability from assumed capability.
-- Identify strengths and areas for further development.
-- Provide clear, constructive feedback.
-
-This document defines competency expectations, not a formal scoring system or graduation threshold.
-
-Any formal assessment rubric, proficiency levels or graduation requirements must be separately developed, reviewed and approved.
-
-### 5. Scope and authority
-
-This document covers professional behaviours only.
+This document defines professional behaviours only.
 
 Technical competencies, project acceptance criteria, foundation progression and technical assessments remain governed by the approved Wireframe curriculum.
 
-The professional competency framework does not independently establish professional accreditation, statutory licensure, employment eligibility or commercial qualification.
+These competencies do not independently establish professional accreditation, statutory licensure, employment eligibility or commercial qualification.
+
+## Guiding Principle
+
+Professional competence should be demonstrated through observable conduct and responsible contribution, not assumed from technical knowledge or programme completion alone.
