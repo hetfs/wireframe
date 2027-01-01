@@ -2,22 +2,22 @@
 
 Wireframe is a single-author curriculum under active development. Corrections, technical reviews and verifiable improvements are welcome.
 
-## Before you start
+## Before You Start
 
 Read the documents relevant to your proposed contribution.
 
 | Document | Governs |
-| --- | --- |
+|---|---|
 | [Foundation Pathway](module-00/index.md) | Entry competencies, learning requirements and progression |
-| [Foundation assessment](module-00/assessment.md) | Assessment criteria, project acceptance tests and evidence requirements |
+| [Foundation Assessment](module-00/assessment.md) | Assessment criteria, project acceptance tests and evidence requirements |
 | [Curriculum](COURSE.md) | Core modules, dependencies, stage gates and assessment |
-| [Laboratory specification](LABORATORY.md) | Tools, versions, environments, safety and validation |
+| [Laboratory Specification](LABORATORY.md) | Tools, versions, environments, safety and technical validation |
 
 `README.md` provides an overview. It does not override the requirements defined in the documents above.
 
 The Foundation Pathway and its assessment specification govern foundation learning and entry requirements. The curriculum governs the core programme. The laboratory specification defines technical implementation and validation requirements but cannot override curriculum or assessment requirements.
 
-## Accepted contributions
+## Accepted Contributions
 
 - Factual corrections, updated references and broken-link corrections.
 - Fixes for incorrect or failing instructions, commands or exercises.
@@ -27,7 +27,7 @@ The Foundation Pathway and its assessment specification govern foundation learni
 
 Documentation changes are preferred while laboratory tooling remains unimplemented.
 
-## Not accepted
+## Not Accepted
 
 - Changes to modules, stages, dependencies or stage gates without a demonstrated error.
 - Weakened deliverables or assessment requirements.
@@ -46,7 +46,7 @@ Open an issue before proposing a larger change.
 Use these title prefixes:
 
 | Prefix | Use for |
-| --- | --- |
+|---|---|
 | `M00:` | Foundation Pathway |
 | `M01:` to `M17:` | Core modules |
 | `general:` | Cross-cutting concerns |
@@ -63,9 +63,11 @@ For environment problems, include:
 
 Remove passwords, tokens, private keys and other sensitive data before submitting reports.
 
-## Pull requests
+## Pull Requests
 
-Address one concern per pull request. Include:
+Address one concern per pull request.
+
+Include:
 
 - The problem and proposed correction.
 - Affected documents, modules or tools.
@@ -80,7 +82,7 @@ Do not introduce implementation files or claim that planned tooling, tests or ca
 
 Validation requirements depend on the type and scope of the contribution.
 
-### Current expectations
+### Documentation Changes
 
 For documentation changes:
 
@@ -89,16 +91,20 @@ For documentation changes:
 - Confirm that changes preserve approved curriculum and assessment decisions.
 - Report any checks that could not be completed.
 
-For code or tooling changes, follow the applicable requirements in the [laboratory specification](LABORATORY.md). Include relevant shell syntax checks, manifest checks, builds, success and failure tests, and capability checks when those facilities are implemented.
+### Code and Tooling Changes
 
-### Automated validation
+For code or tooling changes, follow the applicable requirements in the [laboratory specification](LABORATORY.md).
+
+Include relevant shell syntax checks, manifest checks, builds, success and failure tests, and capability checks when the corresponding facilities are implemented.
+
+### Automated Validation
 
 Automated documentation and repository validation is planned but deferred. Markdown lint, Vale, automated link validation and GitHub Actions are not current contribution acceptance requirements.
 
-Do not report planned checks as completed. Report each performed or attempted check with one of these statuses:
+Do not report planned checks as completed. Report each performed or attempted check using one of these statuses:
 
 | Status | Meaning |
-| --- | --- |
+|---|---|
 | **Passed** | The check ran and succeeded |
 | **Failed** | The check ran and identified a failure |
 | **Skipped** | The check was not run; give the reason |
