@@ -57,7 +57,7 @@ Do not describe CMake or Meson as build executors, or Ninja as a build-system ge
 
 ### Meson and Python runtime
 
-Meson 1.12.1 requires Python 3.10 or newer.
+Meson 1.12.1 requires Python 3.15 or newer.
 
 Wireframe will use the latest stable Python release supported by the laboratory environment and compatible with the selected Meson version.
 
