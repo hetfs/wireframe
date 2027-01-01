@@ -1,196 +1,155 @@
-
 # Product Development
 
-## Creating, delivering and sustaining software products
+## Purpose
 
-### 1. Purpose
+This document defines the commercial principles for creating, releasing and sustaining software products.
 
-This document defines how engineering capabilities can be applied to create, deliver and sustain software products that solve real problems.
+It focuses on turning validated customer problems into usable products that deliver measurable value.
 
-It establishes the commercial principles for product development without prescribing a technical architecture or implementation methodology.
+Product development covers the Products pathway in [Economic Outcomes](economic-outcomes.md). It does not prescribe technical architecture, duplicate customer validation or establish additional curriculum requirements.
 
-Product development is the operational counterpart to the Products pathway in [Economic Outcomes](economic-outcomes.md). It does not duplicate the demand evidence covered by [Customer Validation](customer-validation.md), the client engagement principles in [Service Delivery](service-delivery.md), or the organisational requirements in [Business Development](business-development.md).
+## Scope
 
-### 2. Scope and principles
+This document applies to software products offered to customers, users or organisations as commercial offerings.
 
-This document covers products developed for customers, users or organisations where the product is the primary commercial offering. It does not cover bespoke client delivery, which is governed by [Service Delivery](service-delivery.md), or internal tooling that is not offered commercially.
+It does not cover:
 
-Product development is governed by six principles:
+- Bespoke client projects governed by [Service Delivery](service-delivery.md).
+- Internal tools that are not offered as commercial products.
+- Business formation and organisational operations governed by [Business Development](business-development.md).
 
-- **Problem before technology:** Products address identifiable problems experienced by specific users or organisations.
-- **Smallest useful product:** The initial product demonstrates the proposed value without sacrificing reliability or safety.
-- **Usable outcome:** The product must be usable by its intended audience, not merely a working prototype.
-- **Evidence-guided improvement:** Product changes are prioritised by evidence, not by feature accumulation.
-- **Sustainability:** The product must generate sufficient value to justify its development and operating costs.
-- **Responsible practice:** Security, privacy, licensing and data protection obligations are addressed before release, not after.
+## Product Development Lifecycle
 
-### 3. Product development principles
+### 1. Define the product
 
-#### 3.1 Problem-driven development
+Establish the problem the product addresses and the value it intends to deliver.
 
-**Purpose:** Products should address identifiable problems experienced by specific users or organisations.
+Define:
 
-Product ideas should be evaluated against:
+- Intended users and customers.
+- The problem and its practical impact.
+- The primary value the product provides.
+- Existing alternatives.
+- Initial product scope and explicit exclusions.
+- Relevant operational, security and regulatory constraints.
 
-- The problem being addressed.
-- The intended users or customers.
-- The value of solving the problem.
-- Existing alternatives and competing solutions.
-- The willingness and ability of customers to pay.
+The opportunity should have supporting evidence from [Customer Validation](customer-validation.md). Where evidence is insufficient, limit investment to appropriate experiments rather than committing to full product development.
 
-Product development should not begin with technology alone. A technically interesting implementation without a validated problem is not a product opportunity.
+### 2. Establish the initial product
 
-The evidence required to establish a genuine problem is defined in [Customer Validation](customer-validation.md). Where evidence is not yet available, product development should not proceed beyond the smallest possible experiment.
+Build the smallest useful product that demonstrates the intended value.
 
-#### 3.2 Minimum viable product
-
-**Purpose:** Build the smallest useful product that can demonstrate the proposed value.
-
-An initial product should:
+The initial release should:
 
 - Address a clearly defined problem.
 - Deliver its primary user benefit.
 - Be usable by its intended audience.
-- Include appropriate security and reliability.
-- Provide a basis for collecting user feedback.
+- Meet appropriate security and reliability expectations.
+- Support the collection of relevant user feedback.
 
-An MVP is a focused product, not an excuse to release unreliable or unsafe software. The scope may be reduced; the standard of care should not be.
+A minimum viable product is a focused release, not an exemption from quality, security or user protection.
 
-#### 3.3 Product delivery
+### 3. Prepare for release
 
-**Purpose:** Prepare the product for actual use by its intended customers.
+Before making a product available to customers, establish the operational arrangements required for its intended use.
 
 Consider:
 
-- User experience and accessibility.
 - Deployment and availability.
-- Data protection and security.
-- Documentation and onboarding.
-- Support and maintenance.
-- Pricing and delivery arrangements.
+- Security and data protection.
+- User documentation and onboarding.
+- Monitoring and operational visibility.
+- Support and maintenance responsibilities.
+- Pricing and access arrangements.
+- Known limitations and dependencies.
 
-The product must provide a usable outcome, not merely a working prototype. Delivery includes the operational readiness required for customers to use the product without disproportionate support burden.
+The release should be appropriate for the risks and expectations associated with its intended users.
 
-#### 3.4 Product improvement
+### 4. Operate and improve
 
-**Purpose:** Use customer feedback, usage evidence and operational performance to guide product development.
+Use customer feedback and operational evidence to guide product improvements.
 
-Improvements should prioritise:
+Relevant evidence includes:
 
-- Unresolved customer problems.
-- Product reliability and security.
-- Usability and accessibility.
+- Product usage and adoption.
+- Customer feedback and support requests.
+- Reliability and availability.
 - Performance and scalability.
-- Maintenance costs.
-- Opportunities for additional value.
+- Security findings.
+- Operating and maintenance costs.
+- Customer retention and repeat usage.
 
-Avoid adding features without evidence that they improve the product. Feature accumulation without evidence is a common cause of maintenance burden without corresponding customer value.
+Prioritise changes according to demonstrated customer value, operational needs and available resources.
 
-### 4. Product commercial models
+Avoid adding features without evidence that they improve the product.
 
-A product may generate revenue through different commercial models.
+## Commercial Models
 
-| Model | Description | Appropriate when |
-|---|---|---|
-| Subscription | Recurring payment for continued access. | Customers derive ongoing value and the product requires ongoing operation or maintenance. |
-| Licensing | Payment for permission to use software under defined terms. | The product is deployed on customer infrastructure and does not require ongoing hosting. |
-| Usage-based | Payment based on consumption or activity. | Usage varies significantly between customers and correlates with the value delivered. |
-| Perpetual purchase | One-time payment for a defined software entitlement. | The product is stable, self-contained and does not require ongoing updates for continued use. |
-| Freemium | Basic functionality is available without payment, with paid upgrades or services. | The product can demonstrate value to a broad audience before purchase. |
-| Enterprise agreement | Commercial terms negotiated for organisational use. | Customers require custom terms, volume pricing or organisational deployment. |
+Products may use different revenue models depending on customer needs, delivery costs and the value provided.
 
-The appropriate model depends on customer needs, product value, operating costs and the target market. A model that does not align revenue with the cost of delivery tends to create unsustainable obligations.
+| Model | Description |
+|---|---|
+| Subscription | Recurring payment for continued access. |
+| Licensing | Payment for permission to use software under defined terms. |
+| Usage-based | Payment based on consumption or activity. |
+| Perpetual purchase | One-time payment for a defined software entitlement. |
+| Freemium | Basic functionality is available without payment, with paid features or services. |
+| Enterprise agreement | Negotiated commercial terms for organisational use. |
 
-### 5. Product sustainability
+The selected model should account for the cost of development, operation, maintenance and customer support.
 
-A commercially viable product must remain useful and sustainable after its initial release.
+Revenue should be evaluated alongside operating costs and cash flow. A product generating sales is not necessarily commercially sustainable.
+
+## Product Sustainability
+
+A product must remain useful and supportable after its initial release.
 
 Consider:
 
-- Hosting and infrastructure costs.
+- Infrastructure and hosting costs.
 - Development and maintenance capacity.
-- Customer acquisition and support costs.
 - Security updates and operational reliability.
+- Customer acquisition and support costs.
 - Revenue consistency and cash flow.
-- Legal, licensing and data protection obligations.
+- Licensing, data protection and other applicable obligations.
 
-Revenue alone does not establish product viability. The product must generate sufficient value to justify its development and operating costs. A product that consumes more cash than it generates, without a credible path to sustainability, is not viable regardless of user interest.
+Do not commit to operating or supporting a product beyond the available capacity and resources.
 
-### 6. Product development standards
+Business-level financial planning and organisational responsibilities are covered by [Business Development](business-development.md).
 
-Product development should demonstrate the following standards. The evidence column indicates what would make the standard observable.
+## Product Records
 
-| Standard | Meaning | Illustrative evidence |
-|---|---|---|
-| Problem validation | The problem is supported by customer evidence before significant investment. | Validation record using the [Customer Validation](customer-validation.md) evidence ladder. |
-| Defined scope | The initial product addresses a bounded problem. | Written product scope with explicit exclusions. |
-| Usable outcome | The product is usable by its intended audience. | Documentation, onboarding materials, user feedback. |
-| Security and privacy | Security and data protection obligations are addressed. | Security review, data handling policy, access controls. |
-| Evidence-guided improvement | Changes are prioritised by evidence. | Decision records linking changes to feedback or usage data. |
-| Sustainable operation | Revenue and costs are understood and managed. | Financial model and periodic cost review. |
+Maintain records proportionate to the product's complexity and risk.
 
-The evidence examples are illustrative. Specific evidence requirements should be defined by the product and its commercial model.
+Relevant records include:
 
-### 7. Common product risks
-
-The following risks recur across product development activities. They are listed to support planning rather than to imply that every product will encounter them.
-
-| Risk | Typical cause | Mitigation |
-|---|---|---|
-| Building before validating | Technology enthusiasm without customer evidence. | Complete problem validation before significant investment. |
-| Feature accumulation | Adding features without evidence of value. | Prioritise by evidence; remove features without demonstrated use. |
-| Unclear MVP scope | Attempting to deliver too much at first release. | Define the primary user benefit and exclude everything else from the MVP. |
-| Operational cost surprise | Underestimating hosting, support or maintenance costs. | Model ongoing costs before release; revisit after initial use. |
-| Security afterthought | Security and privacy deferred until after launch. | Address security and data protection during design, not after. |
-| Pricing mismatch | Price below the cost of ongoing delivery. | Review pricing against delivery cost; adjust before scaling. |
-| Support burden exceeding capacity | Product requires more support than the model can sustain. | Define support boundaries and self-service documentation before launch. |
-| Premature scaling | Investment in growth before product-market fit. | Growth decisions gated by validated demand and sustainable operating capacity. |
-
-### 8. Records and evidence
-
-Product development should produce a record that supports both operational accountability and subsequent commercial readiness assessment.
-
-A reasonable product record includes:
-
-- Problem definition and validation evidence.
-- Product scope and MVP definition.
+- Product problem and scope.
+- Customer validation evidence.
+- Initial release definition.
 - Commercial model and pricing rationale.
 - Security and data protection decisions.
-- Release documentation and deployment instructions.
+- Release and deployment documentation.
 - Customer feedback and usage evidence.
-- Financial model and periodic cost review.
+- Operational costs and sustainability reviews.
 
-This record supports assessment of the capabilities described in [Commercial Readiness](commercial-readiness.md) and the evidence standards described in [Economic Outcomes](economic-outcomes.md).
+These records support product decisions, operational accountability and the commercial readiness considerations defined in [Commercial Readiness](commercial-readiness.md).
 
-### 9. Relationship to other documents
+Where appropriate, completed product work may also contribute to an engineering portfolio under the [Portfolio Standard](../professional/portfolio-standard.md).
 
-- [Commercial Development](README.md): Commercial framework and pathway overview.
-- [Economic Outcomes](economic-outcomes.md): The four economic pathways, including Products.
-- [Customer Validation](customer-validation.md): Identification and validation of customer problems and demand.
-- [Service Delivery](service-delivery.md): Delivery of engineering services, which may support product implementation or integration.
-- [Business Development](business-development.md): Formation and development of engineering businesses.
-- [Commercial Readiness](commercial-readiness.md): Capabilities required to pursue and sustain commercial opportunities.
-- [Technical Specialisations](../specialisations/README.md): Technical domains supporting advanced engineering capabilities.
-- [Foundation Pathway](../../module-00/index.md): Foundation competencies and progression.
-- [Foundation Assessment](../../module-00/assessment.md): Foundation assessment criteria.
-- [Core Curriculum](../../COURSE.md): Technical programme requirements.
-- [Laboratory Specification](../../LABORATORY.md): Technical environments and verification.
+## Guiding Principle
 
-### 10. Scope limitations
+Build around validated problems, release usable products and improve them through evidence.
+
+A successful software product is measured by the value it delivers, its usefulness to customers, its reliability and its ability to remain sustainable.
+
+## Scope Limitations
 
 This document does not:
 
-- Prescribe a technical architecture, technology stack or implementation methodology.
-- Establish product design, usability or accessibility standards.
+- Prescribe a technical architecture or technology stack.
+- Establish additional technical curriculum or assessment requirements.
 - Provide legal, tax, accounting or regulatory advice.
-- Guarantee that following the principles produces a commercially viable product.
-- Guarantee income, adoption or customer satisfaction.
-- Replace the technical or professional frameworks.
+- Guarantee product adoption, income or commercial success.
+- Replace customer validation, service delivery or business development guidance.
 
-Product decisions with legal, regulatory or liability implications should be reviewed with appropriately qualified professional advice.
-
-### 11. Guiding principle
-
-Build products around validated problems, deliver meaningful value and improve them through evidence.
-
-A successful product is not defined by the amount of software developed. It is defined by its usefulness, adoption, reliability and commercial sustainability.
+Product decisions with significant legal, regulatory or liability implications should receive appropriate professional review.
