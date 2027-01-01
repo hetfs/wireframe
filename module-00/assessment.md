@@ -149,7 +149,9 @@ For each learner and assessment block, record:
 
 Keep learner time and assessor time separate. Record the actual time for each block rather than only the overall assessment duration.
 
-The timing is validated when every learner's competencies can be decided as Competent or Not Yet Competent within the allocation. An Insufficient Evidence outcome does not establish successful completion of the pilot.
+The timing is validated when every learner's competencies can be decided reliably within the approved allocation. Each competency must receive a decision of Competent or Not Yet Competent, supported by sufficient evidence.
+
+An Insufficient Evidence outcome is a valid assessment decision but does not establish competency or demonstrate successful timing validation.
 
 If the allocation does not provide enough time to make reliable decisions, revise the timing or assessment tasks and pilot again. Do not lower, remove or weaken competency pass conditions to fit the allocation.
 
