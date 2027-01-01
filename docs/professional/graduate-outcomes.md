@@ -1,85 +1,79 @@
 # Graduate Outcomes
 
-## Professional capabilities and development
+## Purpose
 
-### 1. Purpose
+This document defines the professional capabilities Wireframe learners are expected to develop alongside the technical capabilities established by the approved curriculum.
 
-This document defines the professional outcomes Wireframe learners are expected to develop alongside the technical capabilities established by the approved curriculum.
+These outcomes describe how graduates should exercise professional responsibility, communicate, collaborate, make decisions and continue developing within engineering environments.
 
-These outcomes describe how graduates should apply their knowledge, work with others, take responsibility for their work and prepare for professional engineering environments.
+They complement technical programme completion without introducing additional technical requirements.
 
-They do not replace or extend the technical programme's completion requirements.
+## Professional Outcomes
 
-### 2. Professional outcomes
+### 1. Professional Responsibility and Ethics
 
-#### 2.1 Professional responsibility and ethics
+Graduates should act with integrity and understand the responsibilities associated with engineering work.
 
-Graduates should understand their responsibilities when developing and delivering engineering solutions.
+They should respect confidentiality, privacy, security, intellectual property and licensing obligations. They should communicate limitations honestly, acknowledge their mistakes and recognise when responsibilities exceed their demonstrated competence.
 
-They should demonstrate integrity, respect confidentiality, consider security and privacy, respect intellectual property and licensing requirements, communicate limitations honestly and recognise when a task exceeds their competence.
-
-#### 2.2 Engineering communication
+### 2. Engineering Communication
 
 Graduates should communicate technical information clearly and appropriately to different audiences.
 
-This includes explaining decisions and trade-offs, documenting work, presenting findings, reporting defects and risks, responding constructively to feedback and distinguishing verified results from assumptions.
+They should explain decisions and trade-offs, document relevant work, present findings accurately, report risks and respond constructively to questions and feedback.
 
-#### 2.3 Collaboration and teamwork
+### 3. Collaboration and Teamwork
 
-Graduates should be prepared to contribute effectively within engineering teams.
+Graduates should contribute responsibly within collaborative engineering environments.
 
-This includes respecting shared responsibilities, participating in technical discussions, reviewing and responding to feedback, following agreed working practices, resolving disagreements constructively and making individual contributions clear.
+They should respect shared responsibilities, participate constructively in technical discussions, consider different perspectives, respond to feedback and acknowledge the contributions of others.
 
-#### 2.4 Problem analysis and decision-making
+### 4. Professional Judgement and Decision-Making
 
-Graduates should approach professional problems systematically rather than selecting solutions prematurely.
+Graduates should approach engineering responsibilities with sound judgement.
 
-They should clarify objectives, identify constraints and assumptions, evaluate alternatives, consider risks and consequences, justify decisions and recognise when further information or expertise is required.
+They should clarify objectives, recognise constraints and assumptions, evaluate alternatives, consider risks and consequences, justify decisions and seek guidance when uncertainty or responsibility exceeds their experience.
 
-#### 2.5 Professional practice and delivery
+### 5. Professional Practice and Delivery
 
-Graduates should understand the practices required to contribute responsibly to engineering work.
+Graduates should understand how to contribute reliably within defined professional responsibilities.
 
-This includes understanding requirements, agreeing on responsibilities and scope, managing assigned work, communicating progress, verifying completed work against expectations and documenting outstanding issues.
+They should work within agreed scope, manage assigned responsibilities, communicate progress and blockers, verify completed work against expectations and provide appropriate handover information.
 
-#### 2.6 Continuous professional development
+### 6. Continuous Professional Development
 
 Graduates should take responsibility for maintaining and improving their professional capabilities.
 
-They should identify development needs, seek reliable learning resources, evaluate unfamiliar information, learn from experience and feedback, and adapt as engineering practices and industry requirements change.
+They should identify development needs, seek reliable learning resources, evaluate unfamiliar information, learn from experience and feedback, and adapt to changes in engineering practices and professional expectations.
 
-#### 2.7 Career and industry readiness
+## Relationship to Technical Completion
 
-Graduates should be prepared to communicate their capabilities and pursue opportunities appropriate to their demonstrated experience.
-
-This includes understanding relevant professional roles, presenting credible evidence of their work, explaining individual contributions, recognising gaps against role requirements and approaching professional opportunities with realistic expectations.
-
-### 3. Relationship to technical completion
-
-Professional outcomes complement, but do not replace, technical programme requirements.
+Professional outcomes complement technical programme requirements.
 
 The approved Wireframe curriculum and its assessment documents remain authoritative for technical competencies, projects, progression and programme completion.
 
-Professional outcomes should be developed and evaluated separately. Technical programme completion alone should not be treated as proof that a graduate has demonstrated every professional outcome.
+Technical programme completion alone does not establish that a graduate has demonstrated every professional outcome.
 
-### 4. Evidence and further development
+## Evidence and Assessment
 
-Professional outcomes should be supported by relevant evidence from learning activities, project work, collaboration and other appropriate professional experiences.
+Professional outcomes should be demonstrated through relevant activities and attributable evidence.
 
-Examples of evidence may include project contributions, technical discussions, presentations, decision records, peer feedback and professional development activities.
+The specific behaviours used to demonstrate each outcome are defined in [Graduate Competencies](graduate-competencies.md).
 
-These examples are illustrative. The evidence required for a particular assessment should be defined by the applicable assessment criteria.
+Evidence requirements and evaluation methods are governed by the [Assessment Framework](assessment-framework.md).
 
-Detailed observable behaviours associated with each outcome are defined in [Graduate Competencies](graduate-competencies.md).
+Professional readiness decisions are governed separately by the [Professional Readiness](professional-readiness.md) framework.
 
-### 5. Scope limitations
+## Scope and Limitations
 
-This document:
+This document does not:
 
-- Does not introduce additional technical curriculum requirements.
-- Does not establish technical programme assessment criteria.
-- Does not define a formal professional certification.
-- Does not guarantee employment or professional eligibility.
-- Does not establish assessment thresholds or graduation classifications.
+- Introduce additional technical curriculum requirements.
+- Redefine technical programme assessment or completion criteria.
+- Establish professional certification or statutory accreditation.
+- Guarantee employment or eligibility for a particular role.
+- Establish numerical assessment thresholds or graduation classifications.
 
-Any formal professional assessment framework must be separately developed, reviewed and approved.
+## Guiding Principle
+
+Wireframe graduates should be able to apply their engineering capabilities responsibly, communicate effectively, work constructively with others, exercise sound professional judgement and continue developing throughout their careers.
