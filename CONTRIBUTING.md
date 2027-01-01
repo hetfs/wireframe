@@ -1,6 +1,6 @@
 # Wireframe Laboratory Specification
 
-Defines the tools, environments, safety rules and validation requirements for Wireframe laboratories.
+Defines the tools, environments, safety rules and validation requirements for Wireframe.
 
 **Status:** Design specification; scripts and environments are not implemented.
 
@@ -23,12 +23,13 @@ A documented tool, script or capability is not considered implemented or validat
 
 Exact tool versions are defined in [`tooling/versions.env`](tooling/versions.env).
 
-- Use stable upstream releases pinned to exact versions.
+- Use the latest stable upstream release for each tool when establishing or updating the laboratory baseline.
+- Pin every selected tool to an exact version, including its patch version where applicable.
 - Do not use nightly, development, preview or release-candidate builds, unstable features or `RUSTC_BOOTSTRAP`.
 - Do not use floating versions, version ranges or unpinned branches.
 - Verify downloads with upstream checksums or signatures.
 - Laboratory startup must never install or upgrade tools.
-- A newer upstream release makes the corresponding pin subject to review. Update and retest affected exercises before adopting it.
+- A newer stable upstream release makes the corresponding pin subject to review. Update and retest affected exercises before adopting it.
 - If a release fails an exercise, record the incompatibility and mark the affected capability unsupported. Do not silently downgrade.
 - Record the exact versions used for every validated build and test.
 - Distinguish a version check from a successful build or capability test.
@@ -46,7 +47,7 @@ The following tools have distinct responsibilities. Their roles must remain clea
 | CMake | `CMAKE_VERSION` | Primary build-system generator |
 | Meson | `MESON_VERSION` | Alternative build-system generator |
 | Ninja | `NINJA_VERSION` | Primary executor for generated CMake and Meson build files |
-| Python | Not yet pinned | Runtime dependency for Meson |
+| Python | `PYTHON_VERSION` | Runtime dependency for Meson |
 | LLDB | `LLDB_VERSION` | Standard debugger |
 | GDB | `GDB_VERSION` | Accepted debugger alternative |
 
@@ -54,17 +55,24 @@ CMake and Meson describe and generate build instructions. Ninja executes generat
 
 Do not describe CMake or Meson as build executors, or Ninja as a build-system generator.
 
-#### Meson and Python runtime
+### Meson and Python runtime
 
 Meson 1.12.1 requires Python 3.10 or newer.
 
+Wireframe will use the latest stable Python release supported by the laboratory environment and compatible with the selected Meson version.
+
+The following requirements apply:
+
+- Select the latest stable upstream Python release when establishing or updating the laboratory baseline.
+- Record its exact version in `PYTHON_VERSION` in `tooling/versions.env`.
+- Do not use Python prereleases or development builds.
+- Review and validate a newer stable Python release before updating the baseline.
 - The Python runtime is a laboratory tooling dependency, not a Wireframe curriculum programming language.
 - Python is not an additional learner programming requirement.
 - The runtime must be available before Meson is invoked.
-- The Meson version and Python runtime must be checked independently.
-- The selected Python runtime must be recorded in the laboratory baseline.
-- Pin the Python runtime to an exact version when the supported laboratory image is established.
-- Do not silently substitute an incompatible Python runtime.
+- Check the Python and Meson versions independently.
+- Verify that the selected Python release works with the pinned Meson version.
+- Do not silently substitute an older or incompatible Python runtime.
 - Ninja 1.13.2 is the selected Meson backend executor.
 
 Meson installation and runtime requirements: [Meson 1.12.1 documentation](https://github.com/mesonbuild/meson/blob/1.12.1/docs/markdown/Getting-meson.md).
@@ -95,6 +103,7 @@ Set `BASELINE_STATUS=TESTED` only when all applicable baseline checks have been 
 
 - [ ] Tool downloads and integrity checks are verified.
 - [ ] Manifest entries parse and match the installed tool versions.
+- [ ] Python is the latest stable release selected for the validated laboratory baseline.
 - [ ] The Python runtime satisfies the Meson minimum version.
 - [ ] Meson runs successfully with the selected Python runtime.
 - [ ] Ninja executes generated Meson build files.
