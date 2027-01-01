@@ -182,7 +182,7 @@ Learners study:
 - The relationship between object lifetime and resource lifetime.
 - Standard-library resource-management facilities.
 - Rule of Zero.
-- Basic exception safety.
+- Exception safety.
 
 The emphasis is on using existing standard-library abstractions and designing types that manage their resources correctly.
 
@@ -235,6 +235,7 @@ Learners must understand that:
 - `std::weak_ptr` observes an object without extending its lifetime.
 - `std::weak_ptr` can break ownership cycles.
 - `weak_ptr::lock()` obtains temporary shared ownership when the observed object is still alive.
+- A failed `weak_ptr::lock()` returns an empty `std::shared_ptr`.
 
 Concurrency and thread-safety guarantees are outside this module.
 
@@ -268,16 +269,23 @@ They should also study the relevant invalidation rules for the container operati
 
 ### 5.8 Exception Safety
 
-Learners study:
+Learners study the three principal exception-safety guarantees:
 
-- Basic exception-safety guarantee.
-- Strong exception-safety guarantee.
-- No-throw guarantee.
+- **Basic guarantee:** If an operation fails, affected objects remain valid, their invariants are preserved and resources are not leaked. Their observable state may have changed.
+- **Strong guarantee:** If an operation fails, it has no observable effect on the relevant program state. The operation either succeeds or leaves the state unchanged.
+- **No-throw guarantee:** An operation does not allow exceptions to propagate to its caller.
+
+Learners also study:
+
 - Resource cleanup during exception propagation.
 - RAII and exception safety.
 - Object invariants after failed operations.
+- The relationship between ownership and exception-safe interfaces.
+- The use of standard-library facilities to reduce resource-management risks.
 
-Practical exercises must include a controlled failure and verify that resource ownership and object invariants remain valid.
+Practical exercises must include controlled failures and verify the applicable exception-safety guarantees.
+
+The evidence must distinguish resource cleanup from preservation of observable state. Successful cleanup alone does not establish the strong exception-safety guarantee.
 
 The purpose is to establish reliable resource management, not to build a general-purpose exception-handling framework.
 
@@ -346,7 +354,8 @@ Tasks:
 - Replace manual ownership with `std::unique_ptr` where appropriate.
 - Demonstrate ownership transfer.
 - Apply the Rule of Zero where standard-library facilities can manage resources.
-- Introduce a controlled failure and verify cleanup.
+- Introduce a controlled failure and verify resource cleanup.
+- Demonstrate the basic exception-safety guarantee by verifying that affected objects remain valid, their invariants are preserved and resources are not leaked.
 
 Evidence:
 
@@ -385,23 +394,27 @@ Tasks:
 
 - Design a small resource catalogue using standard-library containers.
 - Use `std::unique_ptr` as the default ownership mechanism.
-- Introduce `std::shared_ptr` only where shared ownership is justified.
-- Draw an ownership graph for the shared-ownership design.
-- Explain why exclusive ownership is insufficient for that design.
+- Introduce a shared-ownership scenario in which two independently managed components require the same resource to remain alive.
+- Explain why exclusive ownership alone is insufficient for the shared-ownership scenario.
+- Use `std::shared_ptr` to implement the justified shared-ownership relationship.
+- Draw an ownership graph showing the resource and its shared owners.
 - Use `std::weak_ptr` to observe shared objects without extending their lifetime.
-- Demonstrate how `weak_ptr::lock()` behaves when the object is alive and after its lifetime ends.
+- Demonstrate how `weak_ptr::lock()` behaves while the object is alive and after its lifetime ends.
+- Explain how non-owning observation avoids introducing another ownership relationship.
 - Use `std::span` or `std::string_view` for non-owning access.
 - Demonstrate controlled `std::vector` reallocation and explain invalidation.
-- Include a controlled failure and verify resource ownership and object invariants.
+- Include a controlled failure that demonstrates the strong exception-safety guarantee by verifying that the relevant observable state remains unchanged.
 
 Evidence:
 
 - Complete source code.
 - Ownership graph.
 - Explanation of exclusive and shared ownership decisions.
+- Evidence that both independently managed components can access the shared resource while it remains alive.
+- Evidence of `weak_ptr::lock()` behaviour before and after resource destruction.
 - Non-owning view lifetime analysis.
 - Container invalidation explanation.
-- Exception-safety verification.
+- Exception-safety verification showing that a failed operation leaves the relevant observable state unchanged.
 - Build and execution instructions.
 
 The resource catalogue must remain a small teaching project. It must not become a general-purpose memory-management framework.
@@ -470,6 +483,7 @@ M02 is complete when the learner can demonstrate the following competencies.
 - Explain the basic, strong and no-throw guarantees.
 - Demonstrate resource cleanup during a controlled failure.
 - Verify that object invariants remain valid.
+- Demonstrate that a failed operation preserves the relevant observable state when claiming the strong guarantee.
 
 ### Submission Quality
 
