@@ -1,68 +1,66 @@
 # Customer Validation
 
-## Evaluating engineering opportunities against real customer needs
-
-### 1. Purpose
+## Purpose
 
 This document defines how engineering opportunities are evaluated against real customer needs before significant development or commercial investment.
 
-The objective is to reduce the risk of building products or services that lack sufficient demand.
+The objective is to reduce the risk of building products or services without sufficient demand.
 
-Customer validation is the evidence-gathering counterpart to the economic pathways in [Economic Outcomes](economic-outcomes.md). It does not duplicate the delivery requirements of [Service Delivery](service-delivery.md) or [Product Development](product-development.md), nor the organisational requirements of [Business Development](business-development.md).
+Customer validation supports the economic pathways defined in [Economic Outcomes](economic-outcomes.md). It does not replace the delivery requirements of [Service Delivery](service-delivery.md), [Product Development](product-development.md) or the organisational guidance in [Business Development](business-development.md).
 
-### 2. Scope and principles
+## Scope and Principles
 
-This document covers the identification and evaluation of customer problems and demand before commitment of significant engineering effort or commercial investment.
+This document covers the identification and evaluation of customer problems and demand before significant engineering or commercial commitments.
 
-It applies to prospective products, services, businesses and standalone engagements. It does not apply to work already committed under an agreed contract, where change control under [Service Delivery](service-delivery.md) governs instead.
+It applies to prospective products, services, businesses and standalone engagements. Work already committed under an agreed contract is governed by the change-control requirements in [Service Delivery](service-delivery.md).
 
-Customer validation is governed by six principles:
+Customer validation follows six principles:
 
-- **Problem before solution:** Validate the problem before committing to a technical approach.
-- **Evidence over opinion:** Distinguish observed behaviour and commitments from stated preference.
-- **Specific customers:** Define the customer segment rather than treating a broad market as a single group.
-- **Explicit assumptions:** State what is being tested before testing it.
+- **Problem before solution:** Understand the problem before selecting a technical approach.
+- **Evidence over opinion:** Distinguish observed behaviour and commitments from stated preferences.
+- **Specific customers:** Define the customer segment and relevant decision-makers.
+- **Explicit assumptions:** State what is being tested before conducting a test.
 - **Reproducible findings:** Record how evidence was gathered and its limitations.
-- **Decisions, not conclusions:** Validation exists to support a decision, including a decision to stop.
+- **Decisions, not conclusions:** Use evidence to decide whether to proceed, refine, retest or stop.
 
-### 3. Validation evidence ladder
+## Validation Evidence
 
-Not all customer signals carry the same weight. The following ladder orders evidence from weakest to strongest. Higher levels generally justify greater investment.
+Customer signals vary in strength. The following ladder provides an indicative progression from initial interest to demonstrated commercial demand.
 
 | Level | Evidence | What it indicates | Limitation |
 |---|---|---|---|
-| 1 | Expressed interest or positive feedback | A problem may resonate. | Costless to give; does not indicate willingness to pay. |
-| 2 | Repeated independent reports of the same problem | The problem is real and recurring. | Does not establish that a solution is purchasable. |
-| 3 | Evidence of current spending on alternatives | A budget exists for this problem category. | The alternative may be adequate or switching costs may be prohibitive. |
-| 4 | Participation in a pilot or trial | Practical interest beyond conversation. | Participation may be exploratory rather than purchasing intent. |
-| 5 | Paid trial or purchase | Willingness to pay demonstrated. | Small samples may not generalise; single purchases may not repeat. |
-| 6 | Repeat purchase or contract renewal | Sustained value demonstrated. | Not available before significant investment is already made. |
+| 1 | Expressed interest or positive feedback | The problem may resonate. | Does not demonstrate willingness to pay. |
+| 2 | Repeated independent reports of the same problem | The problem may be recurring. | Does not establish purchasing demand. |
+| 3 | Existing spending on alternatives | A budget exists for the problem category. | Switching costs or existing solutions may limit demand. |
+| 4 | Participation in a pilot or trial | Interest extends beyond conversation. | Participation does not guarantee purchasing intent. |
+| 5 | Paid trial or purchase | Willingness to pay is demonstrated. | A small sample may not establish repeat demand. |
+| 6 | Repeat purchase or contract renewal | Sustained customer value is demonstrated. | Usually requires an established offering. |
 
-Evidence at levels 1 and 2 supports further investigation. Levels 3 and 4 support limited investment. Levels 5 and 6 support larger commitments.
+Levels 1 and 2 support further investigation. Levels 3 and 4 can justify limited investment. Levels 5 and 6 provide stronger evidence for larger commitments.
 
-The table is indicative. The appropriate evidence level depends on the size and reversibility of the investment under consideration.
+The appropriate evidence level depends on the scale, cost and reversibility of the proposed investment.
 
-### 4. Validation process
+## Validation Process
 
-#### 4.1 Identify the customer
+### 1. Identify the Customer
 
-**Purpose:** Define the people or organisations that experience the problem.
+Define the people or organisations that experience the problem.
 
 Establish:
 
 - Target customer segment.
-- Relevant users and decision-makers, where these differ.
-- Their operating environment.
+- Relevant users and purchasing decision-makers.
+- Operating environment.
 - Existing solutions and alternatives.
-- The context in which the problem occurs.
+- Context in which the problem occurs.
 
-Avoid treating a broad market as a single customer group. Where users and decision-makers differ, both should be identified, because adoption can depend on one while purchasing depends on the other.
+Where users and purchasing decision-makers differ, identify both. Adoption and purchasing decisions may depend on different people.
 
-**Output:** A written customer definition identifying the segment and the relevant roles.
+**Output:** A customer definition identifying the target segment and relevant roles.
 
-#### 4.2 Understand the problem
+### 2. Understand the Problem
 
-**Purpose:** Investigate the customer’s actual needs rather than assuming a technical solution is required.
+Investigate the customer's actual needs rather than assuming a technical solution is required.
 
 Determine:
 
@@ -72,32 +70,32 @@ Determine:
 - How customers currently address it.
 - What remains unresolved.
 
-Use customer interviews, observation, industry research and available operational evidence.
+Use interviews, observation, industry research and available operational evidence.
 
-Interviews should focus on what customers currently do and why, rather than on whether they would use a proposed feature. Questions about future intended behaviour tend to produce optimistic answers that do not predict actual adoption.
+Focus interviews on current behaviour, previous decisions and existing spending. Avoid relying on hypothetical questions about whether customers would use a proposed feature.
 
-**Output:** A documented problem statement with supporting evidence.
+**Output:** A documented problem statement supported by evidence.
 
-#### 4.3 Evaluate demand
+### 3. Evaluate Demand
 
-**Purpose:** Determine whether customers have a sufficient reason to adopt or purchase a proposed solution.
+Determine whether customers have a sufficient reason to adopt or purchase a proposed solution.
 
-Look for evidence using the ladder in Section 3, including:
+Look for evidence such as:
 
-- Repeated independent reports of the same problem.
+- Repeated reports of the same problem.
 - Existing spending on alternative solutions.
 - Requests for a better solution.
-- Willingness to participate in a pilot.
+- Participation in a pilot.
 - Commitment to a paid trial or purchase.
-- Evidence of an identifiable budget or purchasing process.
+- An identifiable budget or purchasing process.
 
-Positive feedback alone is not proof of commercial demand. A customer who describes a problem as important but has not changed behaviour or spent money to address it is not yet evidence of demand.
+Positive feedback alone does not demonstrate commercial demand. Evidence of actual behaviour and purchasing commitment carries greater weight.
 
-**Output:** A documented assessment of demand with the evidence level identified.
+**Output:** A demand assessment identifying the evidence level and remaining uncertainties.
 
-#### 4.4 Test the proposed solution
+### 4. Test the Proposed Solution
 
-**Purpose:** Test the smallest practical representation of the proposed value.
+Test the smallest practical representation of the proposed value.
 
 Depending on the opportunity, this may involve:
 
@@ -108,116 +106,78 @@ Depending on the opportunity, this may involve:
 - A proof of concept.
 - A small paid engagement.
 
-Define what the test should establish before conducting it. A test without a stated hypothesis cannot distinguish a successful result from an ambiguous one.
+Define the hypothesis, success criteria and failure criteria before conducting the test. This makes it possible to evaluate results against the original assumptions.
 
-**Output:** A documented test design with success and failure criteria stated in advance.
+**Output:** A documented test design and its evaluation criteria.
 
-#### 4.5 Evaluate the evidence
+### 5. Evaluate the Evidence
 
-**Purpose:** Compare observed results with the original assumptions.
+Compare observed results with the original assumptions.
 
 Consider:
 
-- Customer interest and engagement.
 - Problem severity and frequency.
-- Adoption barriers.
+- Customer engagement and adoption.
 - Willingness to pay.
+- Existing alternatives and switching barriers.
 - Delivery feasibility.
-- Competitive alternatives.
 - Commercial and operational risks.
 
-Record evidence separately from assumptions and opinions. Where evidence is mixed, the specific limitations should be recorded rather than averaged into an overall impression.
+Separate observed evidence from assumptions and opinions. Record conflicting findings and limitations rather than presenting uncertain results as established conclusions.
 
-**Output:** A written evidence summary identifying what is supported, what is not, and what remains uncertain.
+**Output:** An evidence summary identifying supported assumptions, unsupported assumptions and outstanding uncertainties.
 
-#### 4.6 Make a decision
+### 6. Make a Decision
 
-**Purpose:** Use the evidence to determine the next action.
+Use the evidence to determine the next action.
 
-| Decision | Meaning | Typical next step |
+| Decision | Meaning | Next step |
 |---|---|---|
-| Proceed | Evidence supports investing in the proposed opportunity. | Commit to the next stage of investment. |
-| Refine | The problem or solution requires further investigation or adjustment. | Revise the hypothesis and repeat relevant steps. |
-| Retest | Evidence is insufficient to make a reliable decision. | Design a stronger test before committing further. |
-| Stop | The opportunity does not justify further investment under current conditions. | Record the finding and redirect effort. |
+| Proceed | Evidence supports further investment. | Commit to the next stage. |
+| Refine | The problem or proposed solution needs adjustment. | Revise the assumptions and approach. |
+| Retest | Evidence is insufficient for a reliable decision. | Design a stronger test. |
+| Stop | The opportunity does not justify further investment under current conditions. | Record the findings and redirect effort. |
 
-A decision to stop or change direction is a valid outcome of customer validation. Recording why a direction was stopped is as valuable as recording why one proceeded, because it prevents the same opportunity being re-explored without new evidence.
+A decision to stop or change direction is a valid validation outcome. Record the rationale so the same opportunity is not reconsidered without new evidence.
 
-**Output:** A recorded decision with rationale and the evidence on which it is based.
+**Output:** A decision record with its rationale and supporting evidence.
 
-### 5. Validation standards
+## Validation Records
 
-Every validation activity should demonstrate the following standards. The evidence column indicates what would make the standard observable.
+Maintain records proportionate to the scale and risk of the opportunity.
 
-| Standard | Meaning | Illustrative evidence |
-|---|---|---|
-| Assumptions tested | The hypothesis being tested is explicit. | Written hypothesis and success criteria before the test. |
-| Defined customer group | The segment and roles are identified. | Written customer definition. |
-| Relevant evidence | Evidence relates to the stated problem and customer group. | Interview notes, observational records, usage data. |
-| Interest vs commitment | Customer interest is distinguished from purchasing commitment. | Evidence-level classification using Section 3. |
-| Recorded findings | Results and limitations are documented. | Evidence summary with stated limitations. |
-| Clear decision | A decision is established based on the results. | Decision record with rationale and next action. |
+A validation record should contain:
 
-The evidence examples are illustrative. Specific evidence requirements should be defined by the opportunity being assessed.
-
-### 6. Common validation risks
-
-The following risks recur across customer validation activities. They are listed to support planning rather than to imply that every validation will encounter them.
-
-| Risk | Typical cause | Mitigation |
-|---|---|---|
-| Confirmation bias | Testing designed to support a preferred solution. | State success and failure criteria in advance; record disconfirming evidence. |
-| Leading questions | Interviewing in a way that invites positive answers. | Ask about current behaviour and past spending rather than future intent. |
-| Non-representative sample | Seeking evidence from people most likely to be enthusiastic. | Sample across the defined segment; record who was and was not consulted. |
-| Conflating interest with demand | Treating positive feedback as purchasing intent. | Classify evidence using the Section 3 ladder. |
-| Premature prototype investment | Building before the problem is understood. | Complete problem discovery before significant implementation. |
-| Vanity metrics | Measuring activity instead of evidence of demand. | Define metrics in terms of commitment and purchasing behaviour. |
-| Analysis without decision | Gathering evidence indefinitely. | Record a decision at the conclusion of each validation cycle. |
-| False generalisation | Treating a small sample as representative of a broader market. | Record sample size and limitations; validate further before scaling. |
-
-### 7. Records and evidence
-
-Customer validation should produce a record that supports the decision made and the subsequent commercial assessment.
-
-A reasonable validation record includes:
-
-- Customer definition and segment.
-- Problem statement with supporting evidence.
-- Demand assessment with evidence level.
-- Test design with success and failure criteria.
-- Evidence summary with limitations.
-- Decision record with rationale.
+- Customer definition and target segment.
+- Problem statement and supporting evidence.
+- Demand assessment and evidence level.
+- Test design and evaluation criteria.
+- Findings and evidence limitations.
+- Decision, rationale and next action.
 - Outstanding uncertainties.
 
-This record supports assessment of the capabilities described in [Commercial Readiness](commercial-readiness.md) and the evidence standards described in [Economic Outcomes](economic-outcomes.md).
+These records support informed commercial decisions and provide a basis for subsequent product, service or business planning.
 
-### 8. Relationship to other documents
+## Relationship to Other Documents
 
-- [Commercial Development](README.md): Commercial framework and pathway overview.
-- [Economic Outcomes](economic-outcomes.md): The four economic pathways and their intended outcomes.
-- [Service Delivery](service-delivery.md): Delivery of engineering services once a client engagement is agreed.
-- [Product Development](product-development.md): Development and delivery of software products once demand is validated.
-- [Business Development](business-development.md): Formation and development of engineering businesses.
-- [Commercial Readiness](commercial-readiness.md): Capabilities required to pursue and sustain commercial opportunities.
-- [Foundation Pathway](../../module-00/index.md): Foundation competencies and progression.
-- [Foundation Assessment](../../module-00/assessment.md): Foundation assessment criteria.
-- [Core Curriculum](../../COURSE.md): Technical programme requirements.
-- [Laboratory Specification](../../LABORATORY.md): Technical environments and verification.
+- [Commercial Development](README.md): Framework scope and economic pathways.
+- [Economic Outcomes](economic-outcomes.md): Employment, services, products and business pathways.
+- [Service Delivery](service-delivery.md): Delivery of agreed engineering engagements.
+- [Product Development](product-development.md): Development and delivery of software products.
+- [Business Development](business-development.md): Formation and operation of engineering businesses.
 
-### 9. Scope limitations
+## Scope Limitations
 
 This document does not:
 
-- Provide market research methodology or statistical sampling guidance.
-- Establish product requirement specifications or technical acceptance criteria.
-- Guarantee that following the process produces a viable opportunity.
-- Guarantee income, commercial success or customer adoption.
-- Replace the delivery, product or business documents referenced above.
+- Prescribe market research or statistical sampling methods.
+- Define product requirements or technical acceptance criteria.
+- Guarantee that an opportunity will be commercially viable.
+- Guarantee income, customer adoption or business success.
+- Replace professional legal, financial or regulatory advice.
 
-Validation with significant commercial, legal or regulatory implications should be reviewed with appropriately qualified professional advice.
-
-### 10. Guiding principle
+## Guiding Principle
 
 Validate the problem before committing to the solution.
 
-Engineering effort should be directed towards problems that matter to customers and opportunities supported by credible evidence.
+Engineering effort should address problems that matter to customers and opportunities supported by credible evidence.
