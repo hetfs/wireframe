@@ -6,21 +6,21 @@ This document defines the professional capabilities Wireframe learners are expec
 
 These outcomes describe how graduates should exercise professional responsibility, communicate, collaborate, make decisions and continue developing within engineering environments.
 
-They complement technical programme completion without introducing additional technical requirements.
+They complement the technical curriculum without introducing additional technical requirements.
 
 ## Professional Outcomes
 
 ### 1. Professional Responsibility and Ethics
 
-Graduates should act with integrity and understand the responsibilities associated with engineering work.
+Graduates should act with integrity and understand their responsibilities as engineering practitioners.
 
-They should respect confidentiality, privacy, security, intellectual property and licensing obligations. They should communicate limitations honestly, acknowledge their mistakes and recognise when responsibilities exceed their demonstrated competence.
+They should respect confidentiality, privacy, security, intellectual property and licensing obligations. They should communicate limitations honestly, acknowledge mistakes and recognise when responsibilities exceed their demonstrated competence.
 
 ### 2. Engineering Communication
 
 Graduates should communicate technical information clearly and appropriately to different audiences.
 
-They should explain decisions and trade-offs, document relevant work, present findings accurately, report risks and respond constructively to questions and feedback.
+They should explain decisions and trade-offs, document relevant work, present findings accurately, communicate risks and respond constructively to questions and feedback.
 
 ### 3. Collaboration and Teamwork
 
@@ -36,7 +36,7 @@ They should clarify objectives, recognise constraints and assumptions, evaluate 
 
 ### 5. Professional Practice and Delivery
 
-Graduates should understand how to contribute reliably within defined professional responsibilities.
+Graduates should contribute reliably within defined professional responsibilities.
 
 They should work within agreed scope, manage assigned responsibilities, communicate progress and blockers, verify completed work against expectations and provide appropriate handover information.
 
@@ -48,21 +48,18 @@ They should identify development needs, seek reliable learning resources, evalua
 
 ## Relationship to Technical Completion
 
-Professional outcomes complement technical programme requirements.
+Professional outcomes complement the technical requirements of the Wireframe programme.
 
-The approved Wireframe curriculum and its assessment documents remain authoritative for technical competencies, projects, progression and programme completion.
+The approved curriculum and its assessment documents remain authoritative for technical competencies, projects, progression and programme completion.
 
-Technical programme completion alone does not establish that a graduate has demonstrated every professional outcome.
+Completing the technical programme does not, by itself, demonstrate that a graduate has achieved every professional outcome.
 
 ## Evidence and Assessment
 
 Professional outcomes should be demonstrated through relevant activities and attributable evidence.
 
-The specific behaviours used to demonstrate each outcome are defined in [Graduate Competencies](graduate-competencies.md).
-
-Evidence requirements and evaluation methods are governed by the [Assessment Framework](assessment-framework.md).
-
-Professional readiness decisions are governed separately by the [Professional Readiness](professional-readiness.md) framework.
+- [Graduate Competencies](graduate-competencies.md) defines the observable behaviours associated with each outcome.
+- [Assessment Framework](assessment-framework.md) defines how professional capabilities are evaluated and how evidence is recorded.
 
 ## Scope and Limitations
 
