@@ -3,12 +3,12 @@
 | Field | Value |
 |---|---|
 | Last updated | 1 January 2027 |
-| Review scope | Economic pathways, employment-market evidence and source links |
+| Review scope | Economic pathways and employment-market evidence |
 | Vacancy reference review | 1 January 2027 |
 
 ## Purpose
 
-Wireframe recognises four pathways through which engineering capabilities can create economic value. They are possible outcomes, not mandatory destinations, curriculum requirements or guarantees of income.
+Wireframe recognises four pathways through which engineering capabilities can create economic value. These are possible outcomes, not mandatory destinations, curriculum requirements or guarantees of income.
 
 ## Economic Pathways
 
@@ -16,26 +16,26 @@ Wireframe recognises four pathways through which engineering capabilities can cr
 |---|---|---|
 | Employment | Apply engineering capabilities within an organisation. | Obtain employment and contribute measurable value. |
 | Services | Deliver contracted or independent engineering work. | Earn income by solving defined customer problems. |
-| Products | Deliver solutions to validated problems through subscriptions, licensing or usage-based pricing. | Create reusable solutions with recurring revenue potential. |
-| Businesses | Organise products and services into a viable commercial operation. | Create customer value and sustain revenue. |
+| Products | Develop and deliver solutions through subscriptions, licensing or usage-based pricing. | Create reusable solutions with revenue potential. |
+| Businesses | Organise products or services into a commercial operation. | Create customer value and sustain revenue. |
 
-The pathways are complementary. A person may pursue one or combine several as capabilities and opportunities develop. None is inherently superior; suitability depends on capability, market conditions, customer needs, resources and circumstances.
+The pathways are complementary. An individual may pursue one or combine several as capabilities and opportunities develop. Suitability depends on engineering capability, customer needs, market conditions, resources and individual circumstances.
 
 ## Employment Market Context
 
-This section informs career exploration across Wireframe's five technical specialisations. It identifies representative employer requirements and market signals. It does not predict graduate employment outcomes or establish guaranteed opportunities.
+This section supports career exploration across Wireframe's five technical specialisations. It identifies representative employer requirements and market signals. It does not predict graduate employment outcomes or guarantee opportunities.
 
-### Evidence Rules
+### Evidence Classification
 
 The assessment distinguishes three types of evidence:
 
 - **Labour-market data:** Statistics from sources with a defined sample or methodology.
-- **Representative vacancies:** Examples of employer requirements and role responsibilities, not measures of total demand.
+- **Representative vacancies:** Examples of employer requirements and responsibilities, not measures of total market demand.
 - **Market interpretation:** Reasoned observations about where engineering capabilities may be applied, not vacancy counts.
 
-A vacancy in one country does not establish regional demand. International job requirements and salaries are not Ghanaian employment benchmarks.
+A vacancy in one country does not establish demand across an entire region. International job requirements and salaries are not Ghanaian employment benchmarks.
 
-Vacancy references were checked on 1 January 2027. A reachable listing or visible application action does not guarantee that an employer will continue accepting applications.
+Vacancy references were reviewed on 1 January 2027. A reachable listing does not guarantee that an employer will continue accepting applications.
 
 ### Database and Storage
 
@@ -55,22 +55,28 @@ Vacancy references were checked on 1 January 2027. A reachable listing or visibl
 - **West Africa:** Payments, telecommunications and data-intensive businesses.
 - **International:** Database reliability, cloud databases and distributed data platforms.
 
-**Evidence:**
+**Evidence**
 
-InterviewStack analysed 153,215 active job postings over the 90 days ending 28 November 2026. PostgreSQL appeared in 8,388 postings (5.5%). Its role-level findings included:
+InterviewStack analysed 153,215 active job postings over the 90 days ending 28 November 2026. PostgreSQL appeared in 8,388 postings (5.5%).
 
-- Backend Developer: 23%.
-- Full-Stack Developer: 23%.
-- Site Reliability Engineer: 10%.
-- DevOps Engineer: 10%.
+Its role-level findings included:
 
-These figures measure PostgreSQL mentions in the sampled postings, not the total number of database vacancies or the number of organisations using PostgreSQL.
+| Role | Postings mentioning PostgreSQL |
+|---|---:|
+| Backend Developer | 23% |
+| Full-Stack Developer | 23% |
+| Site Reliability Engineer | 10% |
+| DevOps Engineer | 10% |
 
-ServiceTitan's [Staff Site Reliability Engineer vacancy](https://servicetitan.wd1.myworkdayjobs.com/ServiceTitan/job/India-Bengaluru-Karnataka/Staff-Site-Reliability-Engineer_JR115388) describes responsibility for SQL Server and PostgreSQL databases across cloud and on-premises environments. The listed work includes database architecture and lifecycle management, performance optimisation, schema governance, indexing, backup and recovery, and automation.
+These percentages measure the share of postings for each role that mention PostgreSQL. They do not measure total vacancies for those roles or the number of organisations using PostgreSQL.
 
-The position is based in Bengaluru, India. It is a senior Staff-level role, not an entry-level opportunity.
+ServiceTitan's [Staff Site Reliability Engineer vacancy](https://servicetitan.wd1.myworkdayjobs.com/en-US/ServiceTitan/job/Staff-Site-Reliability-Engineer_JR115388) describes responsibility for SQL Server and PostgreSQL databases across cloud and on-premises environments.
 
-**Interpretation:**
+The listed work includes database architecture and lifecycle management, performance optimisation, schema governance, indexing, backup and recovery, and automation.
+
+The position is based in Bengaluru, India. It requires extensive experience and is a Staff-level role, not an entry-level opportunity.
+
+**Interpretation**
 
 Database and storage engineering extends beyond writing queries. Reliability, performance, recovery and the operation of persistent data systems are relevant capabilities across software and infrastructure roles.
 
@@ -92,7 +98,7 @@ Database and storage engineering extends beyond writing queries. Reliability, pe
 - **West Africa:** Telecommunications operators, internet service providers and data centres.
 - **International:** Cloud networking, network reliability and network software.
 
-**Evidence:**
+**Evidence**
 
 Cloudflare's [Systems Engineer - Network Data Plane Software vacancy](https://job-boards.greenhouse.io/cloudflare/jobs/8401119) describes work involving packet processing, routing, forwarding, load balancing, firewalls and network performance.
 
@@ -104,7 +110,7 @@ The listing identifies a hybrid work arrangement and locations in the United Sta
 - High-performance packet processing in user space or the kernel.
 - Production operations, incident response and root-cause analysis.
 
-**Interpretation:**
+**Interpretation**
 
 Networking opportunities extend beyond conventional network administration. Systems programming, protocol implementation, distributed systems and performance engineering provide pathways into software-defined networking and network infrastructure development.
 
@@ -126,7 +132,7 @@ Networking opportunities extend beyond conventional network administration. Syst
 - **West Africa:** Financial systems and telecommunications software.
 - **International:** Embedded systems, runtimes, networking software and developer tools.
 
-**Evidence:**
+**Evidence**
 
 OpenAI's [System Performance Engineer, Consumer Devices vacancy](https://openai.com/careers/system-performance-engineer-consumer-devices-san-francisco/) describes work involving performance measurement and optimisation across embedded hardware products.
 
@@ -138,9 +144,9 @@ The listing identifies a hybrid work arrangement in San Francisco, with four day
 - Profiling and debugging tools such as Perfetto, GDB, LLDB, `perf` and `ftrace`.
 - Performance work under latency, power and memory constraints.
 
-These examples demonstrate the application of native software and performance engineering. They do not establish a general growth rate for Rust employment or a salary premium for C++ and Rust engineers.
+This is an example of how native software and performance engineering capabilities are applied in production. It does not establish a general growth rate for Rust employment or a salary premium for C++ and Rust engineers.
 
-**Interpretation:**
+**Interpretation**
 
 Performance and native software capabilities apply wherever software must meet demanding requirements for execution efficiency, memory use, latency, concurrency and hardware interaction.
 
@@ -163,7 +169,7 @@ Performance and native software capabilities apply wherever software must meet d
 - **West Africa:** Digital financial services, telecommunications and software platforms.
 - **International:** Internal developer platforms, cloud infrastructure and reliability engineering.
 
-**Evidence:**
+**Evidence**
 
 ACI Worldwide's [Platform Engineer vacancy](https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20315) describes an internal developer platform spanning Kubernetes/OpenShift, multiple cloud providers, CI/CD, observability and developer enablement.
 
@@ -178,7 +184,7 @@ The role also covers:
 
 The position is based in Limerick, Ireland, with a hybrid work arrangement. Applicants should check the employer's current work-authorisation requirements before applying.
 
-**Interpretation:**
+**Interpretation**
 
 Developer infrastructure is about building reliable platforms that help software teams deliver and operate applications. Linux and systems knowledge provide a useful foundation, while specific cloud, container and orchestration technologies may require additional development.
 
@@ -197,12 +203,14 @@ Developer infrastructure is about building reliable platforms that help software
 **Potential markets:**
 
 - **Ghana:** AI-enabled products, fintech and research institutions. Dedicated inference infrastructure vacancies are not well established in the public local evidence reviewed.
-- **West Africa:** A developing opportunity associated with AI services and data-intensive businesses.
+- **West Africa:** Developing opportunities associated with AI services and data-intensive businesses.
 - **International:** Inference platforms, model-serving infrastructure and GPU systems.
 
-**Evidence:**
+**Evidence**
 
-S&P Global's 7 May 2026 forecast projects inference-related AI infrastructure revenue to grow from USD 101 billion in 2025 to USD 532 billion in 2030, representing a projected compound annual growth rate of 39%. It projects inference revenue to overtake training and fine-tuning revenue in 2027.
+S&P Global's 7 May 2026 forecast projects AI inference infrastructure revenue to grow from USD 101 billion in 2025 to USD 532 billion in 2030, representing a projected compound annual growth rate of 39%.
+
+It also projects inference revenue to overtake training and fine-tuning revenue in 2027.
 
 This is an industry revenue forecast, not a count of engineering vacancies or a measure of employment opportunities in Ghana.
 
@@ -216,11 +224,11 @@ OpenAI's [Software Engineer, Inference Services - Multicloud vacancy](https://op
 
 The listing identifies large-scale infrastructure experience, distributed systems and performance engineering as essential. Direct experience with LLM inference, AWS or Google Cloud is valuable but not required.
 
-**Interpretation:**
+**Interpretation**
 
-AI inference infrastructure is an application of systems, networking, distributed computing and performance engineering. It is distinct from AI application development and may require additional expertise in machine learning systems, accelerator hardware and specialised inference software.
+AI inference infrastructure applies systems, networking, distributed computing and performance engineering to model serving. It may require additional expertise in machine learning systems, accelerator hardware and specialised inference software.
 
-This is an advanced direction. Wireframe does not claim to teach or assess specialist AI inference engineering.
+This is an advanced engineering direction. Wireframe does not claim to teach or assess specialist AI inference engineering.
 
 ### Ghana Labour Market
 
@@ -239,7 +247,7 @@ The report identifies the following findings:
 
 The report also identifies remote international salary opportunities of USD 2,500–5,000+ per month for mid-level and senior Software and Data professionals in Accra, Lagos and Nairobi.
 
-**Salary source distinction:**
+**Salary source distinction**
 
 The local GHS 3,600–4,800 range is based on advertised Software and Data roles in the Jobberman sample.
 
@@ -251,9 +259,9 @@ The local and remote salary figures are not directly comparable measures of pay 
 
 The report also notes that specialist roles may be filled through professional networks and direct recruitment. Its findings do not provide separate vacancy counts or salary benchmarks for Wireframe's five technical specialisations.
 
-**Interpretation:**
+**Interpretation**
 
-Public recruitment data provides useful evidence of Ghana's technology and financial talent market, but it does not capture every specialist vacancy. Local salary benchmarks and international remote compensation must remain distinct when evaluating employment opportunities.
+Public recruitment data provides useful evidence of Ghana's technology and financial talent market, but it does not capture every specialist vacancy. Local salary benchmarks and international remote compensation should remain distinct when evaluating employment opportunities.
 
 ### Survey Limitations
 
@@ -290,7 +298,6 @@ Operational guidance is defined in:
 - [Product Development](product-development.md)
 - [Customer Validation](customer-validation.md)
 - [Business Development](business-development.md)
-- [Commercial Readiness](commercial-readiness.md)
 
 This document establishes the economic pathways and employment-market context. It does not duplicate the operational requirements of those documents.
 
@@ -300,7 +307,7 @@ Economic outcomes should follow demonstrated capability and genuine demand.
 
 The objective is to create measurable value through responsible engineering, sound delivery and sustainable commercial practices.
 
-Completing the technical curriculum does not automatically establish readiness for an economic pathway. Technical capability, professional competencies and commercial readiness are distinct considerations and must be evaluated separately.
+Completing the technical curriculum does not automatically establish readiness for an economic pathway. Technical capability, professional competencies and commercial readiness are distinct considerations and should be evaluated separately.
 
 ## Research References
 
@@ -309,14 +316,14 @@ The market assessment was reviewed on 1 January 2027. Source publication dates, 
 ### Labour-Market Data and Industry Forecasts
 
 - [InterviewStack - PostgreSQL Demand in 2026: 23% of Backend and Full-Stack Postings](https://interviewstack.io/blog/postgresql-skill-demand-and-pay). Published 28 November 2026. Analyses 153,215 active job postings over the 90 days ending 28 November 2026.
-- [Jobberman Ghana - Ghana 2026 Tech & Financial Talent Benchmark](https://www.jobberman.com.gh/discover/ghana-2026-tech-financial-talent-benchmark-banking-finance-insurance-and-it-talent-report). Recruitment benchmark covering 1,008 listings, specialist-role findings, education requirements and advertised salary data.
-- [S&P Global - AI Infrastructure Results in 2025: Top Expectations, Forecast Upgraded](https://www.spglobal.com/energy/en/technology-ai-research-insights/blogs/ai-infrastructure-results-in-2025-top-expectations-forecast-upgraded). Published 7 May 2026. AI inference and training infrastructure revenue forecast.
+- [Jobberman Ghana - Ghana 2026 Tech & Financial Talent Benchmark](https://www.jobberman.com.gh/discover/ghana-2026-tech-financial-talent-benchmark-banking-finance-insurance-and-it-talent-report). Analyses 1,008 listings and reports specialist-role findings, education requirements and advertised salary data.
+- [S&P Global - AI Infrastructure Results in 2025: Top Expectations, Forecast Upgraded](https://www.spglobal.com/energy/en/technology-ai-research-insights/blogs/ai-infrastructure-results-in-2025-top-expectations-forecast-upgraded). Published 7 May 2026. Covers AI infrastructure revenue forecasts from 2025 to 2030.
 
 ### Representative Vacancies
 
 The following employer pages were reachable or returned matching official listing content during the 1 January 2027 review. This does not guarantee that applications will remain open.
 
-- [ServiceTitan - Staff Site Reliability Engineer](https://servicetitan.wd1.myworkdayjobs.com/ServiceTitan/job/India-Bengaluru-Karnataka/Staff-Site-Reliability-Engineer_JR115388). SQL Server and PostgreSQL reliability, performance and database operations. Bengaluru, India. Staff-level role.
+- [ServiceTitan - Staff Site Reliability Engineer](https://servicetitan.wd1.myworkdayjobs.com/en-US/ServiceTitan/job/Staff-Site-Reliability-Engineer_JR115388). SQL Server and PostgreSQL reliability, performance and database operations. Bengaluru, India. Staff-level role.
 - [Cloudflare - Systems Engineer, Network Data Plane Software](https://job-boards.greenhouse.io/cloudflare/jobs/8401119). Network software, packet processing, Linux networking and performance. Hybrid.
 - [OpenAI - System Performance Engineer, Consumer Devices](https://openai.com/careers/system-performance-engineer-consumer-devices-san-francisco/). Native software, operating systems, profiling and performance engineering. San Francisco, hybrid.
 - [ACI Worldwide - Platform Engineer](https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20315). Internal developer platforms, Kubernetes/OpenShift, automation and observability. Limerick, Ireland, hybrid.
