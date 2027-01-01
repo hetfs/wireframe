@@ -103,7 +103,7 @@ Relevant records include:
 - Compliance and licensing records.
 - Growth decisions and supporting evidence.
 
-These records support business accountability and the capabilities described in [Commercial Readiness](commercial-readiness.md).
+These records support business accountability and informed operational decisions.
 
 ## Guiding Principle
 
