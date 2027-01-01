@@ -1,59 +1,124 @@
 # Wireframe Laboratory Specification
 
-Defines the tools, environments, safety rules and validation for Wireframe laboratories.
+Defines the tools, environments, safety rules and validation requirements for Wireframe laboratories.
 
-**Status:** Design specification; scripts and environments are not implemented
-**Platform:** Linux, x86-64 primary
+**Status:** Design specification; scripts and environments are not implemented.
+
+**Platform:** Linux, x86-64 primary.
 
 ## Authority
 
-- [`module-00/index.md`](module-00/index.md) controls foundation requirements.
-- [`module-00/assessment.md`](module-00/assessment.md) controls foundation pass criteria and project acceptance tests.
-- [`COURSE.md`](COURSE.md) controls core objectives, order, dependencies, deliverables, gates and assessment.
+The following documents govern curriculum and assessment requirements:
 
-This specification cannot override any of them. A file, command or capability is implemented only when it exists and its tests pass.
+- [`COURSE.md`](COURSE.md) controls programme objectives, module order, dependencies, deliverables, progression and governance.
+- [`module-00/index.md`](module-00/index.md) controls foundation requirements and progression.
+- [`module-00/assessment.md`](module-00/assessment.md) controls foundation assessment criteria, project acceptance tests and evidence requirements.
+- Individual module specifications control their respective learning outcomes, practical exercises, deliverables and exit criteria.
+
+This specification defines laboratory infrastructure and technical validation. It cannot introduce or override curriculum requirements.
+
+A file, command, environment or capability is implemented only when it exists and its tests pass.
 
 ## Version policy
 
-Pins are defined in [`tooling/versions.env`](tooling/versions.env).
+Exact tool versions are defined in [`tooling/versions.env`](tooling/versions.env).
 
-- Pin every tool and dependency to the latest stable upstream release.
-- Do not use nightly, development, preview or release-candidate builds, unstable features or `RUSTC_BOOTSTRAP`.
-- Do not use floating versions, ranges or unpinned branches.
-- Verify downloads with upstream checksums or signatures.
-- Laboratory startup never installs or upgrades tools.
-- A newer release makes the manifest stale. Update and retest affected exercises before the next module.
-- If a release fails an exercise, record the incompatibility and mark the capability unsupported. Do not silently downgrade.
+- Select the latest stable upstream release when establishing or updating the laboratory baseline.
+- Pin every tool and dependency to an exact version, including its patch version.
+- Do not use nightly, development, preview or release-candidate builds.
+- Do not use floating versions, version ranges or unpinned branches.
+- Do not enable unstable features or use `RUSTC_BOOTSTRAP`.
+- Verify downloads using upstream checksums or signatures.
+- Laboratory startup must never install, download or upgrade tools.
+- A newer stable release triggers a review and retest of affected exercises.
+- If a release fails an exercise, document the incompatibility and mark the affected capability unsupported. Do not silently fall back to an older release.
 - Record the exact versions used for every validated build and test.
+
+### Python runtime
+
+Python is a laboratory tooling dependency, not a learner programming-language requirement.
+
+Meson requires Python to run. The laboratory selects the latest stable Python release and records its exact version in `PYTHON_VERSION` in `tooling/versions.env`.
+
+The selected Python version must satisfy the requirements of the pinned Meson release and the laboratory environment.
+
+Validation must cover:
+
+- Python installation and interpreter version.
+- Meson execution using the selected Python interpreter.
+- Meson configuration and generation of Ninja build files.
+- A complete Meson and Ninja build.
+- Reproducibility from a clean build directory.
+
+Test Python and Meson independently before validating their combination. Do not silently substitute an older or incompatible Python version.
+
+Python does not become a required learner programming language through its use in laboratory tooling.
 
 ### Other dependencies
 
-| Dependency | Pin |
+| Dependency | Version or pin authority |
 | --- | --- |
 | Rust crates | `Cargo.toml` and `Cargo.lock` |
-| Container base image | Digest |
+| Container base image | Immutable image digest |
 | CI actions | Full commit SHA |
-| Guest kernel | Exact stable version |
 | `perf` | Version compatible with the running kernel |
+
+Dependencies not listed in the manifest must still have an explicit version or compatibility policy before they become part of the validated baseline.
 
 ### Licensing
 
-libFuzzer ships with Clang (Apache-2.0 with LLVM exceptions). AFL++ is optional (AGPL-3.0-or-later), and its binaries are not redistributed. Review licences before distributing binaries or images.
+libFuzzer ships with Clang under Apache-2.0 with LLVM exceptions.
 
-### Acceptance
+AFL++ is optional and licensed under AGPL-3.0-or-later. Its binaries are not redistributed.
 
-Set `BASELINE_STATUS=TESTED` only when:
+Review applicable licences before distributing binaries, container images or other laboratory artifacts.
 
-- [ ] Downloads are verified.
-- [ ] C++23 builds pass with Clang and the GCC compatibility check.
-- [ ] Module 00 builds and tests pass with CMake and Ninja.
-- [ ] Rust and Zig builds pass.
-- [ ] QEMU boots the M12 image under TCG, and LLDB attaches successfully (GDB is the accepted alternative).
-- [ ] Sanitizers and memory-analysis tools run.
-- [ ] `io_uring`, eBPF and `perf` are checked against the running kernel.
+## Toolchain
+
+The version manifest defines exact versions. This table defines each tool's responsibility.
+
+| Tool | Role |
+| --- | --- |
+| Clang | Primary C++ compiler |
+| GCC | C++ compiler compatibility checks |
+| GNU Binutils | Object files, archives, symbols and ELF inspection |
+| GNU Make | Handwritten Makefiles |
+| CMake | Primary build-system generator |
+| Meson | Alternative build-system generator |
+| Ninja | Primary generated-build executor |
+| Python | Meson runtime dependency |
+| LLDB | Standard debugger |
+| GDB | Accepted debugger alternative |
+| Rust | Rust systems programming |
+| Zig | Zig systems programming |
+
+C++ work uses C++23. Clang is the primary compiler; GCC provides compatibility checks.
+
+CMake is the primary build-system generator. Meson is an alternative generator. Ninja executes generated build files. GNU Make is used for handwritten Makefiles and is not a replacement for Ninja in the selected generated-build workflows.
+
+## Baseline acceptance
+
+Set `BASELINE_STATUS=TESTED` only when all required checks pass.
+
+- [ ] Downloads and supplied artifacts are verified.
+- [ ] Required tools match the exact versions in the manifest.
+- [ ] Clang compiles and links C++23 projects.
+- [ ] GCC compatibility checks pass.
+- [ ] GNU Make builds and tests the handwritten Makefile exercises.
+- [ ] CMake configures and builds the foundation and applicable exercises with Ninja.
+- [ ] Meson runs with the selected Python version and builds applicable exercises with Ninja.
+- [ ] Python and Meson compatibility is validated.
+- [ ] Rust stable builds and tests pass.
+- [ ] Zig stable builds and tests pass.
+- [ ] Debugger checks pass with LLDB or the accepted GDB alternative.
+- [ ] Sanitizers and applicable memory-analysis tools run.
+- [ ] `io_uring`, eBPF and `perf` capabilities are checked against the running kernel.
 - [ ] Container builds reproduce expected results.
+- [ ] Laboratory scripts pass their safety and repeatability tests.
 
-Record failures, limitations and the test environment. A version check alone is not acceptance.
+Record failures, limitations, host details and the exact test environment.
+
+A version check alone does not establish acceptance. A skipped or unsupported check must never be reported as passed.
 
 ## Repository layout
 
@@ -61,20 +126,22 @@ Target layout; not all paths exist yet.
 
 ```text
 wireframe/
-├── .github/workflows/        # Deferred
+├── .github/
+│   └── workflows/            # Deferred
 ├── module-00/
 │   ├── index.md
 │   └── assessment.md
-├── labs/module-NN/
-│   ├── README.md
-│   └── exercise-NN/
+├── labs/
+│   └── module-NN/
+│       ├── README.md
+│       └── exercise-NN/
 ├── tooling/
 │   ├── versions.env
 │   ├── doctor.sh
 │   ├── bootstrap.sh
 │   ├── check.sh
-│   ├── container/Containerfile
-│   └── vm/                   # build.sh, run.sh, README.md
+│   └── container/
+│       └── Containerfile
 ├── tests/
 │   ├── tooling/
 │   └── infrastructure/
@@ -84,185 +151,3 @@ wireframe/
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── LICENSE-docs
-```
-
-## Exercise standard
-
-```text
-exercise-NN/
-├── README.md
-├── CMakeLists.txt or Makefile
-├── src/
-├── include/
-├── tests/
-├── expected/
-└── scripts/
-```
-
-- Module 00 uses CMake with Ninja. Other exercises state their build system.
-- Each README states objectives, prerequisites, tool versions, build and test steps, expected results, assessment criteria and troubleshooting.
-- Tests cover success and failure.
-- Scripts validate input, return meaningful exit codes, are safe to repeat where applicable and change nothing unrelated.
-- A successful compile or passing script does not by itself establish competence.
-- Never commit unseen assessment variants or solutions to a public repository.
-
-## Execution environments
-
-| Environment | Use | Limit |
-| --- | --- | --- |
-| Native | Kernel, debugging, performance | Host kernel, hardware and permissions |
-| Container | Repeatable userspace builds | Shares host kernel |
-| QEMU | Kernel and boot work | TCG required, KVM optional |
-
-- Native: report kernel version, permissions and missing capabilities.
-- Containers: unprivileged by default, minimum mounts and devices, no unnecessary secrets.
-- QEMU: serial diagnostics, validated inputs, recorded version and mode, no host boot changes.
-
-### Host safety
-
-Explicit approval is required to change kernel parameters (such as `perf_event_paranoid`), security policy, kernel modules, CPU or power settings, caches, filesystems or boot configuration.
-
-For each elevated operation, document the reason, the state changed, how to inspect and restore it, and the risk if restoration fails. Never elevate privileges only to simplify a test.
-
-## Commands
-
-Planned interfaces:
-
-| Command | Behaviour |
-| --- | --- |
-| `make doctor` | Read-only version and capability checks |
-| `make bootstrap` | Validate configuration and create directories; install nothing |
-| `make check` | Run all applicable checks |
-| `make check MODULE=03` | Run one module (`00`–`17`); reject other values |
-
-Automation that needs exit codes calls the scripts directly, because `make` does not preserve them:
-
-```bash
-tooling/check.sh
-MODULE=03 tooling/check.sh
-```
-
-### Results
-
-| Status | Meaning |
-| --- | --- |
-| `OK` | Verified |
-| `MISSING` | Tool or capability unavailable |
-| `MISMATCH` | Version differs from the manifest |
-| `UNSUPPORTED` | Host cannot provide it |
-| `WARNING` | Available with a documented limitation |
-
-Non-OK results state the item, detected and expected state, reason and remedy. Parse versions per tool.
-
-| Exit code | Meaning |
-| --- | --- |
-| `0` | All required checks passed |
-| `1` | A required check failed |
-| `2` | Invalid usage or configuration |
-| `3` | Required checks passed; others skipped or unsupported |
-
-Codes `1` and `2` take precedence over `3`.
-
-## Module environments and constraints
-
-C++ work uses C++23, with Clang primary and GCC for compatibility. LLDB is the standard debugger; GDB is an accepted alternative.
-
-| Module | Environment | Constraints |
-| --- | --- | --- |
-| M00 | Native | Observe real processes and permissions; use CMake and Ninja |
-| M01 | Native or container | Document freestanding C++ startup and linking; record compiler and linker versions |
-| M02 | Native or container | Test ownership and lifetime failures with sanitizers |
-| M03 | Native | Separate sanitizer builds; Valgrind on uninstrumented binaries; reproducible inputs |
-| M04 | Native | Handle partial I/O and `EINTR`; document descriptor ownership |
-| M05 | Native | Reap children; async-signal-safe handlers; test interruption |
-| M06 | Native | Follow the page-cache rules below |
-| M07 | Native | Document shared state and memory ordering; passing does not prove race freedom |
-| M08 | Native or container | Test timeouts and disconnects; one `send()` is not one message |
-| M09 | Native or container | Test partial I/O, closure and shutdown; no busy loops |
-| M10 | Native | Check features at runtime; handle completion errors and limits |
-| M11 | Native | Check tracing permissions; separate tool from application failures |
-| M12 | QEMU | Follow the boot rules below |
-| M13 | Native or container | No Miri or nightly sanitizers; document FFI ownership, lengths, errors, threads and panics |
-| M14 | Native or container | Use `addTranslateC`, not `@cImport` |
-| M15 | Native | No nightly-only `cargo-fuzz`; retain corpus, limits, findings and regression tests |
-| M16 | Native or container | Follow the persistence rules below |
-| M17 | Native or container | Keep threat model, reproductions, fixes, measurements and residual risk |
-
-### M06: page cache
-
-1. Create the test file on a disk-backed filesystem, not tmpfs.
-2. Call `fsync`, then unmap.
-3. Request eviction with `posix_fadvise(..., POSIX_FADV_DONTNEED)`.
-4. Verify where possible; the request is advisory.
-5. Record filesystem, file size, cache conditions and limitations.
-
-Writing to `/proc/sys/vm/drop_caches` affects the whole system. It needs approval and is never automated.
-
-### M12: boot path
-
-Stable Rust, `x86_64-unknown-none`, Limine, ELF image and serial console.
-
-- Implement the entry point and panic handler.
-- Document the handoff, linker script and memory layout.
-- No custom target JSON or `build-std`.
-- Validate under TCG; test KVM separately.
-
-References: [Rust target](https://doc.rust-lang.org/rustc/platform-support/x86_64-unknown-none.html), [Limine](https://github.com/limine-bootloader/limine), [protocol](https://github.com/limine-bootloader/limine-protocol/blob/trunk/PROTOCOL.md).
-
-### M16: persistence
-
-The server implements a RESP subset, not full Redis compatibility.
-
-- Document the append-only log record format.
-- Write each complete record before acknowledging; handle partial writes and `EINTR`.
-- In `always` mode, complete `fsync` before acknowledging.
-- Sync the parent directory after creating the log.
-- On recovery, discard an incomplete final record and reject mid-log corruption.
-- Report write and synchronous `fsync` errors; stop accepting writes after unrecoverable failures.
-
-| Policy | Process killed | Kernel crash or power loss |
-| --- | --- | --- |
-| `no` | Data normally survives in page cache | Unsynced data may be lost |
-| `everysec` | Data normally survives in page cache | Recent data may be lost; one second is a target, not a bound |
-| `always` | Acknowledged data survives | Depends on filesystem and storage honouring flushes |
-
-Test replay, truncated and corrupt records, invalid fields, partial and interrupted writes, write and `fsync` failures, and recovery. `SIGKILL` does not simulate power loss. Label simulated crashes as simulations.
-
-## Continuous integration (deferred)
-
-| Workflow | Checks |
-| --- | --- |
-| `documentation.yml` | Markdown lint, Vale, links, required files |
-| `laboratory.yml` | Shell syntax, manifest, builds, tests |
-| Scheduled | Report newer releases; change nothing |
-
-Use minimum permissions, no secrets for ordinary checks, no privileged containers and no KVM assumption. Exit code `3` passes with a warning; `1` and `2` fail. Skipped checks are never reported as passed.
-
-## Milestones
-
-| Milestone | Deliverable | Completion criteria |
-| --- | --- | --- |
-| 1 | Layout, manifest, `Makefile` | Manifest parses; required paths exist |
-| 2 | `doctor.sh` | Statuses tested; host unchanged |
-| 3 | `bootstrap.sh`, commands | Repeatable; invalid arguments rejected |
-| 4 | `Containerfile` | Pinned tools pass checks |
-| 5 | VM scripts | TCG boot passes |
-| 6 | Exercise template | Build, test and assessment steps work |
-| 7.0 | Module 00 laboratories | CMake and Ninja checks pass |
-| 7a–7e | M01–M03, M04–M07, M08–M11, M12–M15, M16–M17 | Checks pass before and at each gate |
-| 8 (deferred) | CI workflows | Failures and skips are explicit |
-
-Validate each milestone before the next. Create stage laboratories only when the stage is about to begin. Milestone completion does not mark a curriculum module Done.
-
-## Change control
-
-Record the component, module, reason, evidence, compatibility impact, test results and limitations. Curriculum changes go through the curriculum's change process.
-
-## Unresolved
-
-- [ ] Node.js version for markdownlint.
-- [ ] ISO or disk-image tool for Limine.
-- [ ] BIOS or UEFI; pin firmware if UEFI.
-- [ ] Limine crate compatibility with stable Rust.
-- [ ] M12 boot-path prototype.
-- [ ] Flame graph tool and stable release.
