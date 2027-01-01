@@ -1,247 +1,157 @@
 # Service Delivery
 
-## Principles for delivering engineering services to clients and organisations
+## Purpose
 
-### 1. Purpose
+This document defines the minimum practices for delivering engineering services to clients and organisations.
 
-This document defines the principles for delivering engineering services to clients and organisations.
+It covers the responsibilities involved in agreeing work, managing delivery, verifying outcomes and handing over completed services.
 
-It establishes a consistent approach to understanding client needs, defining work, agreeing delivery expectations and providing reliable outcomes.
+Service delivery applies the technical and professional capabilities developed through Wireframe to client-facing engagements. It does not introduce additional curriculum or assessment requirements.
 
-Service delivery is the operational counterpart to the Services pathway in [Economic Outcomes](economic-outcomes.md). It does not replace the technical or professional frameworks; it applies them to client-facing work.
+## Scope
 
-### 2. Scope and principles
+This document applies to paid or otherwise formally agreed engineering engagements, including:
 
-This document covers engagements where a learner, graduate or engineering practice delivers defined technical work to a client in exchange for payment or other consideration.
+- Fixed-price projects.
+- Time-based engineering work.
+- Retainer arrangements.
+- Managed engineering services.
 
-It applies to fixed-price projects, time-based contracts, retainers and managed services alike.
+Customer problem discovery and demand validation are covered by [Customer Validation](customer-validation.md). This document applies once an engagement is being considered or has been agreed.
 
-Service delivery is governed by five principles:
+## Delivery Requirements
 
-- **Competence first:** Work is accepted only where it can be delivered competently or under appropriate supervision.
-- **Clarity of agreement:** Scope, responsibilities, acceptance criteria and commercial terms are agreed before work begins.
-- **Evidence of delivery:** Completed work is verified against agreed criteria and supported by reproducible evidence.
-- **Clear ownership:** Intellectual property, access, data and maintenance responsibilities are explicitly assigned.
-- **Sustainability:** Commitments made can be maintained for the agreed period without compromising quality or safety.
+### 1. Establish the engagement
 
-### 3. Service delivery lifecycle
+Before accepting work, establish:
 
-The lifecycle describes a sequence of stages. Stages may be combined or repeated for small engagements, but the underlying questions must be answered before commitments are made.
+- The client's problem and intended outcome.
+- The proposed deliverables.
+- Existing systems, constraints and dependencies.
+- Required capabilities, resources and access.
+- Delivery risks and operational responsibilities.
+- Whether the work is within the provider's competence.
 
-#### 3.1 Problem discovery
+Do not accept commitments that cannot be delivered competently with available resources. Where additional expertise or supervision is required, establish this before making commitments.
 
-**Purpose:** Understand the client’s business or operational problem before proposing a technical solution.
+### 2. Agree scope and expectations
 
-Establish:
+Document the proposed engagement before implementation begins.
 
-- The problem and its impact.
-- The intended outcome and how success would be recognised.
-- Existing systems, processes and constraints.
-- Stakeholders and decision-makers.
-- Relevant operational, security, legal and regulatory considerations.
+The agreement should define:
 
-**Output:** A written problem statement agreed with the client.
-
-Discovery should not be skipped in order to begin implementation sooner. Work that begins before the problem is understood tends to expand in scope and cost without a corresponding increase in value.
-
-#### 3.2 Technical assessment
-
-**Purpose:** Determine whether the proposed work is technically feasible, appropriate and deliverable within the available capabilities and resources.
-
-Assess:
-
-- Existing infrastructure and technology.
-- Integration requirements and dependencies.
-- Technical constraints and risks.
-- Required capabilities and resources.
-- Operational and maintenance implications.
-- Whether any part of the work exceeds current competence.
-
-**Output:** A feasibility assessment, including explicit statements of any areas requiring supervision, additional expertise or further investigation.
-
-Do not commit to work that cannot be delivered with the available capabilities and resources. Where competence is partial, the proposal should either define the boundary of work or identify the supervision and support required, consistent with the [Graduate Outcomes](../professional/graduate-outcomes.md) outcome on professional responsibility and ethics.
-
-#### 3.3 Scope and proposal
-
-**Purpose:** Translate the client’s requirements into an agreed delivery scope.
-
-A service proposal should identify:
-
-- Problem statement and proposed approach.
-- Deliverables and expected outcomes.
-- Work included and explicitly excluded.
+- Problem statement and intended outcome.
+- Deliverables and explicit exclusions.
 - Acceptance criteria.
-- Estimated effort, cost and delivery schedule.
+- Estimated cost and delivery schedule.
+- Client and provider responsibilities.
 - Dependencies, assumptions and risks.
-- Support and maintenance expectations.
-- Client responsibilities and required access.
+- Payment terms.
+- Intellectual property and licensing arrangements.
+- Confidentiality and data-handling responsibilities.
+- Support and maintenance obligations.
 
-Changes outside the agreed scope require review and approval before additional work begins. Scope drift is one of the most common causes of disputed engagements; an explicit exclusions list is as important as the inclusions list.
+The commercial arrangement should reflect the nature and uncertainty of the work.
 
-#### 3.4 Commercial agreement
+| Arrangement | Application |
+|---|---|
+| Fixed-price | Defined deliverables with sufficiently understood requirements. |
+| Time-based | Work where scope or effort may change as understanding develops. |
+| Retainer | Recurring access to an agreed allocation of engineering services. |
+| Managed service | Ongoing responsibility for explicitly defined systems or operations. |
 
-**Purpose:** Agree the commercial conditions before implementation.
+Do not use a fixed-price commitment to conceal uncertainty in work that has not been adequately assessed.
 
-| Model | Description | Appropriate when |
-|---|---|---|
-| Fixed-price | An agreed price for a defined scope and deliverables. | Scope and requirements are well understood and stable. |
-| Time-based | Payment based on agreed working hours or days. | Scope is exploratory or likely to change. |
-| Retainer | Recurring payment for an agreed allocation of engineering services. | The client needs ongoing access to capability. |
-| Managed service | Ongoing responsibility for specified systems or operational services. | The client is transferring operational responsibility for defined systems. |
+### 3. Execute the work
 
-The selected model should reflect the uncertainty, complexity, responsibilities and delivery risks of the engagement. Fixed-price delivery of poorly understood work transfers disproportionate risk to the provider and should be avoided.
+Deliver against the agreed scope and acceptance criteria.
 
-Commercial agreements should define, where applicable:
+The provider should:
 
-- Payment terms and schedule.
-- Responsibilities of both parties.
-- Intellectual property ownership and licensing.
-- Confidentiality and data handling.
-- Change control procedures.
-- Support and maintenance boundaries.
-- Termination conditions.
+- Apply appropriate engineering and professional practices.
+- Verify deliverables before presenting them for acceptance.
+- Protect client systems, data, credentials and intellectual property.
+- Communicate progress, risks and limitations.
+- Maintain relevant implementation and decision records.
+- Raise changes or unexpected constraints before altering the agreed work.
 
-#### 3.5 Implementation and delivery
+The technical approach remains governed by the applicable engineering requirements and the provider's demonstrated competence.
 
-**Purpose:** Execute the agreed work using appropriate engineering practices.
+### 4. Manage changes
 
-Delivery should include:
-
-- Implementation against the agreed scope.
-- Appropriate testing and verification.
-- Security and operational considerations.
-- Regular progress communication.
-- Technical documentation produced alongside the work.
-- Management of agreed changes and identified risks.
-
-The technical curriculum and laboratory specifications remain authoritative for Wireframe’s engineering practices and technical expectations:
-
-- [Foundation Pathway](../../module-00/index.md)
-- [Foundation Assessment](../../module-00/assessment.md)
-- [Core Curriculum](../../COURSE.md)
-- [Laboratory Specification](../../LABORATORY.md)
-
-Where delivery reveals that the agreed scope or acceptance criteria are no longer appropriate, the change should be raised and agreed before the direction of work is altered.
-
-#### 3.6 Acceptance and handover
-
-**Purpose:** Present completed deliverables for client review against the agreed acceptance criteria.
-
-Handover should provide the information and access necessary for the client to operate or maintain the delivered solution.
-
-Relevant handover materials may include:
-
-- Source code and deployment artefacts.
-- System and operational documentation.
-- Configuration and integration details.
-- Test and verification evidence.
-- Known limitations and outstanding issues.
-- Access and ownership information.
-- Contact and escalation information.
-
-Acceptance and outstanding obligations should be recorded in writing. Deliverables should not be treated as complete until acceptance is recorded against the agreed criteria.
-
-#### 3.7 Support and maintenance
-
-**Purpose:** Define post-delivery responsibilities according to the agreement.
-
-Support arrangements may cover:
-
-- Defect resolution.
-- Security updates.
-- Maintenance and upgrades.
-- Monitoring and operational support.
-- Performance improvements.
-- Additional engineering work.
-
-Support availability, response expectations, service boundaries and payment arrangements must be agreed rather than assumed.
-
-Where support is not included in the engagement, this should be stated explicitly in the agreement and repeated in the handover.
-
-### 4. Change control
-
-Changes to agreed scope, acceptance criteria, schedule or cost should follow a defined process.
+Changes to deliverables, scope, acceptance criteria, cost or schedule must be reviewed before the affected work proceeds.
 
 A change record should identify:
 
-- What is changing and why.
-- The effect on deliverables, schedule and cost.
-- The effect on risks and dependencies.
-- Whether the change is accepted, rejected or deferred.
+- The requested change and its reason.
+- Its effect on deliverables and acceptance criteria.
+- Its effect on cost, schedule and resources.
+- New or changed risks and dependencies.
+- The agreed decision.
 
-Verbal agreements to changes should be confirmed in writing before the associated work proceeds.
+Record approval before implementing the change. Do not treat informal requests as automatic changes to the engagement.
 
-### 5. Delivery standards
+### 5. Verify and obtain acceptance
 
-Every engagement should demonstrate the following standards. The evidence column indicates what would make the standard observable.
+Present completed deliverables for review against the agreed acceptance criteria.
 
-| Standard | Meaning | Illustrative evidence |
-|---|---|---|
-| Clarity | Requirements, responsibilities and deliverables are understood. | Agreed proposal, scope statement and acceptance criteria. |
-| Transparency | Costs, progress, limitations and risks are communicated. | Written progress updates and risk records. |
-| Reliability | Deliverables are verified against agreed acceptance criteria. | Test results and acceptance records. |
-| Accountability | Ownership and responsibilities are explicit. | Named responsibilities in the agreement. |
-| Maintainability | Solutions include appropriate documentation and handover. | Documentation, deployment instructions and known-limitations record. |
-| Professionalism | Client information, systems and intellectual property are handled responsibly. | Confidentiality and data-handling agreements, access controls. |
+Provide appropriate evidence, such as:
 
-The evidence examples are illustrative. Specific evidence requirements should be defined by the engagement agreement.
+- Test and verification results.
+- Demonstrations or review records.
+- Deployment or implementation evidence.
+- Documented limitations and outstanding issues.
 
-### 6. Common delivery risks
+Record acceptance, rejected items and remaining obligations.
 
-The following risks recur across technical service engagements. They are listed to support planning rather than to imply that every engagement will encounter them.
+A deliverable should not be represented as accepted merely because implementation is complete. Acceptance must follow the agreement's defined process.
 
-| Risk | Typical cause | Mitigation |
-|---|---|---|
-| Scope creep | Unclear exclusions or informal change requests. | Explicit exclusions list and change control process. |
-| Acceptance disputes | Vague acceptance criteria or late agreement. | Acceptance criteria agreed in writing before implementation begins. |
-| Cost underestimation | Fixed-price commitments on poorly understood work. | Use time-based models for exploratory work; revisit estimates as understanding improves. |
-| Capability gaps | Work accepted beyond current competence. | Feasibility assessment with explicit competence boundaries. |
-| Operational surprises | Incomplete discovery of existing systems. | Documented discovery findings reviewed with the client. |
-| Post-delivery disputes | Ambiguous support boundaries. | Support terms specified in the agreement and restated at handover. |
+### 6. Complete handover and support arrangements
 
-### 7. Records and evidence
+Provide the information and access required for the client to operate, maintain or take ownership of the deliverables.
 
-Service delivery should produce a record of the engagement that supports both client accountability and the provider’s own commercial readiness.
+Depending on the engagement, handover may include:
 
-A reasonable engagement record includes:
+- Source code and deployment artefacts.
+- Configuration and integration documentation.
+- Operating and maintenance instructions.
+- Verification evidence.
+- Known limitations and outstanding issues.
+- Ownership and access information.
 
-- Problem statement and agreed outcome.
-- Proposal and acceptance criteria.
-- Commercial agreement and change records.
-- Implementation evidence and test results.
-- Acceptance record.
-- Handover materials.
-- Support and maintenance terms.
+Confirm the agreed arrangements for ongoing support, maintenance and operational responsibility.
 
-This record supports the assessment of commercial readiness described in the [Commercial Readiness](commercial-readiness.md) document and the evidence standards described in the [Economic Outcomes](economic-outcomes.md) document.
+If support is excluded, state this explicitly. Do not imply that ongoing maintenance or availability is included in a completed engagement.
 
-### 8. Relationship to other documents
+## Engagement Records
 
-- [Commercial Development](README.md): Commercial framework and pathway overview.
-- [Economic Outcomes](economic-outcomes.md): The four economic pathways, including Services.
-- [Customer Validation](customer-validation.md): Identifying client problems and validating demand before commitments are made.
-- [Commercial Readiness](commercial-readiness.md): Capabilities required to pursue and sustain commercial opportunities.
-- [Graduate Outcomes](../professional/graduate-outcomes.md): Professional outcomes applied within client engagements.
-- [Graduate Competencies](../professional/graduate-competencies.md): Observable professional behaviours.
-- [Foundation Pathway](../../module-00/index.md): Foundation competencies and progression.
-- [Foundation Assessment](../../module-00/assessment.md): Foundation assessment criteria.
-- [Core Curriculum](../../COURSE.md): Technical programme requirements.
-- [Laboratory Specification](../../LABORATORY.md): Technical environments and verification.
+Maintain records proportionate to the engagement's complexity and risk.
 
-### 9. Scope limitations
+At minimum, retain:
+
+- The agreed scope and acceptance criteria.
+- The commercial agreement.
+- Approved changes.
+- Relevant delivery and verification evidence.
+- The acceptance record.
+- Handover and support arrangements.
+
+These records support client accountability and provide evidence of commercial practice. They may also contribute to the portfolio described in the [Portfolio Standard](../professional/portfolio-standard.md), where the work and individual contributions can be disclosed appropriately.
+
+## Guiding Principle
+
+Deliver what was agreed, verify what was built and make ownership clear.
+
+A completed engineering engagement should leave the client with the agreed outcome, evidence of its acceptance and a clear understanding of any remaining responsibilities.
+
+## Scope Limitations
 
 This document does not:
 
 - Provide legal, tax or accounting advice.
 - Establish contract templates or standard commercial terms.
-- Guarantee that following the lifecycle produces a successful engagement.
-- Establish professional certification or regulated professional status.
-- Replace the technical or professional frameworks.
+- Prescribe a technical implementation methodology.
+- Guarantee successful engagements or commercial outcomes.
+- Replace the technical, professional or commercial frameworks.
 
-Engagements with legal, regulatory or liability implications should be reviewed with appropriate professional advice.
-
-### 10. Guiding principle
-
-Deliver what was agreed, verify what was built and make ownership clear.
-
-Successful service delivery is measured by the value delivered to the client, the reliability of the solution and the ability to sustain the agreed outcome.
+Agreements involving significant legal, regulatory, financial or liability obligations should receive appropriate professional review.
