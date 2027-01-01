@@ -20,7 +20,7 @@ It does not cover:
 
 ## Product Development Lifecycle
 
-### 1. Define the product
+### 1. Define the Product
 
 Establish the problem the product addresses and the value it intends to deliver.
 
@@ -35,7 +35,7 @@ Define:
 
 The opportunity should have supporting evidence from [Customer Validation](customer-validation.md). Where evidence is insufficient, limit investment to appropriate experiments rather than committing to full product development.
 
-### 2. Establish the initial product
+### 2. Establish the Initial Product
 
 Build the smallest useful product that demonstrates the intended value.
 
@@ -49,9 +49,9 @@ The initial release should:
 
 A minimum viable product is a focused release, not an exemption from quality, security or user protection.
 
-### 3. Prepare for release
+### 3. Prepare for Release
 
-Before making a product available to customers, establish the operational arrangements required for its intended use.
+Establish the operational arrangements required for the product's intended use.
 
 Consider:
 
@@ -63,9 +63,9 @@ Consider:
 - Pricing and access arrangements.
 - Known limitations and dependencies.
 
-The release should be appropriate for the risks and expectations associated with its intended users.
+The release should reflect the risks and expectations associated with its intended users.
 
-### 4. Operate and improve
+### 4. Operate and Improve
 
 Use customer feedback and operational evidence to guide product improvements.
 
@@ -79,9 +79,7 @@ Relevant evidence includes:
 - Operating and maintenance costs.
 - Customer retention and repeat usage.
 
-Prioritise changes according to demonstrated customer value, operational needs and available resources.
-
-Avoid adding features without evidence that they improve the product.
+Prioritise changes according to demonstrated customer value, operational needs and available resources. Avoid adding features without evidence that they improve the product.
 
 ## Commercial Models
 
@@ -96,9 +94,9 @@ Products may use different revenue models depending on customer needs, delivery 
 | Freemium | Basic functionality is available without payment, with paid features or services. |
 | Enterprise agreement | Negotiated commercial terms for organisational use. |
 
-The selected model should account for the cost of development, operation, maintenance and customer support.
+The selected model should account for development, operation, maintenance and customer support costs.
 
-Revenue should be evaluated alongside operating costs and cash flow. A product generating sales is not necessarily commercially sustainable.
+Evaluate revenue alongside operating costs and cash flow. Sales alone do not establish commercial sustainability.
 
 ## Product Sustainability
 
@@ -113,7 +111,7 @@ Consider:
 - Revenue consistency and cash flow.
 - Licensing, data protection and other applicable obligations.
 
-Do not commit to operating or supporting a product beyond the available capacity and resources.
+Do not commit to operating or supporting a product beyond available capacity and resources.
 
 Business-level financial planning and organisational responsibilities are covered by [Business Development](business-development.md).
 
@@ -132,9 +130,9 @@ Relevant records include:
 - Customer feedback and usage evidence.
 - Operational costs and sustainability reviews.
 
-These records support product decisions, operational accountability and the commercial readiness considerations defined in [Commercial Readiness](commercial-readiness.md).
+These records support product decisions and operational accountability.
 
-Where appropriate, completed product work may also contribute to an engineering portfolio under the [Portfolio Standard](../professional/portfolio-standard.md).
+Completed product work may also contribute to an engineering portfolio under the [Portfolio Standard](../professional/portfolio-standard.md).
 
 ## Guiding Principle
 
