@@ -25,7 +25,7 @@ Learners can:
 5. Build C++ projects with CMake and Ninja.
 6. Build C++ projects with Meson and Ninja.
 7. Create and inspect static libraries, shared libraries and ELF files.
-8. Diagnose build failures.
+8. Diagnose build and library-loading failures.
 9. Compare Debug and Release builds.
 10. Distinguish hosted from freestanding compilation.
 
@@ -100,6 +100,34 @@ clean:
 	rm -rf $(BUILD_DIR)
 ```
 
+Library rules, appended for P05:
+
+```make
+LIB_STATIC := $(BUILD_DIR)/libcalc.a
+LIB_SHARED := $(BUILD_DIR)/libcalc.so
+
+all: $(BUILD_DIR)/app_static $(BUILD_DIR)/app_shared
+
+$(BUILD_DIR)/pic/%.o: src/%.cpp
+	mkdir -p $(@D)
+	$(CXX) $(CPPFLAGS) $(REQUIRED) $(CXXFLAGS) -fPIC -c $< -o $@
+
+$(LIB_STATIC): $(BUILD_DIR)/calculator.o
+	$(AR) rcs $@ $^
+
+$(LIB_SHARED): $(BUILD_DIR)/pic/calculator.o
+	$(CXX) -shared $(LDFLAGS) $^ -o $@
+
+$(BUILD_DIR)/app_static: $(BUILD_DIR)/main.o $(LIB_STATIC)
+	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -o $@
+
+$(BUILD_DIR)/app_shared: $(BUILD_DIR)/main.o $(LIB_SHARED)
+	$(CXX) $(LDFLAGS) $< -L$(BUILD_DIR) -lcalc \
+		-Wl,-rpath,'$$ORIGIN' $(LDLIBS) -o $@
+
+-include $(BUILD_DIR)/pic/calculator.d
+```
+
 Use a separate directory for each configuration:
 
 ```bash
@@ -133,9 +161,9 @@ target_link_libraries(app_shared PRIVATE calc_shared)
 ```
 
 ```bash
-cmake -S . -B build/debug -G Ninja \
+cmake -S . -B build/cmake-debug -G Ninja \
   -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Debug
-cmake --build build/debug
+cmake --build build/cmake-debug
 ```
 
 Repeat with `Release`, and with `g++`, each in its own build directory.
@@ -219,10 +247,11 @@ Build the equivalent project. Introduce one configuration failure.
 
 ### P05: Static and Shared Libraries (16 hours)
 
-Build and link both library types with Make, CMake and Meson. Introduce one runtime library-loading failure.
+Build and link both library types with Make, CMake and Meson. In the Make build, move `libcalc.so` so that `app_shared` fails to load. Diagnose it with the loader error and `readelf -d`, then restore the library.
 
 - [ ] All three workflows produce working static and shared-linked executables.
 - [ ] Archive members, symbols, relocations and dynamic sections are inspected.
+- [ ] `NEEDED` and `RUNPATH` entries are explained.
 - [ ] The loading failure is diagnosed and corrected.
 - [ ] Static and shared linking are explained.
 
@@ -238,28 +267,41 @@ Compare Debug and Release commands and binaries. Then compile a freestanding sou
 
 ## Deliverables
 
-| ID | Deliverable | Source |
+| ID | Deliverable (source) | Acceptance criteria |
 | --- | --- | --- |
-| D01 | Version-controlled source and build files | P01–P05 |
-| D02 | Pipeline outputs and explanation | P01 |
-| D03 | Build commands and incremental-build evidence | P02–P05 |
-| D04 | ELF and library inspection report | P05 |
-| D05 | Configuration and freestanding report | P06 |
-| D06 | Failure record: diagnostic, cause, fix, verification | P01–P05 |
+| D01 | Source and build files (P01–P05) | A fresh clone builds and runs all targets using documented commands. No generated files are committed. |
+| D02 | Pipeline outputs (P01) | Each output has its command and stage. Driver, preprocessor, compiler, assembler and linker roles are explained. |
+| D03 | Build evidence (P02–P05) | Logs for Make, CMake and Meson show no-op, source-change and header-change builds. Build system and executor roles are explained. |
+| D04 | ELF report (P05) | `ar`, `nm` and `readelf` output identifies architecture, defined and undefined symbols, a relocation and a `NEEDED` entry. |
+| D05 | Configuration and freestanding report (P06) | Debug and Release flags and debug sections are compared. Both `-nostdlib` link exit statuses are recorded and explained. |
+| D06 | Failure record (P01–P05) | Each introduced failure has its command, diagnostic, cause, fix and passing rerun. |
+
+### Outcome Traceability
+
+| Learning outcome | Practical | Evidence |
+| --- | --- | --- |
+| 1. Tool roles | P01–P04 | D02, D03 |
+| 2. Compilation pipeline | P01 | D02 |
+| 3. Clang and GCC builds | P01, P03 | D01, D03 |
+| 4. GNU Make | P02 | D01, D03 |
+| 5. CMake and Ninja | P03 | D01, D03 |
+| 6. Meson and Ninja | P04 | D01, D03 |
+| 7. Libraries and ELF | P05 | D04 |
+| 8. Failure diagnosis | P01–P05 | D06 |
+| 9. Debug and Release | P06 | D05 |
+| 10. Hosted and freestanding | P06 | D05 |
 
 ## Exit Criteria
 
-- [ ] All practical criteria are met.
-- [ ] All deliverables are submitted.
-- [ ] A fresh clone builds and runs using only the documented commands and approved environment. Bit-for-bit identical output is not required.
+- [ ] All practical and deliverable criteria are met.
+- [ ] A fresh clone builds and runs in the approved environment. Bit-for-bit identical output is not required.
 - [ ] The learner can explain and demonstrate the work independently.
 - [ ] No failed or skipped check is recorded as passed.
 
 ## Open Items
 
 - Pilot the 45-hour estimate and confirm 15 hours per week is realistic.
-- Confirm tool pins, including a Meson version that supports `cpp_std=c++23`.
-- Verify the examples and freestanding link behaviour in the approved environment.
+- Validate the pinned tools, examples and freestanding link behaviour in the approved environment.
 
 ## References
 
