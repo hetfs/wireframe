@@ -307,7 +307,7 @@ Economic outcomes should follow demonstrated capability and genuine demand.
 
 The objective is to create measurable value through responsible engineering, sound delivery and sustainable commercial practices.
 
-Completing the technical curriculum does not automatically establish readiness for an economic pathway. Technical capability, professional competencies and commercial readiness are distinct considerations and should be evaluated separately.
+Completing the technical curriculum does not automatically establish readiness for an economic pathway. Technical capability, professional competencies and the practical requirements of pursuing an economic opportunity should be considered separately.
 
 ## Research References
 
