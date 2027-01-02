@@ -151,7 +151,7 @@ Apply RAII and operation ordering to implement exception-safe resource managemen
 
 ### P01: Object Lifetime and Storage Duration
 
-Demonstrate object construction, destruction, storage duration and lifetime errors.
+Demonstrate automatic, static, thread-local and dynamic storage duration, including object construction and destruction.
 
 ### P02: Pointers, References and Borrowing
 
@@ -169,11 +169,15 @@ Implement and compare copy and move operations.
 
 Demonstrate vector growth with potentially throwing and `noexcept` move constructors. Record observed copy and move behaviour without assuming universal operation counts or capacity growth.
 
+Explain why a container may prefer copying over a potentially throwing move when copying is available, and why a throwing move without a copy operation can affect the strong exception guarantee.
+
 ### P05: Shared Ownership, Views and Lifecycle Design
 
-Design a shared-ownership scenario using `shared_ptr` and `weak_ptr`.
+Complete three experiments:
 
-Demonstrate ownership cycles, non-owning views and container invalidation.
+- Demonstrate a shared document lifecycle with independent strong owners and a weak observer.
+- Demonstrate a strong-ownership cycle and correct it using `weak_ptr`.
+- Demonstrate vector reallocation and `std::list` erasure invalidation.
 
 ## 7. Deliverables and Evidence
 
@@ -204,7 +208,7 @@ The technical report must:
 4. Demonstrate correct copy and move behaviour.
 5. Explain the role of `noexcept` in container growth.
 6. Justify the use of exclusive and shared ownership.
-7. Explain how `weak_ptr` prevents strong-ownership cycles.
+7. Explain how a `weak_ptr` relationship can break a strong-ownership cycle.
 8. Identify non-owning view and container invalidation risks.
 9. Distinguish the three exception-safety guarantees.
 10. Include relevant practical evidence from D01–D05.
@@ -245,9 +249,11 @@ The pilot must evaluate:
 
 The pilot should preferably include 8–12 learners, with at least five recommended.
 
-Report cohort size alongside workload and assessment results. Small-cohort findings are descriptive evidence, not statistically conclusive estimates.
+Report cohort size alongside workload and assessment results. Small-cohort findings are descriptive evidence, not statistically conclusive estimates. Where the cohort is smaller than five learners, identify the limited sample size as a material limitation.
 
-Where two assessors are available, independently assess D06 and target at least 80% agreement on applicable acceptance-condition decisions. If independent assessment is not feasible, report agreement as not measured.
+Where two assessors are available, independently assess D06 against its acceptance criteria. Target at least 80% agreement on applicable acceptance-condition decisions. Record disagreements and review them for ambiguous criteria or inconsistent interpretation.
+
+If independent assessment is not feasible, report agreement as not measured. Do not interpret this limitation as evidence that assessment consistency has been established.
 
 Pilot outcomes:
 
@@ -255,7 +261,7 @@ Pilot outcomes:
 - **Pass with observations:** Essential criteria are met, with non-blocking improvements recorded.
 - **Revision required:** Significant technical, workload or assessment problems require correction before further approval.
 
-A successful pilot does not automatically change the module's Proposed status or make the 75-hour estimate permanent. Programme approval remains a separate decision.
+A successful pilot supports retaining the 75-hour estimate for Programme consideration. It does not make the estimate permanent or automatically change the module's Proposed status. Programme approval remains a separate decision.
 
 ## Revision Record
 
