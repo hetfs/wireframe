@@ -1,6 +1,6 @@
 # Wireframe Development TODO
 
-This document tracks the remaining curriculum specification work required to develop and validate the Wireframe core programme.
+This document tracks the remaining curriculum specification and programme validation work required to develop the Wireframe core programme.
 
 It is a working task list, not an additional curriculum or assessment authority.
 
@@ -10,11 +10,8 @@ It is a working task list, not an additional curriculum or assessment authority.
 
 ## 1. Core Module Specifications
 
-Create one authoritative specification for each core module, following the existing `module-00/` naming convention.
+Develop and review the remaining module specifications.
 
-- [ ] Establish and approve the standard module specification structure.
-- [ ] Develop M01: Toolchain and Build Pipeline.
-- [ ] Develop M02: Memory and Ownership in C++.
 - [ ] Develop M03: Debugging and Sanitizers.
 - [ ] Develop M04: Files, File Descriptors and System Calls.
 - [ ] Develop M05: Processes, Signals and Job Control.
@@ -31,40 +28,18 @@ Create one authoritative specification for each core module, following the exist
 - [ ] Develop M16: Build the Key-Value Server.
 - [ ] Develop M17: Attack, Optimize and Document.
 
-Use this structure:
+Existing specifications:
 
-    module-01/
-    └── index.md
+- M01: `module-01/index.md`
+- M02: `module-02/index.md`
 
-    module-02/
-    └── index.md
-
-    ...
-
-    module-17/
-    └── index.md
+M01 and M02 have been developed and reviewed. Their module status remains Proposed pending pilot validation.
 
 Develop and review modules incrementally. Do not create specifications from module titles alone or treat unfinished specifications as approved learning requirements.
 
-## 2. Module Specification Standard
+## 2. Specification Governance
 
-Each module specification should contain only the information needed to define and complete that module.
-
-1. **Purpose:** Why the module exists and its place in the programme.
-2. **Learning Outcomes:** What learners should know and be able to do.
-3. **Prerequisites:** Required knowledge and completed modules.
-4. **Scope:** Topics included and explicit exclusions where needed.
-5. **Technical Content:** The concepts and engineering subjects covered.
-6. **Practical Work:** Required implementation and investigation activities.
-7. **Deliverables:** The work learners must produce.
-8. **Exit Criteria:** Verifiable conditions for module completion.
-9. **References:** Relevant, authoritative technical and learning resources.
-
-Do not introduce separate assessment documents by default. Create them only when a module has substantial assessment material that cannot be maintained clearly in its main specification.
-
-## 3. Specification Governance
-
-Apply these requirements consistently across M01–M17.
+Verify these requirements consistently across M01–M17.
 
 - [ ] Map each module to one or more outcomes in the Programme Outcomes section of `COURSE.md`.
 - [ ] Connect each learning outcome to practical work and evidence.
@@ -76,16 +51,13 @@ Apply these requirements consistently across M01–M17.
 - [ ] Use stable, maintained technical references and verify links before publication.
 - [ ] Avoid duplicating programme governance, laboratory instructions, professional competencies or commercial guidance.
 
-## 4. Programme Decisions and Boundaries
+## 3. Programme Decisions and Boundaries
 
 - [ ] Resolve the relationship between Wireframe and the separate Systems Engineering Programme before making integration-related curriculum changes. Record the decision and rationale in `COURSE.md`.
-- [x] Keep operating-system kernel development outside the Wireframe core programme.
-- [x] Keep M12 focused on Rust ownership and `no_std` systems programming without requiring learners to build or boot a kernel.
-- [x] Treat kernel development as a separate learning pathway associated with C programming.
 
-These decisions are scope constraints for module development. They do not create additional Wireframe modules or deliverables.
+Do not make integration-related curriculum changes until this decision is recorded.
 
-## 5. Programme-Wide Validation
+## 4. Programme-Wide Validation
 
 After developing all module specifications:
 
@@ -101,22 +73,20 @@ After developing all module specifications:
 
 The 72-week core duration remains a planning baseline until the module specifications and workload assumptions have been reviewed.
 
-## 6. Working Sequence
+## 5. Working Sequence
 
-Complete the work in this order:
+Continue development in this order:
 
-1. Approve the module specification standard.
-2. Develop M01 and review its technical depth and specification quality.
-3. Develop M02–M03.
-4. Develop M04–M07.
-5. Develop M08–M11.
-6. Develop M12–M15.
-7. Develop M16–M17.
-8. Complete the programme-wide validation.
+1. Complete M03 and review its technical depth and specification quality.
+2. Develop M04–M07.
+3. Develop M08–M11.
+4. Develop M12–M15.
+5. Develop M16–M17.
+6. Complete programme-wide validation.
 
 Do not begin the next module until the current specification has been reviewed and its scope, outcomes, practical work, deliverables and exit criteria are coherent.
 
 ---
 
 **Status:** In progress  
-**Last reviewed:** 1 January 2027
+**Last reviewed:** 2 January 2027
